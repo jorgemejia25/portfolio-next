@@ -6,27 +6,13 @@ import { projects, type Project } from '@/lib/content';
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const coverStyle = (p: Project) => ({ '--c1': p.cover[0], '--c2': p.cover[1], '--c3': p.cover[2] }) as CSSProperties;
 
-/** Browser window plus phone, both showing a typographic cover for the project (not a screenshot). */
-function Devices({ p }: { p: Project }) {
+/** Gradient cover for the open project: name, category and year. */
+function Cover({ p }: { p: Project }) {
   return (
-    <div className="devices" style={coverStyle(p)} aria-hidden="true">
-      <div className="browser">
-        <div className="browser-bar">
-          <i /><i /><i />
-          <span>{host(p.url)}</span>
-        </div>
-        <div className="cover">
-          <span className="cover-cat">{p.category}</span>
-          <span className="cover-name">{p.name}</span>
-        </div>
-      </div>
-      <div className="phone">
-        <div className="phone-island" />
-        <div className="cover cover-phone">
-          <span className="app-icon">{p.name[0]}</span>
-          <span className="app-name">{p.name}</span>
-        </div>
-      </div>
+    <div className="pcover" style={coverStyle(p)} aria-hidden="true">
+      <span className="pcover-cat">{p.category} · {p.year}</span>
+      <span className="pcover-name">{p.name}</span>
+      <span className="pcover-url">{host(p.url)}</span>
     </div>
   );
 }
@@ -57,7 +43,7 @@ export function Projects() {
                 </button>
               </h3>
               <div className="acc-body" id={`acc-${i}`} role="region" aria-labelledby={`acc-btn-${i}`} hidden={!isOpen}>
-                <div className="acc-mobile-art"><Devices p={p} /></div>
+                <div className="acc-mobile-art"><Cover p={p} /></div>
                 {p.award && <p className="acc-award"><span className="grad">{p.award}</span></p>}
                 <p>{p.description}</p>
                 <p className="acc-meta">{p.role} · {p.category} · {p.year}<br />{p.tags.join(', ')}</p>
@@ -71,7 +57,7 @@ export function Projects() {
         })}
       </ul>
       <div className="work-art">
-        <Devices key={active.name} p={active} />
+        <Cover key={active.name} p={active} />
       </div>
     </div>
   );

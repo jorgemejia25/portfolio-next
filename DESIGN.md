@@ -20,7 +20,7 @@ Process and anti-slop checks follow the UIZZE `ui-design` skill; neutrals come f
 
 ## Components
 - Highlight tile: lead in gradient, rest in black, source line, `+` opens a modal with the CV line.
-- Work: accordion on the left, browser + phone frames on the right showing a typographic cover (not screenshots). On mobile the frames move inside the open item.
+- Work: accordion on the left, a gradient cover (name, category, year, domain) on the right; no device frames. On mobile the cover sits inside the open item.
 - Experience: segmented control with arrow-key support.
 
 ## Content
