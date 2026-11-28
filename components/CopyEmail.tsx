@@ -16,8 +16,8 @@ export function CopyEmail({ email }: { email: string }) {
     }
   }
   return (
-    <button type="button" className="v3-btn" onClick={copy} data-copied={copied || undefined}>
-      <span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span>
+    <button type="button" className="btn btn-ghost" onClick={copy} data-copied={copied || undefined}>
+      <span aria-live="polite">{copied ? 'Copied to clipboard' : 'Copy email'}</span>
     </button>
   );
 }
