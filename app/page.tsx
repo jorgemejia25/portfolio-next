@@ -1,2 +1,6 @@
-import {Portfolio} from '@/components/organisms/Portfolio';
-export default function Page(){return <Portfolio/>}
+import { Site } from '@/components/site/Site';
+import './site.css';
+
+export default function Page() {
+  return <Site />;
+}

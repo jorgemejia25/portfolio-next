@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 
-export function DemoCopyEmail({ email }: { email: string }) {
+export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   async function copy() {
