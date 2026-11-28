@@ -76,7 +76,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: 'Daury', url: 'https://daury-gt.vercel.app', year: '2026', category: 'Healthtech', role: 'Tech Lead',
+    name: 'Daury', url: 'https://daury.cloud', year: '2026', category: 'Healthtech', role: 'Tech Lead',
     award: '1st place, ILAN Awards 2026',
     description: 'Helps families and care centers manage medication for older adults. It reads prescriptions with AI, organizes each treatment, sends reminders and keeps a history the doctor can review. Built in Spanish, with pricing designed for Guatemala.',
     tags: ['React Native', 'Go', 'AI', 'Product Design'],
