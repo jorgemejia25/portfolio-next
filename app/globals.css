@@ -161,14 +161,14 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 /* Pastel mesh, in the spirit of Apple's card pages. */
 .mesh {
   position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--mesh-opacity);
-  background:
-    radial-gradient(55% 60% at 8% 70%, var(--mesh-1) 0%, transparent 70%),
-    radial-gradient(45% 55% at 38% 95%, var(--mesh-2) 0%, transparent 70%),
-    radial-gradient(50% 60% at 72% 75%, var(--mesh-3) 0%, transparent 70%),
-    radial-gradient(45% 55% at 96% 40%, var(--mesh-4) 0%, transparent 70%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
 }
+.blob { position: absolute; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, var(--c) 0%, transparent 100%); }
+.b1 { --c: var(--mesh-1); width: clamp(420px, 62vw, 1000px); left: -22%; top: 28%; }
+.b2 { --c: var(--mesh-2); width: clamp(380px, 52vw, 860px); left: 14%; top: 52%; }
+.b3 { --c: var(--mesh-3); width: clamp(400px, 56vw, 920px); left: 46%; top: 34%; }
+.b4 { --c: var(--mesh-4); width: clamp(360px, 48vw, 800px); left: 70%; top: -4%; }
 
 /* Hero */
 .hero { position: relative; overflow: clip; }
@@ -229,7 +229,8 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .hl-text .grad { display: block; }
 .hl-band .hl-text .grad { display: inline; }
 .hl-src { margin-top: 20px; font-size: 14px; font-weight: 600; letter-spacing: -.01em; color: var(--fg-2); }
-.hl-ring { width: clamp(140px, 16vw, 200px); margin-bottom: auto; }
+.hl-ring-wrap { margin-bottom: auto; }
+.hl-ring { display: block; width: clamp(140px, 16vw, 200px); }
 .plus {
   position: absolute; right: 24px; bottom: 24px; display: grid; place-items: center;
   width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
@@ -434,7 +435,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   @keyframes drift { to { transform: translate3d(-2%, 2%, 0) scale(1.06) rotate(2deg); } }
 
   /* Hero materializes on load: lead (name) then followers, 80ms apart. */
-  .hero-inner > * { animation: materialize .9s var(--ease) both; }
+  .hero-inner > * { animation: materialize .9s var(--ease) backwards; }
   .hero-inner > :nth-child(2) { animation-delay: .08s; }
   .hero-inner > :nth-child(3) { animation-delay: .16s; }
   .hero-inner > :nth-child(4) { animation-delay: .24s; }
@@ -455,9 +456,13 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   /* Bento tiles grow into place; the ring draws its value. */
   .sda .hl.reveal { animation-name: grow; animation-range: entry 0% cover 32%; }
   @keyframes grow { from { opacity: 0; transform: translateY(80px) scale(.9); } }
-  .sda .hl-ring { view-timeline-name: --ring; }
+  .sda .hl-ring { view-timeline-name: --ring; animation: spin linear both; animation-timeline: --ring; animation-range: cover 0% cover 100%; }
+  @keyframes spin { from { rotate: -60deg; } to { rotate: 60deg; } }
   .sda .ring-value { animation: draw linear both; animation-timeline: --ring; animation-range: entry 40% cover 60%; }
   @keyframes draw { from { stroke-dasharray: 0 754; } }
+
+  /* Spec rows rise one by one. */
+  .sda .specs > div { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
 
   /* Work cover drifts as it passes. */
   .sda .work-art { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }

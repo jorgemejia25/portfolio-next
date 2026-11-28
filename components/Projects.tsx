@@ -11,7 +11,7 @@ function Cover({ p }: { p: Project }) {
   return (
     <div className="pcover" style={coverStyle(p)} aria-hidden="true">
       <span className="pcover-cat">{p.category} · {p.year}</span>
-      <span className="pcover-name">{p.name}</span>
+      <span className="pcover-name" data-speed="0.12">{p.name}</span>
       <span className="pcover-url">{host(p.url)}</span>
     </div>
   );

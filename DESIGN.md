@@ -34,8 +34,11 @@ Every claim comes from the CV (`lib/content.ts`). No invented metrics, clients o
 
 ## Motion
 Scroll-linked and reversible (CSS `animation-timeline: view()` behind `html.sda`, IntersectionObserver fallback), ease-out on scroll, springs (`linear()`) only for UI. All of it is off with reduced motion.
-- Hero materializes on load (blur + rise, 80ms stagger), recedes (scale + fade) as you leave it; the mesh drifts slowly.
+- Hero materializes on load (blur + rise, 80ms stagger; fill `backwards` so parallax can take over), recedes (scale + fade) as you leave it; the mesh drifts slowly.
 - Section titles wipe up; bento tiles grow into place; the 40% ring draws its value.
 - The page darkens into the black chapter; the statement lights up line by line.
 - The work cover drifts slightly; the contact card scales into view.
+- Parallax: a damped (lerped) scroll value moves `[data-speed]` layers with `translate3d` only. Hero layers separate as you leave (lower layers lag more, so they never collide); the hero and contact meshes are four blobs at different depths; highlight text, the ring, the statement, the work cover title and the world clock each sit on their own depth.
+- Spec rows rise one by one.
+- No horizontal marquees or infinite badge strips.
 - Containers that hold scroll-linked children use `overflow: clip`, never `hidden` (hidden creates a scroller and breaks `view()`).

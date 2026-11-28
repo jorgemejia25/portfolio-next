@@ -5,6 +5,8 @@ import { Projects } from './Projects';
 import { Experience } from './Experience';
 import { CopyEmail } from './CopyEmail';
 import { Reveal } from './Reveal';
+import { Parallax } from './Parallax';
+import { Mesh } from './Mesh';
 import { EMAIL, PHONE, links, nav, projects, specs } from '@/lib/content';
 
 function Chevron() {
@@ -48,16 +50,17 @@ export function Site() {
   return (
     <>
       <Reveal />
+      <Parallax />
       <Nav />
 
       <main id="top">
         <section className="hero" aria-labelledby="hero-h">
-          <div className="mesh" aria-hidden="true" />
+          <Mesh />
           <div className="wrap hero-inner">
-            <p className="hero-eyebrow">Full stack engineer</p>
-            <h1 id="hero-h">Jorge Mejía</h1>
-            <p className="hero-tag"><span className="grad">Software that ships.</span></p>
-            <div className="hero-cta">
+            <p className="hero-eyebrow" data-speed="0.04">Full stack engineer</p>
+            <h1 id="hero-h" data-speed="0.14">Jorge Mejía</h1>
+            <p className="hero-tag" data-speed="0.26"><span className="grad">Software that ships.</span></p>
+            <div className="hero-cta" data-speed="0.38">
               <a className="btn btn-lg" href={`mailto:${EMAIL}`}>Email me</a>
               <a className="more" href="#work">See the work<Chevron /></a>
             </div>
@@ -80,7 +83,7 @@ export function Site() {
 
         <section id="experience" className="section band-dark" aria-labelledby="exp-h">
           <div className="wrap">
-            <Statement />
+            <div data-speed="0.12"><Statement /></div>
             <h2 id="exp-h" className="title reveal">Five years. Three teams.</h2>
             <div className="reveal"><Experience /></div>
           </div>
@@ -89,7 +92,7 @@ export function Site() {
         <section id="toolkit" className="section band-gray" aria-labelledby="kit-h">
           <div className="wrap wrap-narrow">
             <h2 id="kit-h" className="title reveal">Tech specs.</h2>
-            <dl className="specs reveal">
+            <dl className="specs">
               {specs.map((s) => (
                 <div key={s.label}>
                   <dt>{s.label}</dt>
@@ -104,8 +107,8 @@ export function Site() {
       <section id="contact" className="contact section" aria-labelledby="contact-h">
         <div className="wrap">
           <div className="contact-card reveal">
-            <div className="mesh mesh-card" aria-hidden="true" />
-            <div className="contact-copy">
+            <Mesh className="mesh-card" />
+            <div className="contact-copy" data-speed="0.05">
               <p className="contact-eyebrow">Open to remote roles</p>
               <h2 id="contact-h" className="contact-h">Hiring remotely? <span className="grad">I’m in your workday.</span></h2>
               <div className="contact-cta">
@@ -113,7 +116,7 @@ export function Site() {
                 <CopyEmail email={EMAIL} />
               </div>
             </div>
-            <WorldClock />
+            <div className="clock-wrap" data-speed="-0.07"><WorldClock /></div>
           </div>
 
           <ul className="perks">

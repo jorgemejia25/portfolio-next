@@ -25,8 +25,8 @@ function Ring({ value }: { value: number }) {
 function Tile({ h, onOpen }: { h: Highlight; onOpen: (h: Highlight, el: HTMLButtonElement) => void }) {
   return (
     <li className={`hl hl-${h.layout} reveal`}>
-      {h.ring && <Ring value={h.ring} />}
-      <p className="hl-text">
+      {h.ring && <div className="hl-ring-wrap" data-speed="-0.12"><Ring value={h.ring} /></div>}
+      <p className="hl-text" data-speed="0.06">
         <span className="grad">{h.lead}</span> {h.rest}
       </p>
       <p className="hl-src">{h.source}</p>
