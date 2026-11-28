@@ -2,17 +2,24 @@
 
 import { useNow, workday } from './time';
 
+// Compact meter slice of the Guatemala day, in hours.
+const FROM = 6;
+const TO = 22;
+const pct = (h: number) => `${((Math.min(TO, Math.max(FROM, h)) - FROM) / (TO - FROM)) * 100}%`;
+const hh = (h: number) => `${String(Math.floor(h)).padStart(2, '0')}:00`;
+
 function status(open: string[], weekend: boolean, ready: boolean) {
   if (!ready) return 'Guatemala City';
-  if (open.length === 2) return 'Overlapping New York & San Francisco hours';
-  if (open.length === 1) return `Overlapping ${open[0]} hours`;
-  return weekend ? 'Weekend in Guatemala City' : 'Outside US business hours';
+  if (open.length === 2) return 'New York & San Francisco are working';
+  if (open.length === 1) return `${open[0]} is working`;
+  return weekend ? 'Weekend in Guatemala' : 'Outside US hours';
 }
 
 export function TopBar({ email }: { email: string }) {
   const now = useNow();
-  const { time, open, weekend } = workday(now);
+  const { time, hour, bands, open, weekend } = workday(now);
   const live = open.length > 0;
+  const summary = bands.map((b) => `${b.city} 9–5 is ${hh(b.start)}–${hh(b.end)} in Guatemala`).join('; ');
 
   // Theme lives on <html data-theme>; CSS picks the icon, so no state or hydration flash.
   function toggle() {
@@ -25,12 +32,22 @@ export function TopBar({ email }: { email: string }) {
   return (
     <header className="v3-top">
       <div className="v3-wrap v3-top-inner">
-        <a href="#top" className="v3-top-name">Jorge Mejía</a>
-        <p className="v3-top-status" data-live={live || undefined}>
-          <span className="v3-top-dot" aria-hidden="true" />
-          <span className="v3-mono">{time}</span>
-          <span className="v3-top-status-text">{status(open, weekend, now !== null)}</span>
-        </p>
+        <a href="#top" className="v3-top-id">
+          <span className="v3-top-name">Jorge Mejía</span>
+          <span className="v3-top-role">Full stack engineer</span>
+        </a>
+
+        <div className="v3-top-meter" data-live={live || undefined}>
+          <span className="v3-top-clock v3-mono">{time}<span> GT</span></span>
+          <span className="v3-top-track" role="img" aria-label={summary}>
+            {bands.map((b, i) => (
+              <span key={b.city} data-row={i} style={{ left: pct(b.start), width: `calc(${pct(b.end)} - ${pct(b.start)})` }} />
+            ))}
+            {hour !== null && <i style={{ left: pct(hour) }} />}
+          </span>
+          <span className="v3-top-status">{status(open, weekend, now !== null)}</span>
+        </div>
+
         <div className="v3-top-end">
           <a className="v3-top-cta" href={`mailto:${email}`}>Email me</a>
           <button type="button" className="v3-icon-btn" onClick={toggle} aria-label="Toggle color theme">
