@@ -26,25 +26,17 @@ export function DemoPortfolio() {
         <section className="v3-hero">
           <div className="v3-hero-art" aria-hidden="true"><AsciiArt kind="globe" /></div>
           <div className="v3-wrap v3-hero-copy">
-            <p className="v3-kicker v3-in" style={stagger(0)}>Full stack engineer · Guatemala City</p>
-            <h1 className="v3-in" style={stagger(1)}>
-              I build and ship products end to end — currently a legal‑tech platform used by millions across North America.
-            </h1>
-            <div className="v3-hero-row v3-in" style={stagger(2)}>
-              <a className="v3-btn v3-btn-primary" href={`mailto:${EMAIL}`}>Get in touch</a>
-              <a className="v3-link" href="#work">See work <span aria-hidden="true">↓</span></a>
-              <span className="v3-status"><span className="v3-dot" aria-hidden="true" />Open to remote roles</span>
-            </div>
+            <h1 className="v3-in" style={stagger(0)}>Jorge Mejía</h1>
+            <p className="v3-hero-sub v3-in" style={stagger(1)}>
+              Full stack engineer. Shipping legal‑tech used by millions.
+            </p>
+            <a className="v3-status v3-in" style={stagger(2)} href={`mailto:${EMAIL}`}>
+              <span className="v3-dot" aria-hidden="true" />Open to remote roles <span className="v3-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
         </section>
 
         <div className="v3-wrap">
-          {/* Proof strip replaces the generic facts grid. */}
-          <dl className="v3-proof">
-            <div><dt>Now</dt><dd>ProfitSolv <span className="v3-mute">· Remote, US</span></dd></div>
-            <div><dt>Experience</dt><dd><span className="v3-num">5</span> years in production</dd></div>
-            <div><dt>Recognition</dt><dd>1st place, ILAN Awards <span className="v3-num">2026</span></dd></div>
-          </dl>
 
           <section id="work" className="v3-section" aria-labelledby="work-h">
             <header className="v3-section-head">
