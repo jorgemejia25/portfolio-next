@@ -1,5 +1,5 @@
 import { Nav } from './Nav';
-import { Availability } from './Availability';
+import { WorldClock } from './WorldClock';
 import { Highlights } from './Highlights';
 import { Projects } from './Projects';
 import { Experience } from './Experience';
@@ -25,6 +25,25 @@ function Statement() {
   );
 }
 
+// Facts from the CV's additional information.
+const PERKS = [
+  {
+    title: 'Remote, English-first teams.',
+    text: 'Shipping with a US team from Guatemala City since 2025, owning work end to end.',
+    icon: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z" /></>,
+  },
+  {
+    title: 'Within an hour of US Central.',
+    text: 'Guatemala keeps Central Standard Time all year, so most of the US workday overlaps mine.',
+    icon: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  },
+  {
+    title: 'English every day.',
+    text: 'Meetings, docs and code review. C1 self-assessed, B2 certified by UVG.',
+    icon: <path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12Z" />,
+  },
+];
+
 export function Site() {
   return (
     <>
@@ -35,14 +54,13 @@ export function Site() {
         <section className="hero" aria-labelledby="hero-h">
           <div className="mesh" aria-hidden="true" />
           <div className="wrap hero-inner">
-            <p className="hero-mark">Jorge Mejía</p>
-            <h1 id="hero-h">Software that ships.<br />At the scale of millions.</h1>
-            <p className="hero-sub">Full stack engineer in Guatemala City. Five years of web apps, APIs and microservices, now on a legal‑tech platform used across North America.</p>
+            <p className="hero-eyebrow">Full stack engineer</p>
+            <h1 id="hero-h">Jorge Mejía</h1>
+            <p className="hero-tag"><span className="grad">Software that ships.</span></p>
             <div className="hero-cta">
               <a className="btn btn-lg" href={`mailto:${EMAIL}`}>Email me</a>
               <a className="more" href="#work">See the work<Chevron /></a>
             </div>
-            <Availability />
           </div>
         </section>
 
@@ -83,16 +101,30 @@ export function Site() {
         </section>
       </main>
 
-      <section id="contact" className="contact" aria-labelledby="contact-h">
-        <div className="mesh mesh-soft" aria-hidden="true" />
-        <div className="wrap contact-inner">
-          <h2 id="contact-h" className="contact-h reveal">Hiring remotely?<br /><span className="grad">I’m in your workday.</span></h2>
-          <p className="contact-sub reveal">Open to remote roles with international teams. Daily English in meetings, docs and code review.</p>
-          <div className="contact-cta reveal">
-            <a className="btn btn-lg" href={`mailto:${EMAIL}`}>Email me</a>
-            <CopyEmail email={EMAIL} />
+      <section id="contact" className="contact section" aria-labelledby="contact-h">
+        <div className="wrap">
+          <div className="contact-card reveal">
+            <div className="mesh mesh-card" aria-hidden="true" />
+            <div className="contact-copy">
+              <p className="contact-eyebrow">Open to remote roles</p>
+              <h2 id="contact-h" className="contact-h">Hiring remotely? <span className="grad">I’m in your workday.</span></h2>
+              <div className="contact-cta">
+                <a className="btn btn-lg" href={`mailto:${EMAIL}`}>Email me</a>
+                <CopyEmail email={EMAIL} />
+              </div>
+            </div>
+            <WorldClock />
           </div>
-          <Availability />
+
+          <ul className="perks">
+            {PERKS.map((p) => (
+              <li key={p.title} className="reveal">
+                <svg className="perk-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{p.icon}</svg>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

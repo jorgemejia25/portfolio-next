@@ -23,9 +23,19 @@ Scale, rhythm and CTA rules follow the apple.com language guide in `s1gmamale1/a
 ## Components
 - Highlight tile: lead in gradient, rest in black, source line, `+` opens a modal with the CV line.
 - Work: accordion on the left, a gradient cover (name, category, year, domain) on the right; no device frames. On mobile the cover sits inside the open item.
+- Header: Apple product-page hero, little text: eyebrow ("Full stack engineer"), the name as H1, one gradient tagline, one blue pill + one chevron link. Nav shows three links on desktop (all sections in the mobile menu).
+- Contact: one dark card with the pitch and a live world clock (Guatemala, New York, San Francisco, plus US 9–5 on one bar), then three facts with line icons.
 - Statement: one paragraph that brightens line by line as it crosses the middle of the screen (CSS scroll timeline, static when unsupported or with reduced motion).
 - Experience: segmented control with arrow-key support.
 - Footer: Apple-style columns (sections, work, elsewhere, contact), 12px.
 
 ## Content
 Every claim comes from the CV (`lib/content.ts`). No invented metrics, clients or testimonials.
+
+## Motion
+Scroll-linked and reversible (CSS `animation-timeline: view()` behind `html.sda`, IntersectionObserver fallback), ease-out on scroll, springs (`linear()`) only for UI. All of it is off with reduced motion.
+- Hero materializes on load (blur + rise, 80ms stagger), recedes (scale + fade) as you leave it; the mesh drifts slowly.
+- Section titles wipe up; bento tiles grow into place; the 40% ring draws its value.
+- The page darkens into the black chapter; the statement lights up line by line.
+- The work cover drifts slightly; the contact card scales into view.
+- Containers that hold scroll-linked children use `overflow: clip`, never `hidden` (hidden creates a scroller and breaks `view()`).

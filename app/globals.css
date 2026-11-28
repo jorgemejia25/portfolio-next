@@ -47,6 +47,8 @@
   --nav-h: 52px;
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --ease: cubic-bezier(.28, .11, .32, 1);
+  /* Critically damped spring (~500ms), sampled into linear(); Apple uses springs for UI, ease-out for scroll. */
+  --spring: linear(0, .0037, .0142, .031, .0534, .0804, .1108, .1438, .1784, .2135, .2484, .3145, .3746, .4283, .4755, .5562, .6215, .6726, .7112, .7735, .8196, .854, .8793, .9185, .9458, .9647, .9779, .9921, 1);
   color-scheme: light;
 }
 
@@ -125,6 +127,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .nav-id { font-size: 21px; font-weight: 600; letter-spacing: .011em; white-space: nowrap; }
 .nav-links { display: flex; gap: 24px; margin-left: auto; font-size: 12px; letter-spacing: -.01em; }
 .nav-links a { color: color-mix(in srgb, var(--fg) 85%, transparent); transition: color .2s; }
+@media (min-width: 834px) { .nav-links a[data-minor] { display: none; } }
 .nav-links a:hover { color: var(--link); }
 .nav-end { display: flex; align-items: center; gap: 8px; }
 .icon-btn {
@@ -168,21 +171,16 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 }
 
 /* Hero */
-.hero { position: relative; overflow: hidden; }
+.hero { position: relative; overflow: clip; }
 .hero-inner { position: relative; z-index: 1; min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 72px; padding-bottom: 120px; }
-.hero-mark { font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -.01em; }
+.hero-eyebrow { font-size: clamp(19px, 2vw, 24px); font-weight: 600; letter-spacing: .01em; color: var(--fg-2); }
 .hero h1 {
-  margin-top: 14px;
-  font-size: clamp(48px, 8.4vw, 96px); line-height: 1.04; letter-spacing: -.028em; font-weight: 700;
-  text-wrap: balance;
+  margin-top: 6px;
+  font-size: clamp(64px, 13vw, 168px); line-height: 1; letter-spacing: -.035em; font-weight: 700;
 }
-.hero-sub { max-width: 30em; margin-top: 24px; font-size: clamp(19px, 1.9vw, 24px); line-height: 1.38; letter-spacing: .005em; color: var(--fg); font-weight: 400; text-wrap: pretty; }
-.hero-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 32px; margin-top: 40px; }
+.hero-tag { margin-top: 14px; font-size: clamp(28px, 4vw, 48px); line-height: 1.1; letter-spacing: -.02em; font-weight: 600; }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 32px; margin-top: 44px; }
 
-.avail { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; margin-top: 36px; font-size: 14px; color: var(--fg-2); }
-.avail-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fg-2); }
-.avail[data-live] .avail-dot { background: #30d158; box-shadow: 0 0 0 4px rgba(48, 209, 88, .2); }
-.avail-time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--fg); }
 
 /* Sections */
 .section { padding: clamp(80px, 11vw, 140px) 0; }
@@ -214,7 +212,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 /* Highlights */
 .hl-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
 .hl {
-  position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+  position: relative; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end;
   padding: clamp(32px, 5vw, 64px) clamp(28px, 4.6vw, 64px) clamp(84px, 9vw, 104px);
   border-radius: var(--r-tile); background: var(--tile); box-shadow: var(--shadow);
   transition: box-shadow .3s var(--ease);
@@ -245,7 +243,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   border-radius: var(--r-tile); background: var(--tile); color: var(--fg); box-shadow: 0 30px 80px rgba(0, 0, 0, .25);
 }
 .modal::backdrop { background: rgba(0, 0, 0, .48); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.modal[open] { animation: modal-in .45s var(--ease); }
+.modal[open] { animation: modal-in .5s var(--spring); }
 @keyframes modal-in { from { opacity: 0; transform: translateY(24px) scale(.98); } }
 .modal-body { padding: clamp(40px, 7vw, 72px); }
 .modal-src { font-size: 14px; font-weight: 600; color: var(--fg-2); }
@@ -261,7 +259,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 /* Work: accordion beside devices */
 .work-panel {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px;
-  overflow: hidden; border-radius: var(--r-tile); background: var(--tile-gray);
+  overflow: clip; border-radius: var(--r-tile); background: var(--tile-gray);
 }
 .acc { align-self: center; padding: clamp(40px, 6vw, 88px) 0 clamp(40px, 6vw, 88px) clamp(28px, 6vw, 88px); }
 .acc-item { border-bottom: 1px solid var(--line); }
@@ -276,7 +274,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .acc-chev { flex: none; color: var(--fg-2); transition: transform .3s var(--ease); }
 .acc-chev[data-up] { transform: rotate(180deg); }
 .acc-body { padding-bottom: 28px; }
-.acc-body:not([hidden]) { animation: acc-in .5s var(--ease); }
+.acc-body:not([hidden]) { animation: acc-in .5s var(--spring); }
 @keyframes acc-in { from { opacity: 0; transform: translateY(-6px); } }
 .acc-body > p { max-width: 30em; color: var(--fg); text-wrap: pretty; }
 .acc-award { margin-bottom: 10px; font-size: 17px; font-weight: 700; }
@@ -292,7 +290,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
     radial-gradient(80% 90% at 0% 100%, var(--c1) 0%, transparent 70%),
     radial-gradient(80% 90% at 100% 0%, var(--c3) 0%, transparent 70%),
     linear-gradient(135deg, var(--c1), var(--c2) 50%, var(--c3));
-  animation: art-in .7s var(--ease);
+  animation: art-in .6s var(--spring);
 }
 @keyframes art-in { from { opacity: 0; transform: scale(.98); } }
 .pcover-cat { font-size: 14px; font-weight: 600; opacity: .7; }
@@ -309,7 +307,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   position: absolute; top: 4px; bottom: 4px; left: 4px;
   border-radius: var(--r-pill); background: var(--tile);
   box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 2px 8px rgba(0, 0, 0, .06);
-  transition: transform .35s var(--ease);
+  transition: transform .5s var(--spring);
 }
 .seg button {
   position: relative; flex: 1; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--r-pill);
@@ -342,14 +340,50 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .specs li { color: var(--fg-2); }
 .specs li:first-child { color: var(--fg); }
 
-/* Contact */
-.contact { position: relative; overflow: hidden; text-align: center; }
-.contact-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding-top: clamp(96px, 14vw, 180px); padding-bottom: clamp(96px, 14vw, 180px); }
-.contact-h { font-size: clamp(48px, 7.6vw, 88px); line-height: 1.05; letter-spacing: -.028em; text-wrap: balance; }
-.contact-sub { max-width: 30em; margin-top: 24px; font-size: clamp(19px, 1.9vw, 24px); line-height: 1.35; font-weight: 500; letter-spacing: -.02em; text-wrap: pretty; }
-.contact-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px; }
-.contact-email { margin-top: 28px; color: var(--link); font-size: 17px; overflow-wrap: anywhere; }
-.contact-email:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Contact: one dark card (copy + live world clock), then three facts. */
+.contact { position: relative; }
+.contact-card {
+  --fg: #f5f5f7; --fg-2: #a1a1a6; --link: #2997ff; --line: rgba(255, 255, 255, .14);
+  position: relative; overflow: clip; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 64px);
+  padding: clamp(36px, 6vw, 80px); border-radius: var(--r-tile); background: #000; color: var(--fg);
+}
+:root[data-theme='dark'] .contact-card { background: #161617; }
+.mesh-card { z-index: -1; opacity: .5; -webkit-mask-image: none; mask-image: none; }
+.contact-eyebrow { font-size: 17px; font-weight: 600; color: var(--fg-2); }
+.contact-h { margin-top: 10px; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.05; letter-spacing: -.028em; text-wrap: balance; }
+.contact-h .grad { display: block; }
+.contact-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 36px; }
+
+.clock {
+  padding: 28px; border-radius: 20px;
+  background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+}
+.clock-rows li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.clock-label { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.clock-rows li:first-child { padding-top: 0; }
+.clock-city { font-size: 17px; font-weight: 600; }
+.clock-state { font-size: 13px; font-weight: 500; color: var(--fg-2); }
+.clock-state[data-open] { color: #30d158; }
+.clock-time { flex: none; text-align: right; font-size: clamp(28px, 3vw, 34px); font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.clock-meter { position: relative; height: 52px; margin-top: 22px; border-radius: 10px; background: rgba(255, 255, 255, .06); }
+.clock-band { position: absolute; height: 22px; border-radius: 6px; overflow: hidden; }
+.clock-band[data-row='0'] { top: 4px; background: linear-gradient(90deg, var(--spec-1), var(--spec-2)); }
+.clock-band[data-row='1'] { top: 26px; background: linear-gradient(90deg, var(--spec-2), var(--spec-3)); }
+.clock-band em { display: block; padding: 0 8px; font-style: normal; font-size: 11px; font-weight: 600; line-height: 22px; color: #1d1d1f; white-space: nowrap; }
+.clock-now { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .15); }
+.clock-axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.clock-cap { margin-top: 12px; font-size: 12px; color: var(--fg-2); }
+
+.perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(24px, 4vw, 48px); margin-top: clamp(48px, 6vw, 72px); }
+.perk-icon { color: var(--fg); }
+.perks h3 { margin-top: 16px; font-size: 21px; line-height: 1.2; letter-spacing: -.015em; font-weight: 600; }
+.perks p { margin-top: 8px; color: var(--fg-2); text-wrap: pretty; }
+@media (max-width: 833px) {
+  .contact-card { grid-template-columns: 1fr; }
+  .perks { grid-template-columns: 1fr; gap: 32px; }
+}
 
 /* Footer */
 .foot { background: var(--bg-alt); color: var(--fg-2); font-size: 12px; line-height: 1.33; letter-spacing: -.01em; padding: 18px 0 24px; border-top: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
@@ -390,6 +424,54 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   .seg button { font-size: 14px; padding: 0 6px; }
   .exp-results { gap: 20px 32px; }
 }
+/*
+  Motion, after apple.com: scroll-linked and reversible, ease-out on scroll, springs only for UI.
+  Everything sits behind no-preference; scroll-driven parts need html.sda (set by Reveal when supported).
+*/
+@media (prefers-reduced-motion: no-preference) {
+  /* Ambient: the mesh breathes when the page is still. */
+  .mesh { animation: drift 16s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate3d(-2%, 2%, 0) scale(1.06) rotate(2deg); } }
+
+  /* Hero materializes on load: lead (name) then followers, 80ms apart. */
+  .hero-inner > * { animation: materialize .9s var(--ease) both; }
+  .hero-inner > :nth-child(2) { animation-delay: .08s; }
+  .hero-inner > :nth-child(3) { animation-delay: .16s; }
+  .hero-inner > :nth-child(4) { animation-delay: .24s; }
+  @keyframes materialize { from { opacity: 0; transform: translateY(24px); filter: blur(10px); } }
+
+  /* Hero recedes as you leave it. */
+  .sda .hero-inner { animation: recede linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
+  @keyframes recede { to { opacity: 0; transform: scale(.9) translateY(-6vh); } }
+
+  /* Generic reveal: rise and settle, tied to scroll. */
+  .sda .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+  @keyframes rise { from { opacity: 0; transform: translateY(64px) scale(.97); } }
+
+  /* Section titles wipe up line by line. */
+  .sda .title.reveal { animation-name: wipe; animation-range: entry 10% cover 30%; }
+  @keyframes wipe { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(32px); } to { clip-path: inset(-20% 0 -30% 0); } }
+
+  /* Bento tiles grow into place; the ring draws its value. */
+  .sda .hl.reveal { animation-name: grow; animation-range: entry 0% cover 32%; }
+  @keyframes grow { from { opacity: 0; transform: translateY(80px) scale(.9); } }
+  .sda .hl-ring { view-timeline-name: --ring; }
+  .sda .ring-value { animation: draw linear both; animation-timeline: --ring; animation-range: entry 40% cover 60%; }
+  @keyframes draw { from { stroke-dasharray: 0 754; } }
+
+  /* Work cover drifts as it passes. */
+  .sda .work-art { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  @keyframes settle { from { transform: translateY(40px); } to { transform: translateY(-40px); } }
+
+  /* The page turns dark as the black chapter arrives. */
+  .sda .band-dark { animation: to-dark linear both; animation-timeline: view(); animation-range: entry 5% entry 40%; }
+  @keyframes to-dark { from { background-color: var(--bg); } }
+
+  /* Closing headline scales up into view. */
+  .sda .contact-card.reveal { animation-name: zoom-in; animation-range: entry 0% cover 35%; }
+  @keyframes zoom-in { from { opacity: 0; transform: scale(.9); } }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }

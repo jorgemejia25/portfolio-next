@@ -3,6 +3,9 @@
 import { useEffect, useState } from 'react';
 import { nav, EMAIL } from '@/lib/content';
 
+// Desktop shows only the main three; the mobile menu lists every section.
+const MINOR = new Set(['#highlights', '#toolkit']);
+
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -37,7 +40,7 @@ export function Nav() {
       <div className="nav-bar wrap">
         <a href="#top" className="nav-id" onClick={() => setOpen(false)}>Jorge Mejía</a>
         <nav aria-label="Sections" className="nav-links" id="nav-links">
-          {nav.map((n) => <a key={n.href} href={n.href} onClick={() => setOpen(false)}>{n.label}</a>)}
+          {nav.map((n) => <a key={n.href} href={n.href} data-minor={MINOR.has(n.href) || undefined} onClick={() => setOpen(false)}>{n.label}</a>)}
         </nav>
         <div className="nav-end">
           <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Toggle dark mode">

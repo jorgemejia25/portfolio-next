@@ -16,7 +16,7 @@ function Ring({ value }: { value: number }) {
         </linearGradient>
       </defs>
       <circle cx="150" cy="150" r={r} fill="none" stroke="var(--ring-track)" strokeWidth="26" />
-      <circle cx="150" cy="150" r={r} fill="none" stroke="url(#ring-grad)" strokeWidth="26" strokeLinecap="round"
+      <circle className="ring-value" cx="150" cy="150" r={r} fill="none" stroke="url(#ring-grad)" strokeWidth="26" strokeLinecap="round"
         strokeDasharray={`${(value / 100) * c} ${c}`} transform="rotate(-90 150 150)" />
     </svg>
   );
