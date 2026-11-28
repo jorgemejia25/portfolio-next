@@ -1,0 +1,23 @@
+'use client';
+
+import { useRef, useState } from 'react';
+
+export function DemoCopyEmail({ email }: { email: string }) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  }
+  return (
+    <button type="button" className="v3-btn" onClick={copy} data-copied={copied || undefined}>
+      <span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span>
+    </button>
+  );
+}
