@@ -161,7 +161,7 @@ body:has(.v3) { background: var(--paper, #fff); }
 .v3-sl-key [data-k='current']::before { background: color-mix(in srgb, var(--cobalt) 18%, transparent); }
 
 /* Profile strip (CV summary) */
-.v3-profile { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; margin-bottom: 56px; }
+.v3 .v3-profile { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; margin-bottom: 56px; }
 .v3-profile > div { display: flex; flex-direction: column-reverse; gap: 6px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .v3-profile dd { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1; }
 .v3-profile dt { color: var(--mute); font-size: 0.9375rem; max-width: 30ch; }
@@ -204,6 +204,38 @@ body:has(.v3) { background: var(--paper, #fff); }
 .v3-e-art .ascii-radar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.5); }
 .v3-e-art .ascii-muted { color: oklch(0.98 0.01 262 / 0.45); }
 .v3-e-art .ascii-accent { color: oklch(0.98 0.01 262); }
+
+/* ---------- Scroll motion (AOS). Hidden only after AOS marks .aos-init, so no-JS stays visible. ---------- */
+@keyframes v3-rise-in { from { opacity: 0; transform: translateY(18px); } }
+@keyframes v3-draw-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes v3-pop-in { from { opacity: 0; } }
+.aos-init[data-aos]:not(.aos-animate) { opacity: 0; }
+.aos-init[data-aos='v3-draw']:not(.aos-animate) { opacity: 1; clip-path: inset(0 100% 0 0); }
+.aos-animate[data-aos='v3-rise'] { animation: v3-rise-in 620ms var(--ease-out) var(--d, 0ms) both; }
+.aos-animate[data-aos='v3-draw'] { animation: v3-draw-in 700ms var(--ease-out) var(--d, 0ms) both; }
+.aos-animate[data-aos='v3-pop'] { animation: v3-pop-in 400ms var(--ease-out) var(--d, 0ms) both; }
+
+/* ---------- Timeline reading cursor ---------- */
+.v3-scrub { position: relative; }
+.v3-scrub-line { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--link); pointer-events: none; z-index: 2; }
+.v3-scrub-line span {
+  position: absolute; top: 8px; left: 6px; padding: 2px 6px; white-space: nowrap;
+  background: var(--link); color: var(--paper); font-size: 0.75rem;
+}
+
+/* ---------- Sticky minimap: where you are in the log ---------- */
+.v3-mini { position: sticky; top: 64px; z-index: 6; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.v3-mini-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-items: center; gap: 24px; min-height: 52px; }
+.v3 .v3-mini-label { display: flex; align-items: baseline; gap: 14px; min-width: 0; font-size: 0.875rem; }
+.v3-mini-label .v3-mono:first-child { color: var(--link); }
+.v3-mini-title { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v3-mini-when { color: var(--mute); white-space: nowrap; }
+.v3-mini-track { position: relative; height: 24px; }
+.v3-mini-track a { position: absolute; height: 3px; background: color-mix(in srgb, var(--ink) 22%, transparent); transition: background-color 200ms var(--ease-out), transform 200ms var(--ease-out); }
+.v3-mini-track a[data-point] { width: 5px; height: 5px; margin-left: -2px; margin-top: -1px; border-radius: 999px; }
+.v3-mini-track a[data-on] { background: var(--link); transform: scaleY(1.7); }
+.v3-mini-track a[data-on][data-point] { transform: scale(1.6); }
+.v3-e { scroll-margin-top: 132px; }
 
 /* ---------- Toolkit ---------- */
 .v3-toolkit { padding-block: clamp(56px, 8vw, 96px) clamp(72px, 10vw, 128px); }
@@ -283,6 +315,10 @@ body:has(.v3) { background: var(--paper, #fff); }
   .v3-sl-item { padding: 0 8px; font-size: 0.8125rem; }
   .v3-sl-key { padding-left: 0; }
   .v3-profile { grid-template-columns: 1fr; gap: 16px; }
+  .v3-mini { top: 56px; }
+  .v3-mini-inner { grid-template-columns: 1fr; gap: 0; padding-block: 8px; }
+  .v3-mini-when { display: none; }
+  .v3-mini-track { height: 22px; }
   .v3-e { padding: 28px 0 32px; }
   .v3-e:target { box-shadow: none; }
   .v3-toolkit dl > div { grid-template-columns: 1fr; }
@@ -290,6 +326,7 @@ body:has(.v3) { background: var(--paper, #fff); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .aos-init[data-aos] { opacity: 1 !important; clip-path: none !important; animation: none !important; }
   .v3-hero-copy > * { animation: none; }
   .v3 * { transition-duration: 0ms !important; }
 }

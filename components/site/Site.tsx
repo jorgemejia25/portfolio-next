@@ -2,12 +2,14 @@ import { AsciiArt } from '../atoms/AsciiArt';
 import { TopBar } from './TopBar';
 import { CopyEmail } from './CopyEmail';
 import { ShipLog } from './ShipLog';
+import { Motion } from './Motion';
 import { skills, links } from '@/lib/data';
 
 const EMAIL = 'devjorgemejia@gmail.com';
 export function Site() {
   return (
     <div className="v3">
+      <Motion />
       <TopBar email={EMAIL} />
 
       <main id="top">
@@ -33,7 +35,7 @@ export function Site() {
 
         <section className="v3-wrap v3-toolkit" aria-labelledby="kit-h">
           <h2 id="kit-h" className="v3-section-title">Toolkit</h2>
-          <dl>
+          <dl data-aos="v3-rise">
             {skills.map(([k, v]) => <div key={k}><dt>{k === 'ai' ? 'AI' : k[0].toUpperCase() + k.slice(1)}</dt><dd>{v}</dd></div>)}
             <div><dt>Education</dt><dd>B.S. Computer Science &amp; Systems Engineering, Universidad de San Carlos · 2023–2026, thesis pending approval</dd></div>
             <div><dt>Languages</dt><dd>Spanish (native); English, professional working proficiency (C1 self-assessed, B2 certified by UVG), used daily in meetings, docs and code review</dd></div>
@@ -44,7 +46,7 @@ export function Site() {
 
       <footer id="contact" className="v3-cobalt v3-foot">
         <div className="v3-wrap">
-          <div className="v3-foot-grid">
+          <div className="v3-foot-grid" data-aos="v3-rise">
             <div>
               <h2 className="v3-foot-q">Hiring remotely? I’m in your workday.</h2>
               <p className="v3-foot-note">Open to remote work with international teams · overlaps US Central time</p>

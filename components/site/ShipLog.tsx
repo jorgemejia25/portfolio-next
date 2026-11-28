@@ -1,12 +1,18 @@
 import type { CSSProperties } from 'react';
 import { AsciiArt } from '../atoms/AsciiArt';
 import { AXIS, ENTRIES, LANES, PROFILE, type Entry } from '@/lib/log';
+import { Scrub } from './Scrub';
+import { Minimap } from './Minimap';
+
+// Bars draw in chronological order, so the stagger tells the story left to right.
+const ORDER = [...ENTRIES].sort((a, b) => a.span.start - b.span.start).map((e) => e.id);
 
 const x = (t: number) => `${((t - AXIS.from) / (AXIS.to - AXIS.from)) * 100}%`;
 
 function Timeline() {
   return (
-    <nav className="v3-sl-chart" aria-label="Career timeline, 2021 to present. Each item jumps to its entry.">
+    <Scrub>
+    <nav id="sl-chart" className="v3-sl-chart" aria-label="Career timeline, 2021 to present. Each item jumps to its entry.">
       <div className="v3-sl-axis" aria-hidden="true">
         {AXIS.years.map((y) => <span key={y} className="v3-sl-year" style={{ left: x(y) }}><span className="v3-mono">{y}</span></span>)}
       </div>
@@ -20,13 +26,16 @@ function Timeline() {
                 key={id}
                 href={`#e-${id}`}
                 className="v3-sl-item"
+                data-aos={span.precision === 'point' ? 'v3-pop' : 'v3-draw'}
+                data-aos-anchor="#sl-chart"
                 data-precision={span.precision}
                 data-current={current || undefined}
                 style={{
                   left: x(span.start),
                   width: span.precision === 'point' ? undefined : `calc(${x(span.end)} - ${x(span.start)})`,
                   top: `calc(${span.row} * var(--row-h))`,
-                }}
+                  '--d': `${ORDER.indexOf(id) * 110 + 150}ms`,
+                } as CSSProperties}
               >
                 <span className="v3-sl-label">{span.label}</span>
                 <span className="v3-sr">, {when}</span>
@@ -41,13 +50,14 @@ function Timeline() {
         <span data-k="current">Current</span>
       </p>
     </nav>
+    </Scrub>
   );
 }
 
 function EntryView({ e }: { e: Entry }) {
   const hasAside = Boolean(e.results?.length || e.art);
   return (
-    <article id={`e-${e.id}`} className="v3-e" data-kind={e.kind} data-aside={hasAside || undefined} data-current={e.current || undefined}>
+    <article id={`e-${e.id}`} data-aos="v3-rise" className="v3-e" data-kind={e.kind} data-aside={hasAside || undefined} data-current={e.current || undefined}>
       <div className="v3-e-meta">
         <p className="v3-e-kind">{e.current ? 'Now' : e.kind}</p>
         <p className="v3-mono v3-e-when">{e.when}</p>
@@ -86,7 +96,7 @@ function EntryView({ e }: { e: Entry }) {
       </div>
 
       {hasAside && (
-        <aside className="v3-e-aside">
+        <aside className="v3-e-aside" data-aos="v3-rise" style={{ '--d': '140ms' } as CSSProperties}>
           {e.results && (
             <dl className="v3-e-results">
               {e.results.map((r) => <div key={r.label}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
@@ -103,10 +113,11 @@ export function ShipLog() {
   return (
     <div className="v3-sl">
       <dl className="v3-profile">
-        {PROFILE.map((p) => <div key={p.value}><dt>{p.label}</dt><dd>{p.value}</dd></div>)}
+        {PROFILE.map((p, i) => <div key={p.value} data-aos="v3-rise" style={{ '--d': `${i * 90}ms` } as CSSProperties}><dt>{p.label}</dt><dd>{p.value}</dd></div>)}
       </dl>
       <Timeline />
       <div className="v3-entries">
+        <Minimap />
         {ENTRIES.map((e) => <EntryView key={e.id} e={e} />)}
       </div>
     </div>
