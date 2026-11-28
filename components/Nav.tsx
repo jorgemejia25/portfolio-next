@@ -5,6 +5,15 @@ import { nav, EMAIL } from '@/lib/content';
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Transparent over the hero, frosted once the page moves (as on apple.com).
+  useEffect(() => {
+    const onScroll = () => setScrolled(scrollY > 8);
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -24,7 +33,7 @@ export function Nav() {
   }
 
   return (
-    <header className="nav" data-open={open || undefined}>
+    <header className="nav" data-open={open || undefined} data-scrolled={scrolled || undefined}>
       <div className="nav-bar wrap">
         <a href="#top" className="nav-id" onClick={() => setOpen(false)}>Jorge Mejía</a>
         <nav aria-label="Sections" className="nav-links" id="nav-links">

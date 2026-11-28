@@ -5,10 +5,24 @@ import { Projects } from './Projects';
 import { Experience } from './Experience';
 import { CopyEmail } from './CopyEmail';
 import { Reveal } from './Reveal';
-import { EMAIL, PHONE, links, specs } from '@/lib/content';
+import { EMAIL, PHONE, links, nav, projects, specs } from '@/lib/content';
 
 function Chevron() {
   return <svg className="chev" width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1 6.5 6l-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
+// From the CV: owns requirements to nightly deployments, end to end.
+const STATEMENT = 'I shape requirements with stakeholders, design the architecture, write the code, review it, and run the nightly deployments.';
+const STATEMENT_END = 'End to end.';
+
+/** Words light up one line at a time as they cross the middle of the screen (CSS scroll timeline, static fallback). */
+function Statement() {
+  return (
+    <p className="statement">
+      {STATEMENT.split(' ').map((w, i) => <span key={i} className="w">{w} </span>)}
+      <span className="w w-grad"><span className="grad">{STATEMENT_END}</span></span>
+    </p>
+  );
 }
 
 export function Site() {
@@ -32,7 +46,7 @@ export function Site() {
           </div>
         </section>
 
-        <section id="highlights" className="section" aria-labelledby="hl-h">
+        <section id="highlights" className="section band-gray" aria-labelledby="hl-h">
           <div className="wrap">
             <h2 id="hl-h" className="title reveal">Get the highlights.</h2>
             <Highlights />
@@ -46,15 +60,16 @@ export function Site() {
           </div>
         </section>
 
-        <section id="experience" className="section" aria-labelledby="exp-h">
+        <section id="experience" className="section band-dark" aria-labelledby="exp-h">
           <div className="wrap">
+            <Statement />
             <h2 id="exp-h" className="title reveal">Five years. Three teams.</h2>
             <div className="reveal"><Experience /></div>
           </div>
         </section>
 
-        <section id="toolkit" className="section" aria-labelledby="kit-h">
-          <div className="wrap">
+        <section id="toolkit" className="section band-gray" aria-labelledby="kit-h">
+          <div className="wrap wrap-narrow">
             <h2 id="kit-h" className="title reveal">Tech specs.</h2>
             <dl className="specs reveal">
               {specs.map((s) => (
@@ -77,19 +92,37 @@ export function Site() {
             <a className="btn btn-lg" href={`mailto:${EMAIL}`}>Email me</a>
             <CopyEmail email={EMAIL} />
           </div>
-          <a className="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <Availability />
         </div>
       </section>
 
       <footer className="foot">
         <div className="wrap">
-          <nav className="foot-links" aria-label="Elsewhere">
-            {links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
-            <a href={PHONE.href}>{PHONE.label}</a>
-          </nav>
+          <p className="foot-note">Every figure on this page comes from my CV.</p>
+          <div className="foot-cols">
+            <nav aria-labelledby="f-sections">
+              <h3 id="f-sections">Sections</h3>
+              <ul>{nav.map((n) => <li key={n.href}><a href={n.href}>{n.label}</a></li>)}</ul>
+            </nav>
+            <nav aria-labelledby="f-work">
+              <h3 id="f-work">Work</h3>
+              <ul>{projects.map((p) => <li key={p.name}><a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a></li>)}</ul>
+            </nav>
+            <nav aria-labelledby="f-else">
+              <h3 id="f-else">Elsewhere</h3>
+              <ul>{links.map((l) => <li key={l.label}><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a></li>)}</ul>
+            </nav>
+            <div>
+              <h3>Contact</h3>
+              <ul>
+                <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+                <li><a href={PHONE.href}>{PHONE.label}</a></li>
+                <li>Guatemala City · Remote</li>
+              </ul>
+            </div>
+          </div>
           <div className="foot-base">
-            <span>Copyright © 2026 Jorge Mejía. Guatemala City.</span>
+            <span>Copyright © 2026 Jorge Mejía. All rights reserved.</span>
             <a href="#top">Back to top</a>
           </div>
         </div>
