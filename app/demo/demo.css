@@ -198,7 +198,9 @@ body:has(.v3) { background: var(--bg, #121419); }
 /* ---------- Small screens ---------- */
 @media (max-width: 760px) {
   .v3-time { display: none; }
-  .v3-nav a { padding: 0 8px; }
+  .v3-header-inner { gap: 4px; }
+  .v3-nav { gap: 0; }
+  .v3-nav a { padding: 0 7px; font-size: 0.875rem; }
   .v3-hero { min-height: calc(100svh - 56px); }
   .v3-hero-art::after { background: linear-gradient(to top, var(--bg) 30%, transparent 75%); }
   .v3-feature { grid-template-columns: 1fr; }
