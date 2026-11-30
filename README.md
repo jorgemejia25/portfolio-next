@@ -13,7 +13,7 @@ Open http://localhost:3000. Run `npm run build` and `npm start` for a production
 
 - `lib/profile.ts`: the personal sections: About note, Now, How I ship, the quote slot (shown only once set) and the colophon. Update `NOW` and `NOW_UPDATED` as things change.
 - `lib/cases.ts`: the four case files, Daury field notes and the toolkit ("used in" links).
-- `lib/portrait.ts` and `public/jorge.jpg`: the ASCII and two-tone versions of the portrait, generated from the same crop of the source photo.
+- `lib/portrait.ts`: the ASCII portrait, generated from the source photo with the background removed and the lighting evened out.
 - `lib/log.ts`: timeline entries for the Experience section.
 - `lib/data.ts`: links, projects and skills that the two files above draw from.
 - `lib/ascii.ts`: ASCII frame equations, including the case plates and their develop pass.

@@ -120,13 +120,10 @@ html { scroll-padding-top: calc(var(--top-h) + 8px); }
 /* ---------- About: portrait, note in first person, now ---------- */
 .about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
 .portrait { grid-column: 1 / span 5; margin: 0; }
-.portrait-frame { position: relative; aspect-ratio: 720 / 931; overflow: hidden; container-type: inline-size; }
-.portrait-frame img { display: block; width: 100%; height: auto; transition: opacity 600ms ease; }
-.portrait-frame pre { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: calc(100cqw / 38.4)/1.05 var(--mono); white-space: pre; color: var(--on-band); opacity: 0; transition: opacity 500ms ease; user-select: none; }
-.portrait[data-ascii] img { opacity: 0; }
-.portrait[data-ascii] pre { opacity: 1; }
-.portrait figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; font-size: 0.75rem; color: var(--band-mute); }
-.portrait-toggle { flex: none; white-space: nowrap; padding: 7px 10px; border: 1px solid var(--band-rule); border-radius: 6px; background: none; color: var(--on-band); font-size: 0.75rem; cursor: pointer; transition: border-color 160ms ease; }
+.portrait-frame { padding: 20px 16px 4px; container-type: inline-size; }
+/* 96 columns of a 0.6em-wide mono fill the frame exactly (96 × 0.6 = 57.6). */
+.portrait-frame pre { font: calc(100cqw / 57.6)/1.05 var(--mono); white-space: pre; color: var(--on-band); user-select: none; }
+.portrait figcaption { padding: 12px 16px 14px; font-size: 0.75rem; color: var(--band-mute); }
 .about-text { grid-column: 7 / span 6; display: grid; gap: 48px; }
 .note { display: grid; gap: 18px; }
 .note p { max-width: 40ch; font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem); line-height: 1.42; letter-spacing: -0.012em; }
@@ -297,7 +294,6 @@ html { scroll-padding-top: calc(var(--top-h) + 8px); }
   .kit-used a:hover { text-decoration-color: var(--accent); }
   .contact-email:hover { text-decoration-color: var(--on-band); }
   .contact-base a:hover { color: var(--on-band); }
-  .portrait-toggle:hover { border-color: var(--on-band); }
 }
 
 /* ---------- Tablet: hero and case files stack ---------- */
