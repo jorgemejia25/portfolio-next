@@ -152,10 +152,3 @@ export const LANES: { lane: Lane; rows: number }[] = [
   { lane: 'Recognition', rows: 1 },
   { lane: 'Education', rows: 1 },
 ];
-
-/** Profile facts from the CV summary and additional information. */
-export const PROFILE = [
-  { value: '5 yrs', label: 'building web apps, REST APIs and microservices in production' },
-  { value: '3', label: 'sectors: legal-tech, delivery and corporate platforms' },
-  { value: 'US Central', label: 'time overlap; daily English with remote teams' },
-];

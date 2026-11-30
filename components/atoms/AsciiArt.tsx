@@ -42,7 +42,7 @@ export function AsciiArt({ kind }: { kind: AsciiKind }) {
     const resize = () => {
       const context = document.createElement('canvas').getContext('2d');
       if (context) {
-        context.font = '8px "Fragment Mono", monospace';
+        context.font = `8px ${getComputedStyle(layers[0]).fontFamily}`;
         engine.cw = context.measureText('M').width || 4.8;
       }
       engine.columns = Math.min(300, Math.ceil(Math.max(0, element.clientWidth - (kind === 'footer' ? 0 : 16)) / engine.cw));
@@ -57,7 +57,7 @@ export function AsciiArt({ kind }: { kind: AsciiKind }) {
     observer.observe(element);
     const ro = new ResizeObserver(resize);
     ro.observe(element);
-    document.fonts.load('8px "Fragment Mono"').catch(() => {}).then(() => {
+    document.fonts.ready.then(() => {
       if (disposed) return;
       ready = true;
       resize();

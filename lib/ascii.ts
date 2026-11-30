@@ -127,3 +127,39 @@ export class AsciiEngine {
     return {bg, fg: '', ac: ''};
   }
 }
+
+// ---------- Case plates: one generator per case, plus a "develop" pass that resolves from noise. ----------
+export type PlateKind = 'ecg' | 'grid' | 'contours' | 'ripple';
+export const PLATE_ROWS = TR;
+const NOISE = '.:-=+*#';
+
+function plateGen(kind: PlateKind, t: number, cols: number): (x: number, y: number) => number {
+  if (kind === 'ecg') return GENS[1](t);
+  if (kind === 'grid') return GENS[4](t);
+  if (kind === 'contours') return GENS[2](t);
+  return (x, y) => {
+    const dx = (x - cols * .5) * .5, dy = y - TR * .5, d = Math.sqrt(dx * dx + dy * dy);
+    return (.5 + .5 * Math.sin(d * .8 - t * .3)) * Math.max(0, 1 - d / 40);
+  };
+}
+
+/** `dev` runs 0 → 1 while a plate develops; below 1, unrevealed cells show flicker. */
+export function plateFrame(kind: PlateKind, t: number, cols: number, dev = 1, seed = 0) {
+  const f = plateGen(kind, t, cols), R = RAMPS.classic, n = R.length - 1;
+  let bg = '', fg = '';
+  for (let y = 0; y < TR; y++) {
+    let a = '', b = '';
+    for (let x = 0; x < cols; x++) {
+      const v = Math.max(0, Math.min(1, f(x, y))), ch = R[Math.round(v * n)];
+      let cb = ' ', cf = ' ';
+      if (v >= .6) cf = ch; else if (v > .04) cb = ch;
+      if (dev < 1 && dev < hash(x, y, 1) * .75 + (x / cols) * .25) {
+        cf = ' ';
+        cb = hash(x, y, seed) < .3 ? NOISE[Math.floor(hash(y, x, seed) * NOISE.length)] : ' ';
+      }
+      a += cb; b += cf;
+    }
+    bg += a + '\n'; fg += b + '\n';
+  }
+  return { bg, fg };
+}

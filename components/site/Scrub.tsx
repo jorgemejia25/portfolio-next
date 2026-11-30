@@ -12,7 +12,7 @@ export function Scrub({ children }: { children: ReactNode }) {
 
   function move(e: PointerEvent<HTMLDivElement>) {
     if (e.pointerType !== 'mouse') return;
-    const axis = ref.current?.querySelector<HTMLElement>('.v3-sl-axis');
+    const axis = ref.current?.querySelector<HTMLElement>('.tl-axis');
     if (!axis || !ref.current) return;
     const box = axis.getBoundingClientRect();
     const f = (e.clientX - box.left) / box.width;
@@ -24,11 +24,11 @@ export function Scrub({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div ref={ref} className="v3-scrub" onPointerMove={move} onPointerLeave={() => setAt(null)}>
+    <div ref={ref} className="scrub" onPointerMove={move} onPointerLeave={() => setAt(null)}>
       {children}
       {at && (
-        <span className="v3-scrub-line" style={{ left: at.left }} aria-hidden="true">
-          <span className="v3-mono">{at.label}</span>
+        <span className="scrub-line" style={{ left: at.left }} aria-hidden="true">
+          <span className="mono">{at.label}</span>
         </span>
       )}
     </div>
