@@ -16,9 +16,8 @@ export function CopyEmail({ email }: { email: string }) {
     }
   }
   return (
-    <button type="button" className="more more-btn" onClick={copy} data-copied={copied || undefined}>
-      <span aria-live="polite">{copied ? 'Copied to clipboard' : 'Copy email'}</span>
-      {!copied && <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1 6.5 6l-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+    <button type="button" className="v3-btn" onClick={copy} data-copied={copied || undefined}>
+      <span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span>
     </button>
   );
 }
