@@ -62,7 +62,7 @@ export const ENTRIES: Entry[] = [
   },
   {
     id: 'ilan', kind: 'Award',
-    title: '1st place, ILAN Awards 2026', role: 'University Innovation', when: 'Oct 26, 2026', where: 'Innovation Network (ILAN) Guatemala',
+    title: '1st place, ILAN Innovation Awards 2026', role: 'University Innovation', when: 'Oct 26, 2026', where: 'Israel Latin American Network (ILAN) Foundation · Guatemala',
     summary: 'First place in the University Innovation category, awarded for Daury.',
     results: [{ value: '1st', label: 'place, University Innovation' }],
     span: { lane: 'Recognition', row: 0, start: m(2026, 10), end: m(2026, 10), precision: 'point', label: '1st · ILAN' },
@@ -76,11 +76,10 @@ export const ENTRIES: Entry[] = [
       items: [
         'Reads prescriptions with AI and organizes each treatment.',
         'Sends medication reminders and keeps a history the doctor can review.',
-        'Built in Spanish, with pricing designed for Guatemala.',
-        'Designed around surveys and conversations with caregivers.',
+                'Designed around surveys and conversations with caregivers.',
       ],
     }],
-    results: [{ value: '1st', label: 'ILAN Awards 2026' }],
+    results: [{ value: '1st', label: 'ILAN Innovation Awards 2026' }],
     tags: daury.tags,
     span: { lane: 'Products', row: 0, start: 2026, end: 2027, precision: 'year', label: 'Daury' },
   },

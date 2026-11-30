@@ -4,13 +4,17 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { useNow, workday } from './time';
 
 const NAV = [
+  { href: '#about', label: 'About' },
   { href: '#work', label: 'Work' },
+  { href: '#process', label: 'Process' },
   { href: '#experience', label: 'Experience' },
-  { href: '#toolkit', label: 'Toolkit' },
   { href: '#contact', label: 'Contact' },
 ];
 // Section ids in page order, each mapped to the nav item it belongs to.
-const SECTIONS: [string, string][] = [['work', '#work'], ['experience', '#experience'], ['toolkit', '#toolkit'], ['recognition', '#toolkit'], ['contact', '#contact']];
+const SECTIONS: [string, string][] = [
+  ['about', '#about'], ['work', '#work'], ['process', '#process'],
+  ['experience', '#experience'], ['toolkit', '#experience'], ['recognition', '#experience'], ['contact', '#contact'],
+];
 
 function shortStatus(open: string[], weekend: boolean, ready: boolean) {
   if (!ready) return 'Guatemala';

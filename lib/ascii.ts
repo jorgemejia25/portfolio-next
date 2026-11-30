@@ -163,3 +163,13 @@ export function plateFrame(kind: PlateKind, t: number, cols: number, dev = 1, se
   }
   return { bg, fg };
 }
+
+/** Develop pass for fixed ASCII art: unrevealed cells inside the shape flicker, spaces stay empty. */
+export function developText(text: string, progress: number, seed: number) {
+  if (progress >= 1) return text;
+  const lines = text.split('\n'), rows = lines.length;
+  return lines.map((line, y) => Array.from(line, (ch, x) => {
+    if (ch === ' ' || progress >= hash(x, y, 1) * .75 + (y / rows) * .25) return ch;
+    return hash(x, y, seed) < .5 ? NOISE[Math.floor(hash(y, x, seed) * NOISE.length)] : ' ';
+  }).join('')).join('\n');
+}

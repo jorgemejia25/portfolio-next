@@ -1,4 +1,4 @@
-// Case files. Every fact and number comes from the CV (Jorge-Mejia_CV_EN.pdf) or lib/data.ts.
+// Case files. Every fact and number comes from the CV (Jorge-Mejia_CV_EN.pdf), daury.cloud or lib/data.ts.
 import { projects, skills } from './data';
 import type { PlateKind } from './ascii';
 
@@ -20,23 +20,46 @@ export type Case = {
   groups?: { label: string; items: string[] }[];
   sites?: { name: string; href: string; role: string; text: string; tags: readonly string[] }[];
   tags?: readonly string[];
+  /** Field notes: what the research found and what it changed. */
+  field?: { stat: { value: string; label: string; source: string }; notes: { label: string; text: string }[] };
 };
 
 export const CASES: Case[] = [
   {
     id: 'daury', sector: 'Healthtech', name: 'Daury', href: daury.url,
-    role: 'Tech Lead', when: '2026', where: 'Guatemala', art: 'ecg',
+    role: 'Tech Lead', when: '2026', where: 'Made in Guatemala', art: 'ecg',
     summary: daury.description,
-    results: [{ value: '1st', label: 'place, University Innovation, ILAN Awards 2026' }],
-    groups: [{
-      label: 'What it does',
-      items: [
-        'Reads prescriptions with AI and organizes each treatment.',
-        'Sends medication reminders and keeps a history the doctor can review.',
-        'Built in Spanish, with pricing designed for Guatemala.',
-        'Designed around surveys and conversations with caregivers.',
+    results: [
+      { value: '1st', label: 'place, ILAN Innovation Awards 2026' },
+      { value: '6', label: 'languages, built for Latin America' },
+    ],
+    groups: [
+      {
+        label: 'What it does',
+        items: [
+          'Reminders with voice alerts and a step-by-step guide for every activity of the day.',
+          'Snap a prescription: AI reads the medications and builds the activities.',
+          'A care circle where the family hands off shifts with voice notes.',
+          'A report for the doctor with adherence, mood and incidents, exportable to PDF.',
+        ],
+      },
+      {
+        label: 'Model',
+        items: [
+          'Free for any family. Plus at $7.99/mo for several caregivers. Business at $116/mo for clinics and care centers.',
+          'Early access is opening in stages across Guatemala and Latin America.',
+        ],
+      },
+    ],
+    field: {
+      stat: { value: '57%', label: 'of caregivers keep track of everything from memory alone.', source: 'daury.cloud' },
+      notes: [
+        { label: 'Where it started', text: 'Pills at odd hours, shifts nobody writes down, appointments where the important things get forgotten. We lived it with our own families before writing a line of code.' },
+        { label: 'What we found', text: 'Care runs on memory, scattered notes and messages lost in the family chat. The caregiver carries everything, almost always in silence.' },
+        { label: 'What it changed', text: 'One activity at a time, read out loud, with large text and no medical jargon. It works offline, and you can start as a guest without an account.' },
+        { label: 'The name', text: 'Daury comes from “Daughter” by Pearl Jam: a reminder of who it is for, the daughters, sons and families who care.' },
       ],
-    }],
+    },
     tags: daury.tags,
   },
   {

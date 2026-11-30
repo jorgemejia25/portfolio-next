@@ -7,9 +7,11 @@ import { Overlap } from './Overlap';
 import { CopyEmail } from './CopyEmail';
 import { Scrub } from './Scrub';
 import { Play } from './Play';
+import { Portrait } from './Portrait';
 import { CASES, TOOLKIT, type Case } from '@/lib/cases';
 import { AXIS, ENTRIES, LANES } from '@/lib/log';
 import { links } from '@/lib/data';
+import { COLOPHON, NOTE, NOW, NOW_UPDATED, QUOTE, SHIP } from '@/lib/profile';
 
 const EMAIL = 'devjorgemejia@gmail.com';
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -34,7 +36,7 @@ function Hero() {
         <p className="hero-sub">Five years shipping web apps, APIs and microservices. Today, a legal-tech platform at ProfitSolv used across North America.</p>
         <dl className="proof">
           <div><dt>faster deploys at ProfitSolv</dt><dd>40%</dd></div>
-          <div><dt>ILAN Awards 2026, for Daury</dt><dd>1st</dd></div>
+          <div><dt>ILAN Innovation Awards, for Daury</dt><dd>1st</dd></div>
           <div><dt>in production</dt><dd>5 yrs</dd></div>
         </dl>
         <div className="actions">
@@ -43,6 +45,48 @@ function Hero() {
         </div>
       </div>
       <HeroCases />
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="wrap section" aria-labelledby="about-h">
+      <SectionHead n={1} id="about-h" title="About" />
+      <div className="about">
+        <Portrait />
+        <div className="about-text">
+          <div className="note">{NOTE.map((p) => <p key={p}>{p}</p>)}</div>
+          <div className="now">
+            <p className="mono now-head"><span>Now</span><span>Updated {NOW_UPDATED}</span></p>
+            <dl>{NOW.map((n) => <div key={n.label}><dt>{n.label}</dt><dd>{n.text}</dd></div>)}</dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Process() {
+  return (
+    <section id="process" className="wrap section" aria-labelledby="process-h">
+      <SectionHead n={3} id="process-h" title="How I ship with AI" meta="Claude Code" />
+      <p className="process-intro">{SHIP.intro}</p>
+      <Play className="ship">
+        <ol>
+          {SHIP.steps.map((s, i) => (
+            <li key={s.name} style={{ '--i': i } as CSSProperties}>
+              <span className="mono ship-n">{pad(i + 1)}</span>
+              <strong>{s.name}</strong>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <span className="ship-dot" aria-hidden="true" />
+      </Play>
+      <dl className="stats stats-row ship-results">
+        {SHIP.results.map((r) => <div key={r.label}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
+      </dl>
     </section>
   );
 }
@@ -73,6 +117,13 @@ function CaseFile({ c, i }: { c: Case; i: number }) {
             <ul>{g.items.map((it) => <li key={it}>{it}</li>)}</ul>
           </div>
         ))}
+        {c.field && (
+          <aside className="field" aria-label={`${c.name} field notes`}>
+            <p className="field-stat"><b>{c.field.stat.value}</b> <span>{c.field.stat.label}</span> <cite className="mono">{c.field.stat.source}</cite></p>
+            <h4 className="mono">Field notes</h4>
+            <dl>{c.field.notes.map((n) => <div key={n.label}><dt>{n.label}</dt><dd>{n.text}</dd></div>)}</dl>
+          </aside>
+        )}
         {c.sites && (
           <ul className="sites">
             {c.sites.map((s) => (
@@ -176,27 +227,31 @@ function Roles() {
 export function Site() {
   return (
     <div className="site">
-      <a className="skip" href="#work">Skip to case files</a>
+      <a className="skip" href="#about">Skip to content</a>
       <TopBar email={EMAIL} />
 
       <main id="top">
         <Hero />
 
+        <About />
+
         <section id="work" className="wrap section" aria-labelledby="work-h">
-          <SectionHead n={1} id="work-h" title="Case files" meta={`${CASES.length} projects`} />
+          <SectionHead n={2} id="work-h" title="Case files" meta={`${CASES.length} projects`} />
           <div className="cases">
             {CASES.map((c, i) => <CaseFile key={c.id} c={c} i={i} />)}
           </div>
         </section>
 
+        <Process />
+
         <section id="experience" className="wrap section" aria-labelledby="exp-h">
-          <SectionHead n={2} id="exp-h" title="Experience" meta="2021 – now" />
+          <SectionHead n={4} id="exp-h" title="Experience" meta="2021 – now" />
           <Timeline />
           <Roles />
         </section>
 
         <section id="toolkit" className="wrap section" aria-labelledby="kit-h">
-          <SectionHead n={3} id="kit-h" title="Toolkit" />
+          <SectionHead n={5} id="kit-h" title="Toolkit" />
           <dl className="kit">
             {TOOLKIT.map((k) => (
               <div key={k.group}>
@@ -215,12 +270,12 @@ export function Site() {
         </section>
 
         <section id="recognition" className="wrap section" aria-labelledby="rec-h">
-          <SectionHead n={4} id="rec-h" title="Recognition" />
+          <SectionHead n={6} id="rec-h" title="Recognition" />
           <div className="rec">
             <article>
-              <p className="mono rec-when">Oct 26, 2026 · Innovation Network (ILAN) Guatemala</p>
-              <h3><span className="rec-big">1st</span> place, ILAN Awards 2026</h3>
-              <p>University Innovation category, awarded for <a href="#case-daury">Daury</a>.</p>
+              <p className="mono rec-when">Oct 26, 2026 · Israel Latin American Network (ILAN) Foundation</p>
+              <h3><span className="rec-big">1st</span> place, ILAN Innovation Awards 2026</h3>
+              <p>University Innovation category, awarded to <a href="#case-daury">Daury</a> for its innovation, social impact and growth potential.</p>
             </article>
             <article>
               <p className="mono rec-when">2023 – 2026 · Guatemala City</p>
@@ -228,6 +283,12 @@ export function Site() {
               <p>B.S. Computer Science and Systems Engineering. Coursework completed; thesis submitted and pending approval.</p>
             </article>
           </div>
+          {QUOTE && (
+            <figure className="quote">
+              <blockquote><p>“{QUOTE.text}”</p></blockquote>
+              <figcaption><strong>{QUOTE.who}</strong> <span>{QUOTE.role}</span></figcaption>
+            </figure>
+          )}
         </section>
       </main>
 
@@ -247,6 +308,10 @@ export function Site() {
           </div>
           <Overlap />
         </div>
+        <section className="wrap colophon" aria-labelledby="colophon-h">
+          <h2 id="colophon-h" className="mono">Colophon</h2>
+          <dl>{COLOPHON.map((c) => <div key={c.label}><dt>{c.label}</dt><dd>{c.text}</dd></div>)}</dl>
+        </section>
         <div className="wrap contact-base">
           <span>© 2026 Jorge Mejía · Guatemala City</span>
           <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
