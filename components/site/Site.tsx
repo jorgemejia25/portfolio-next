@@ -57,6 +57,12 @@ function About() {
         <Portrait />
         <div className="about-text">
           <div className="note">{NOTE.map((p) => <p key={p}>{p}</p>)}</div>
+          {QUOTE && (
+            <figure className="quote">
+              <blockquote><p>“{QUOTE.text}”</p></blockquote>
+              <figcaption><strong>{QUOTE.who}</strong>{QUOTE.role && <span> {QUOTE.role}</span>}</figcaption>
+            </figure>
+          )}
           <div className="now">
             <p className="mono now-head"><span>Now</span><span>Updated {NOW_UPDATED}</span></p>
             <dl>{NOW.map((n) => <div key={n.label}><dt>{n.label}</dt><dd>{n.text}</dd></div>)}</dl>
@@ -283,12 +289,6 @@ export function Site() {
               <p>B.S. Computer Science and Systems Engineering. Coursework completed; thesis submitted and pending approval.</p>
             </article>
           </div>
-          {QUOTE && (
-            <figure className="quote">
-              <blockquote><p>“{QUOTE.text}”</p></blockquote>
-              <figcaption><strong>{QUOTE.who}</strong> <span>{QUOTE.role}</span></figcaption>
-            </figure>
-          )}
         </section>
       </main>
 

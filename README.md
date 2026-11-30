@@ -11,7 +11,7 @@ Open http://localhost:3000. Run `npm run build` and `npm start` for a production
 
 ## Where things live
 
-- `lib/profile.ts`: the personal sections: About note, Now, How I ship, the quote slot (shown only once set) and the colophon. Update `NOW` and `NOW_UPDATED` as things change.
+- `lib/profile.ts`: the personal sections: About note and quote, Now, How I ship and the colophon. Update `NOW` and `NOW_UPDATED` as things change.
 - `lib/cases.ts`: the four case files, Daury field notes and the toolkit ("used in" links).
 - `lib/portrait.ts`: the ASCII portrait, generated from the source photo with the background removed and the lighting evened out.
 - `lib/log.ts`: timeline entries for the Experience section.

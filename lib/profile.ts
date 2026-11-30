@@ -32,11 +32,11 @@ export const SHIP = {
   ],
 };
 
-/**
- * One real quote, used with permission. Leave as null until you have one:
- * the Recognition section only shows it when it is set.
- */
-export const QUOTE: { text: string; who: string; role: string } | null = null;
+/** A line to live by, shown in About under the note. Set to null to hide it. */
+export const QUOTE: { text: string; who: string; role?: string } | null = {
+  text: 'All you need is love',
+  who: 'The Beatles',
+};
 
 export const COLOPHON = [
   { label: 'Color', text: 'Añil and grana: the indigo and cochineal-red dyes Guatemala once exported.' },

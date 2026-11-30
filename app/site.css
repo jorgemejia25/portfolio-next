@@ -161,10 +161,10 @@ html { scroll-padding-top: calc(var(--top-h) + 8px); }
 .ship[data-play] li::before { animation: node 700ms ease calc(200ms + var(--i) * 478ms) backwards; }
 .stats.ship-results { margin-top: 48px; grid-template-columns: repeat(2, minmax(0, 18rem)); }
 
-.quote { margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--ink); }
+.quote { margin: 0; padding-left: 18px; border-left: 2px solid var(--accent); }
 .quote blockquote { margin: 0; }
 .quote p { max-width: 44ch; font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); line-height: 1.35; letter-spacing: -0.02em; }
-.quote figcaption { margin-top: 14px; font-size: 0.9375rem; }
+.quote figcaption { margin-top: 8px; font-size: 0.9375rem; color: var(--mute); }
 .quote figcaption span { color: var(--mute); }
 
 /* ---------- Experience: one timeline, roles expand in place ---------- */
