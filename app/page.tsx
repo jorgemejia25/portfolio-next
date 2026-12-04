@@ -1,16 +1,15 @@
-import { Fragment, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import { Clock } from '@/components/Clock';
 import { CopyEmail } from '@/components/CopyEmail';
 import { Icon } from '@/components/Icon';
-import { Maya, MayaNumber, Reg } from '@/components/Marks';
+import { Maya, Reg } from '@/components/Marks';
 import { NamePlate } from '@/components/NamePlate';
-import { Plate } from '@/components/Plate';
 import { Screen } from '@/components/Screen';
 import { ScrollFx } from '@/components/ScrollFx';
 import { ShipLoop } from '@/components/ShipLoop';
 import { Pill, Specs } from '@/components/Spec';
 import {
-  AXIS, CASES, COLOPHON, HERO, NOTE, NOW, NOW_UPDATED, PROFILE, RECOGNITION, ROLES, SHEETS, SHIP, TOOLKIT, type Case,
+  AXIS, CASES, HERO, NOTE, NOW, NOW_UPDATED, PROFILE, RECOGNITION, ROLES, SHEETS, SHIP, TOOLKIT, type Case,
 } from '@/lib/content';
 import { LOOP_SECONDS, PRESETS, familyName, type PresetId } from '@/lib/presets';
 
@@ -70,11 +69,6 @@ function Hero() {
         id="hero-h"
         words={[HERO.first, HERO.last]}
         label={`${HERO.first} ${HERO.last}, printed as a ${familyName(p.family).toLowerCase()}`}
-        slug={[
-          `Plate 00 · ${p.name}`,
-          <Fragment key="y"><MayaNumber n={2026} />Proof 2026</Fragment>,
-          plateSpec('masthead'),
-        ]}
         edge={`${PROFILE.name} · ${PROFILE.role} · ${PROFILE.city} · UTC−6`}
         band={
           <div className="hero-band">
@@ -269,18 +263,8 @@ function Contact() {
 }
 
 function Footer() {
-  const night = PRESETS.night;
   return (
-    <footer className="foot" aria-labelledby="colo-h">
-      <div className="wrap colo" data-reveal="up">
-        <div className="colo-text">
-          <div className="colo-top"><span className="meta">Colophon</span><Pill>Halftone</Pill></div>
-          <h2 id="colo-h" className="colo-name">{night.name}</h2>
-          <p className="meta colo-tag">{'<Portfolio year={2026} />'}</p>
-          <Specs items={COLOPHON} />
-        </div>
-        <Plate preset="night" label="Night Signal, the dot-screen plate this site is set in" className="colo-plate" />
-      </div>
+    <footer className="foot">
       <div className="wrap foot-base">
         <span>© 2026 {PROFILE.name} · {PROFILE.city}</span>
         <a className="lnk" href="#top">Back to top<Icon name="arrow-up" /></a>

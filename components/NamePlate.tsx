@@ -12,7 +12,7 @@ type Props = {
   as?: 'h1' | 'h3';
   id: string;
   /** Slug line: left, (optional) middle, right. */
-  slug: ReactNode[];
+  slug?: ReactNode[];
   /** What the plate shows, for assistive tech. */
   label: string;
   /**
@@ -42,7 +42,7 @@ export function NamePlate({ preset, words, as: Tag = 'h3', id, slug, label, vari
 
   const over = (
     <div className={`name-over${hero ? ' wrap' : ''}`} style={vars}>
-      <p className="slug meta">{slug.map((s, i) => <span key={i}>{s}</span>)}</p>
+      {slug && <p className="slug meta">{slug.map((s, i) => <span key={i}>{s}</span>)}</p>}
       <Tag id={id} ref={name} className="plate-name">
         {words.map((w, i) => (
           <Fragment key={w}>{i > 0 && ' '}<span data-ink>{w}</span></Fragment>

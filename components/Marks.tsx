@@ -21,21 +21,6 @@ export function Reg({ className }: { className?: string }) {
 }
 
 /**
- * A number written as stacked Maya place values (base 20, highest place on top), e.g. 2026 is
- * 5 · 1 · 6: one bar, one dot, then a dot over a bar.
- */
-export function MayaNumber({ n, className }: { n: number; className?: string }) {
-  const places: number[] = [];
-  let v = n;
-  do { places.unshift(v % 20); v = Math.floor(v / 20); } while (v > 0);
-  return (
-    <span className={`maya-stack${className ? ` ${className}` : ''}`} aria-hidden="true">
-      {places.map((d, i) => <Maya key={i} n={d} />)}
-    </span>
-  );
-}
-
-/**
  * Maya numeral, the dot-and-bar count used in Guatemala long before halftone:
  * dots for ones, bars for fives, a shell for zero. Shown beside the Arabic number it repeats.
  */

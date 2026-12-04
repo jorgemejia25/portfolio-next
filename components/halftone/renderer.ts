@@ -44,6 +44,8 @@ uniform float uAspect, uTime, uScale, uWarp, uLo, uHi;
 uniform vec2 uSeed;
 uniform int uMode;
 ${NOISE}
+// How far the field travels per loop: smaller is a slower, calmer drift.
+const float DRIFT = 0.13;
 void main(){
   vec2 uv = gl_FragCoord.xy / uFieldRes;
   float th = uTime * ${(Math.PI * 2 / LOOP_SECONDS).toFixed(8)};
@@ -53,8 +55,8 @@ void main(){
   if (uMode == 2) p *= vec2(0.4, 1.3);
   if (uMode == 3) p *= vec2(1.35, 0.5);
   p += uSeed;
-  vec2 q = vec2(fbm(p + 0.32 * c), fbm(p + vec2(5.2, 1.3) + 0.32 * vec2(-c.y, c.x)));
-  vec2 r = vec2(fbm(p + 1.1 * q + vec2(1.7, 9.2) + 0.22 * c2), fbm(p + 1.1 * q + vec2(8.3, 2.8) - 0.22 * c2.yx));
+  vec2 q = vec2(fbm(p + DRIFT * c), fbm(p + vec2(5.2, 1.3) + DRIFT * vec2(-c.y, c.x)));
+  vec2 r = vec2(fbm(p + 1.1 * q + vec2(1.7, 9.2) + 0.7 * DRIFT * c2), fbm(p + 1.1 * q + vec2(8.3, 2.8) - 0.7 * DRIFT * c2.yx));
   float v = 0.5 + 0.62 * fbm2(p + uWarp * r);
   if (uMode == 1) {
     vec2 o = (uv - vec2(0.32, 0.62)) * vec2(uAspect, 1.0);
