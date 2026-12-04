@@ -8,9 +8,10 @@ import { RunSheet } from '@/components/RunSheet';
 import { ScrollFx } from '@/components/ScrollFx';
 import { ShipLoop } from '@/components/ShipLoop';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { Workday } from '@/components/Workday';
 import { Pill, Specs } from '@/components/Spec';
 import {
-  CASES, HERO, NOTE, NOW, NOW_UPDATED, PROFILE, RECOGNITION, ROLES, SHEETS, SHIP, TOOLKIT, type Case,
+  CASES, HERO, NOTE, NOTE_MARK, NOW, NOW_UPDATED, PROFILE, RECOGNITION, ROLES, SHEETS, SHIP, TOOLKIT, type Case,
 } from '@/lib/content';
 import { LOOP_SECONDS, PRESETS, familyName, type PresetId } from '@/lib/presets';
 
@@ -162,6 +163,13 @@ function Work() {
   );
 }
 
+/** Sets one phrase of a sentence in an ink highlight that prints in as it scrolls into view. */
+function marked(text: string, phrase: string) {
+  const at = text.indexOf(phrase);
+  if (at < 0) return text;
+  return <>{text.slice(0, at)}<mark className="ink-mark">{phrase}</mark>{text.slice(at + phrase.length)}</>;
+}
+
 function About() {
   return (
     <section id="about" className="sheet paper about" aria-labelledby="about-h">
@@ -169,13 +177,18 @@ function About() {
       <div className="wrap">
         <SheetHead n={2} id="about-h" title="About" note={SHEETS.about} tone="paper" />
         <div className="about-body">
-          <div className="note" data-reveal="stagger">{NOTE.map((p) => <p key={p}>{p}</p>)}</div>
+          <div className="note" data-reveal="stagger">
+            {NOTE.map((p, i) => (
+              <p key={p}>{i === 0 ? marked(p, NOTE_MARK) : p}</p>
+            ))}
+          </div>
           <aside className="ticket" data-reveal="up" aria-labelledby="now-h">
             <p className="ticket-head meta"><span id="now-h">Now</span><span>Updated {NOW_UPDATED}</span></p>
             <Specs items={NOW} />
             <Reg className="ticket-reg" />
           </aside>
         </div>
+        <div data-reveal="up"><Workday /></div>
       </div>
     </section>
   );

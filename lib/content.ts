@@ -142,6 +142,9 @@ export const NOTE = [
   'Outside the day job I lead the tech side of Daury, a caregiving app that started among friends who had all cared for someone at home.',
 ];
 
+/** The phrase the About note marks in ink. */
+export const NOTE_MARK = 'owning the whole loop';
+
 export const NOW_UPDATED = 'Nov 2026';
 export const NOW: Spec[] = [
   { label: 'Shipping', value: 'The legal-tech platform at ProfitSolv' },
