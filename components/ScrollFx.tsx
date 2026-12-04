@@ -7,7 +7,7 @@ import { useEffect } from 'react';
  * - `[data-reveal]` enters once it scrolls into view (`up`, `wipe` or `stagger` for its children);
  * - `[data-stack]` cards stick under the nav and the next card slides over, dimming the last;
  * - `[data-count]` counts its leading number up from zero; `[data-odo="zero"]` counters roll up;
- * - `[data-words]` prints its words in as it scrolls through; `[data-drift]` screens drift.
+ * - `[data-words]` prints its words in as it scrolls through (`[data-progress]` just gets `--p`); `[data-drift]` screens drift.
  */
 export function ScrollFx() {
   useEffect(() => {
@@ -53,7 +53,7 @@ export function ScrollFx() {
     const STEP = 14;
     let raf = 0;
     // Scroll-linked: words of `[data-words]` print in one by one; `[data-drift]` screens drift.
-    const wordy = Array.from(document.querySelectorAll<HTMLElement>('[data-words]'));
+    const wordy = Array.from(document.querySelectorAll<HTMLElement>('[data-words], [data-progress]'));
     const drift = Array.from(document.querySelectorAll<HTMLElement>('[data-drift]'));
     const update = () => {
       raf = 0;

@@ -8,6 +8,7 @@ import { Odo } from '@/components/Odo';
 import { Screen } from '@/components/Screen';
 import { RunSheet } from '@/components/RunSheet';
 import { ScrollFx } from '@/components/ScrollFx';
+import { Seal } from '@/components/Seal';
 import { ShipLoop } from '@/components/ShipLoop';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Workday } from '@/components/Workday';
@@ -258,20 +259,36 @@ function Contact() {
     <section id="contact" className="sheet paper contact" aria-labelledby="contact-h">
       <Screen variant="horizon" className="tone-ink contact-screen" />
       <div className="wrap contact-in">
-        <p className="sheet-no meta"><Maya n={5} />Sheet 05</p>
-        <h2 id="contact-h" data-reveal="wipe"><span>Hiring remotely?</span> <span>I’m in your workday.</span></h2>
-        <p className="contact-note">Open to remote roles with international teams. Guatemala City is on UTC−6 all year: the same clock as US Central in winter, one hour behind it in summer.</p>
-        <a className="contact-email" href={MAILTO} data-reveal="up">devjorgemejia@<wbr />gmail.com</a>
-        <div className="actions">
-          <a className="btn btn-primary" href={MAILTO}><Icon name="mail" />Email me</a>
-          <CopyEmail email={PROFILE.email} />
+        <div className="contact-main">
+          <p className="sheet-no meta"><Maya n={5} />Sheet 05</p>
+          <h2 id="contact-h" data-progress><span>Hiring remotely?</span> <span>I’m in your workday.</span></h2>
+          <p className="contact-note" data-reveal="up">Open to remote roles with international teams. Guatemala City is on UTC−6 all year: the same clock as US Central in winter, one hour behind it in summer.</p>
+          <a className="contact-email" href={MAILTO} data-reveal="up">devjorgemejia@<wbr />gmail.com</a>
+          <div className="actions" data-reveal="up">
+            <a className="btn btn-primary" href={MAILTO}><Icon name="mail" />Email me</a>
+            <CopyEmail email={PROFILE.email} />
+          </div>
+          <ul className="contact-links" data-reveal="stagger">
+            {PROFILE.links.map((l) => (
+              <li key={l.label}><a className="lnk" href={l.href} {...ext}>{l.label}<Icon name="arrow-up-right" /></a></li>
+            ))}
+            <li><a className="lnk" href={PROFILE.phone.href}>{PROFILE.phone.label}</a></li>
+          </ul>
         </div>
-        <ul className="contact-links">
-          {PROFILE.links.map((l) => (
-            <li key={l.label}><a className="lnk" href={l.href} {...ext}>{l.label}<Icon name="arrow-up-right" /></a></li>
-          ))}
-          <li><a className="lnk" href={PROFILE.phone.href}>{PROFILE.phone.label}</a></li>
-        </ul>
+        <aside className="contact-side" aria-labelledby="slip-h">
+          <Seal text="OK TO PRINT · OPEN TO REMOTE ROLES · UTC−6 · GUATEMALA CITY · " className="contact-seal" />
+          <div className="slip" data-reveal="up">
+            <p className="slip-head meta"><span id="slip-h">Sign-off slip</span><span>Proof 05</span></p>
+            <dl>
+              <div><dt>Status</dt><dd><span className="status-dot" aria-hidden="true" />Open to remote roles</dd></div>
+              <div><dt>Local time</dt><dd><Clock /> · UTC−6</dd></div>
+              <div><dt>Overlap</dt><dd>Full day with US Central</dd></div>
+              <div><dt>Works in</dt><dd>English · Spanish</dd></div>
+              <div><dt>Reach me</dt><dd>Email first</dd></div>
+            </dl>
+            <p className="slip-sign meta"><span>Approved for</span><strong>{PROFILE.name}</strong></p>
+          </div>
+        </aside>
       </div>
     </section>
   );
