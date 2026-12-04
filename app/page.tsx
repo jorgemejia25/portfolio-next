@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react';
 import { Clock } from '@/components/Clock';
 import { CopyEmail } from '@/components/CopyEmail';
-import { HeroPlate } from '@/components/HeroPlate';
 import { Icon } from '@/components/Icon';
 import { Maya, Reg } from '@/components/Marks';
+import { NamePlate } from '@/components/NamePlate';
 import { Plate } from '@/components/Plate';
 import { Screen } from '@/components/Screen';
 import { ShipLoop } from '@/components/ShipLoop';
@@ -11,11 +11,17 @@ import { Pill, Specs, Swatches } from '@/components/Spec';
 import {
   AXIS, CASES, COLOPHON, HERO, NOTE, NOW, NOW_UPDATED, PROFILE, RECOGNITION, ROLES, SHEETS, SHIP, TOOLKIT, type Case,
 } from '@/lib/content';
-import { PRESETS, familyName } from '@/lib/presets';
+import { PRESETS, familyName, type PresetId } from '@/lib/presets';
 
 const MAILTO = `mailto:${PROFILE.email}`;
 const pad = (n: number) => String(n).padStart(2, '0');
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
+
+/** Screen family, angle, cell and loop, as the plate's slug line prints them. */
+const plateSpec = (id: PresetId) => {
+  const p = PRESETS[id];
+  return `${familyName(p.family)} ${p.angle}° · ${p.cell} px · 10 s loop`;
+};
 
 const SECTIONS = [
   { id: 'work', label: 'Work' },
@@ -55,7 +61,15 @@ function SheetHead({ n, id, title, note, tone }: { n: number; id: string; title:
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-h">
-      <HeroPlate first={HERO.first} last={HERO.last} />
+      <NamePlate
+        preset="masthead"
+        as="h1"
+        id="hero-h"
+        className="hero-plate"
+        words={[HERO.first, HERO.last]}
+        slug={[`Plate 00 · ${PRESETS.masthead.name}`, plateSpec('masthead')]}
+        label={`${HERO.first} ${HERO.last}, printed as a ${familyName(PRESETS.masthead.family).toLowerCase()}`}
+      />
       <div className="wrap hero-info">
         <div className="hero-intro">
           <p className="status meta"><span className="status-dot" aria-hidden="true" />Open to remote roles · <Clock /> in {PROFILE.city}</p>
@@ -75,30 +89,25 @@ function Hero() {
   );
 }
 
-function Spread({ c, i }: { c: Case; i: number }) {
+function Project({ c, i }: { c: Case; i: number }) {
   const p = PRESETS[c.preset];
   return (
-    <article id={`case-${c.id}`} className="spread" data-flip={i % 2 === 1 || undefined} aria-labelledby={`case-${c.id}-h`}>
-      <div className="spread-plate">
-        <Plate preset={c.preset} label={`${p.name}: a ${familyName(p.family).toLowerCase()} plate for ${c.name}`} crop>
-          <p className="slug meta">
-            <span>Plate {pad(i + 1)} · {p.name}</span>
-            <span>{familyName(p.family)} {p.angle}° · {p.cell} px</span>
-          </p>
-        </Plate>
-      </div>
-      <div className="spread-text">
-        <header className="spread-head">
-          <div className="spread-top">
+    <article id={`case-${c.id}`} className="project" aria-labelledby={`case-${c.id}-h`}>
+      <NamePlate
+        preset={c.preset}
+        id={`case-${c.id}-h`}
+        words={c.name.split(' ')}
+        slug={[`Plate ${pad(i + 1)} · ${p.name}`, plateSpec(c.preset)]}
+        label={`${c.name}, printed as a ${familyName(p.family).toLowerCase()} in ${p.name}`}
+      />
+      <div className="wrap project-info">
+        <div className="project-intro">
+          <p className="project-meta">
             <span className="meta">{pad(i + 1)} / {pad(CASES.length)}</span>
             <Pill>{c.sector}</Pill>
-          </div>
-          <h3 id={`case-${c.id}-h`} className="spread-name">{c.name}</h3>
-          <p className="meta spread-tag">{c.tag}</p>
-        </header>
-        <p className="result"><strong>{c.result.figure}</strong><span>{c.result.label}</span></p>
-        <div className="spread-copy">
-          <p className="spread-summary">{c.summary}</p>
+            <span className="meta project-tag">{c.tag}</span>
+          </p>
+          <p className="project-lede">{c.summary}</p>
           {c.highlights.length > 0 && (
             <ul className="points">{c.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
           )}
@@ -113,12 +122,13 @@ function Spread({ c, i }: { c: Case; i: number }) {
             </ul>
           )}
         </div>
-        <Specs items={c.specs} />
-        <div className="inks">
-          <p className="inks-head meta"><span>Inks · {p.name}</span><span>{familyName(p.family)}</span></p>
-          <Swatches palette={p.palette} name={p.name} className="strip" />
+        <div className="project-side">
+          <p className="result"><strong>{c.result.figure}</strong><span>{c.result.label}</span></p>
+          <Specs items={c.specs} />
+          {c.href && (
+            <a className="btn btn-ghost project-live" href={c.href} {...ext}>Live site<Icon name="arrow-up-right" /></a>
+          )}
         </div>
-        {c.href && <a className="lnk spread-live" href={c.href} {...ext}>Live site<Icon name="arrow-up-right" /></a>}
       </div>
     </article>
   );
@@ -127,12 +137,14 @@ function Spread({ c, i }: { c: Case; i: number }) {
 function Work() {
   return (
     <section id="work" className="sheet work" aria-labelledby="work-h">
-      <Screen variant="bloom" className="tone-veil work-veil" />
-      <div className="wrap">
-        <SheetHead n={1} id="work-h" title="Selected work" note={SHEETS.work} />
-        <div className="spreads">
-          {CASES.map((c, i) => <Spread key={c.id} c={c} i={i} />)}
+      <div className="work-head">
+        <Screen variant="bloom" className="tone-veil work-veil" />
+        <div className="wrap">
+          <SheetHead n={1} id="work-h" title="Selected work" note={SHEETS.work} />
         </div>
+      </div>
+      <div className="projects">
+        {CASES.map((c, i) => <Project key={c.id} c={c} i={i} />)}
       </div>
     </section>
   );
@@ -248,9 +260,9 @@ function Footer() {
     <footer className="foot" aria-labelledby="colo-h">
       <div className="wrap colo">
         <div className="colo-text">
-          <div className="spread-top"><span className="meta">Colophon</span><Pill>Halftone</Pill></div>
-          <h2 id="colo-h" className="spread-name">{night.name}</h2>
-          <p className="meta spread-tag">{'<Portfolio year={2026} />'}</p>
+          <div className="colo-top"><span className="meta">Colophon</span><Pill>Halftone</Pill></div>
+          <h2 id="colo-h" className="colo-name">{night.name}</h2>
+          <p className="meta colo-tag">{'<Portfolio year={2026} />'}</p>
           <Specs items={COLOPHON} />
         </div>
         <Plate preset="night" label="Night Signal, the dot-screen plate this site is set in" className="colo-plate" />

@@ -40,11 +40,13 @@ const FAMILY_NAME: Record<Family, string> = {
 export const familyName = (f: Family) => FAMILY_NAME[f];
 
 const SURFACE = '#0B0D12';
+/** Page stock: name plates print full-bleed onto it. */
+const STOCK = '#060709';
 
 export const PRESETS: Record<PresetId, Preset> = {
   masthead: {
     id: 'masthead', name: 'Name Plate', family: 'dot',
-    palette: ['#D9FBFF', '#47C6FF', '#1F3FFF', '#0F1218', '#060709'], bg: '#060709',
+    palette: ['#D9FBFF', '#47C6FF', '#1F3FFF', '#0F1218', '#060709'], bg: STOCK,
     cell: 7, angle: 45, mode: 0, scale: 0.85, warp: 1.3, lo: 0.3, hi: 0.86, seed: [4.6, 2.3],
     fade: [0.06, 0.24, 0, 0], still: 2.5, dim: 0.2,
   },
@@ -56,26 +58,26 @@ export const PRESETS: Record<PresetId, Preset> = {
   },
   ledger: {
     id: 'ledger', name: 'Ledger Lines', family: 'line',
-    palette: ['#E6EBFF', '#8EA2FF', '#3447F2', '#11131F', '#08090E'], bg: SURFACE,
+    palette: ['#E6EBFF', '#8EA2FF', '#3447F2', '#11131F', '#08090E'], bg: STOCK,
     cell: 6, angle: -14, mode: 2, scale: 0.8, warp: 1.3, lo: 0.3, hi: 0.84, seed: [11.2, 2.6],
-    fade: [0.12, 0.16, 0, 0], still: 4.0,
+    fade: [0.06, 0.24, 0, 0], still: 4.0, dim: 0.2,
   },
   pulse: {
     id: 'pulse', name: 'Pulse Dots', family: 'dot',
-    palette: ['#E4FFFB', '#7ADFE8', '#1C8CD8', '#0E1619', '#070B0D'], bg: SURFACE,
+    palette: ['#E4FFFB', '#7ADFE8', '#1C8CD8', '#0E1619', '#070B0D'], bg: STOCK,
     cell: 6, angle: 30, mode: 1, scale: 0.75, warp: 1.3, lo: 0.24, hi: 0.86, seed: [5.7, 1.9],
-    fade: [0.12, 0.16, 0, 0], still: 1.5,
+    fade: [0.06, 0.24, 0, 0], still: 1.5, dim: 0.2,
   },
   grid: {
     id: 'grid', name: 'Steel Grid', family: 'square',
-    palette: ['#EEF4FA', '#A8C4DE', '#3B6CAA', '#12161D', '#090B0E'], bg: SURFACE,
+    palette: ['#EEF4FA', '#A8C4DE', '#3B6CAA', '#12161D', '#090B0E'], bg: STOCK,
     cell: 6, angle: 0, mode: 3, scale: 0.7, warp: 1.4, lo: 0.3, hi: 0.86, seed: [8.3, 4.4],
-    fade: [0.12, 0.16, 0, 0], still: 6.0,
+    fade: [0.06, 0.24, 0, 0], still: 6.0, dim: 0.2,
   },
   tide: {
     id: 'tide', name: 'Tide Diamond', family: 'diamond',
-    palette: ['#E1F2FF', '#5FB4F5', '#1F5BEA', '#0D1420', '#070A10'], bg: SURFACE,
+    palette: ['#E1F2FF', '#5FB4F5', '#1F5BEA', '#0D1420', '#070A10'], bg: STOCK,
     cell: 7, angle: 0, mode: 0, scale: 0.66, warp: 1.6, lo: 0.3, hi: 0.86, seed: [2.2, 9.9],
-    fade: [0.12, 0.16, 0, 0], still: 7.5,
+    fade: [0.06, 0.24, 0, 0], still: 7.5, dim: 0.2,
   },
 };

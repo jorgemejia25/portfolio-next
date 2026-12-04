@@ -207,7 +207,7 @@ export const RECOGNITION = [
 export const COLOPHON: Spec[] = [
   { label: 'Type', value: 'Geist, one family for everything' },
   { label: 'Numerals', value: 'Maya dot-and-bar beside each sheet number' },
-  { label: 'Plates', value: 'WebGL dot, line, square and diamond screens; the name is printed in one' },
+  { label: 'Plates', value: 'WebGL dot, line, square and diamond screens; every name is printed in one' },
   { label: 'Loop', value: '10s · seamless · paused off screen' },
   { label: 'Stack', value: 'Next.js · React · no animation libraries' },
 ];

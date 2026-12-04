@@ -24,7 +24,7 @@ const smooth = (e0: number, e1: number, x: number) => {
 /**
  * A static halftone screen printed behind a section: dots (or lines) whose size follows a
  * gradient. Color, cell, angle and shape come from CSS (`color`, `--cell`, `--angle`,
- * `--ox`/`--oy`/`--reach` for a bloom, `--from` for a horizon, `--family: line`, `--peak` caps
+ * `--ox`/`--oy`/`--reach`/`--squash` for a bloom, `--from` for a horizon, `--family: line`, `--peak` caps
  * the tone, `--edge` fades it out before the canvas edges).
  * Drawn once per size; without JavaScript the section simply has no screen.
  */
@@ -60,12 +60,13 @@ export function Screen({ variant, className }: { variant: Variant; className?: s
       const from = num('--from', 0.5);
       const grain = num('--grain', 260);
       const peak = num('--peak', 1);
+      const squash = num('--squash', 1);
       const edge = num('--edge', 0);
 
       const value = (x: number, y: number) => {
         const n = noise(x / grain, y / grain) - 0.5;
         let v: number;
-        if (variant === 'bloom') v = 1 - smooth(0, 1, Math.hypot(x - ox, y - oy) / reach + n * 0.35);
+        if (variant === 'bloom') v = 1 - smooth(0, 1, Math.hypot(x - ox, (y - oy) * squash) / reach + n * 0.35);
         else v = smooth(from, 1, y / H + n * 0.12);
         v *= peak;
         if (edge > 0) v *= smooth(0, edge, x / W) * smooth(0, edge, 1 - x / W) * smooth(0, edge, y / H) * smooth(0, edge, 1 - y / H);

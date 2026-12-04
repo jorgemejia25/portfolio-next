@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'rea
 import { PRESETS, type PresetId } from '@/lib/presets';
 import { drawMask } from './halftone/mask';
 import { createRenderer, type Renderer } from './halftone/renderer';
-import { Crop } from './Marks';
 import { Scrubber, useLoopClock } from './loop';
 
 type Props = {
@@ -18,12 +17,10 @@ type Props = {
   overlay?: ReactNode;
   /** Text the screen prints brighter, read from the live layout. */
   maskRef?: RefObject<HTMLElement | null>;
-  /** Printer's crop marks at the plate corners. */
-  crop?: boolean;
 };
 
 /** A live halftone plate with its scrubber. Falls back to a still palette wash without WebGL. */
-export function Plate({ preset: id, label, className, children, overlay, maskRef, crop }: Props) {
+export function Plate({ preset: id, label, className, children, overlay, maskRef }: Props) {
   const preset = PRESETS[id];
   const { ref, clock } = useLoopClock<HTMLDivElement>(preset.still);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -88,7 +85,6 @@ export function Plate({ preset: id, label, className, children, overlay, maskRef
           {failed && <p className="plate-note meta">Live plate needs WebGL. Showing its palette.</p>}
         </div>
         {overlay}
-        {crop && <Crop />}
       </div>
       {children}
       <Scrubber clock={clock} label={`${preset.name} loop`} />
