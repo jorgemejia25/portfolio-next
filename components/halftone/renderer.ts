@@ -73,8 +73,6 @@ uniform float uCell, uAngle;
 uniform int uFamily;
 uniform sampler2D uField, uMask;
 uniform float uMaskOn, uDim;
-uniform vec3 uLens;
-uniform float uMag, uRingW;
 uniform vec3 uC0, uC1, uC2, uC3, uBg;
 uniform vec4 uFade;
 vec3 ramp(float v){
@@ -84,9 +82,6 @@ vec3 ramp(float v){
 }
 void main(){
   vec2 px = gl_FragCoord.xy;
-  // Printer's loupe: inside the ring the whole print (screen, field, letters) is magnified.
-  float ld = uLens.z > 0.0 ? distance(px, uLens.xy) : 1e6;
-  if (ld < uLens.z) px = uLens.xy + (px - uLens.xy) / uMag;
   float ca = cos(uAngle), sa = sin(uAngle);
   vec2 g = vec2(ca * px.x + sa * px.y, -sa * px.x + ca * px.y) / uCell;
   vec2 id = floor(g) + 0.5;
@@ -108,7 +103,6 @@ void main(){
   else if (uFamily == 2) { float r = 0.48 * sqrt(v); cov = 1.0 - smoothstep(r - aa, r + aa, max(abs(l.x), abs(l.y))); }
   else { float r = 0.66 * sqrt(v); cov = 1.0 - smoothstep(r - aa, r + aa, abs(l.x) + abs(l.y)); }
   vec3 col = mix(uBg, ramp(v), cov * step(0.01, v));
-  if (uLens.z > 0.0) col = mix(col, uC0, 0.85 * (1.0 - smoothstep(0.0, uRingW, abs(ld - uLens.z))));
   float n = fract(sin(dot(px, vec2(12.9898, 78.233))) * 43758.5453);
   gl_FragColor = vec4(col + (n - 0.5) * 0.02, 1.0);
 }`;
@@ -139,8 +133,6 @@ export type Renderer = {
   resize: () => void;
   /** A white-on-black image (e.g. text) the screen prints brighter; null clears it. */
   setMask: (src: TexImageSource | null) => void;
-  /** Loupe centre and radius in CSS px from the canvas's top left; radius 0 hides it. */
-  setLens: (x: number, y: number, r: number) => void;
   /** Swaps the palette, paper and dim (for a theme change) without rebuilding the context. */
   setInks: (preset: Preset) => void;
   dispose: () => void;
@@ -179,8 +171,6 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
   const fbo = gl.createFramebuffer();
   let fieldTex: WebGLTexture | null = null;
   let maskTex: WebGLTexture | null = null;
-  const lens = { x: 0, y: 0, r: 0 };
-  const LOUPE_MAG = 2.6;
   let fw = 2, fh = 2, cell = preset.cell;
   let [c0, c1, c2, c3] = preset.palette.map(rgb);
   let bg = rgb(preset.bg);
@@ -246,10 +236,6 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
     gl.uniform4fv(su('uFade'), preset.fade);
     gl.uniform1f(su('uMaskOn'), maskTex ? 1 : 0);
     gl.uniform1f(su('uDim'), dim);
-    const k = w / Math.max(1, canvas.clientWidth);
-    gl.uniform3f(su('uLens'), lens.x * k, h - lens.y * k, lens.r * k);
-    gl.uniform1f(su('uMag'), LOUPE_MAG);
-    gl.uniform1f(su('uRingW'), 1.2 * k);
     if (maskTex) {
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, maskTex);
@@ -286,11 +272,6 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
   }
 
   resize();
-  function setLens(x: number, y: number, r: number) {
-    lens.x = x;
-    lens.y = y;
-    lens.r = r;
-  }
 
-  return { draw, resize, setMask, setLens, setInks, dispose };
+  return { draw, resize, setMask, setInks, dispose };
 }

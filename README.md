@@ -22,10 +22,10 @@ Open http://localhost:3000. Run `npm run build` and `npm start` for a production
   - the Now list (update `NOW_UPDATED` with it)
 - `lib/theme.ts`: light and dark mode. The theme lives on `<html data-theme>`; a script in the layout sets it before paint from the saved choice, else the system setting. `components/ThemeToggle.tsx` is the switch in the nav.
 - `lib/presets.ts`: the halftone plates. Each one sets its screen family (dot, line, square, diamond), field, palette and still frame. `masthead` is the header's plate. `forTheme` turns a plate's inks over for light mode (deep blue on paper).
-- `components/halftone/renderer.ts`: the two-pass WebGL renderer. It renders the slow field into a small texture, then the halftone screen. An optional text mask prints letters brighter, and an optional loupe magnifies the screen under the pointer.
+- `components/halftone/renderer.ts`: the two-pass WebGL renderer. It renders the slow field into a small texture, then the halftone screen. An optional text mask prints letters brighter.
 - `components/halftone/mask.ts`: draws the real heading into that mask from its live layout, so CSS stays in charge of the type.
 - `components/NamePlate.tsx`: a plate that prints a heading in its own screen. The heading is real text over the plate; it turns transparent once the plate prints it. Two variants:
-  - `hero`: a full-screen poster. The name is staggered over two lines, the lede and actions sit in a band at its foot, and a slug runs up the margin. A printer's loupe (2.6×) follows the pointer; on narrow screens it shows only where touched.
+  - `hero`: a full-screen poster. The name is staggered over two lines, the lede and actions sit in a band at its foot, and a slug runs up the margin.
   - `project`: a framed proof inside the grid, with crop marks and the name set at its foot.
 - `components/Screen.tsx`: static halftone screens behind sections, drawn once per size on a 2D canvas. They are styled from CSS: `color`, `--cell`, `--angle`, `--ox`/`--oy`/`--reach`/`--squash`, `--from`, `--peak`, `--edge`, `--family`.
 - `components/Marks.tsx`: crop marks, registration targets, and Maya dot-and-bar numerals beside each sheet number.

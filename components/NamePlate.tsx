@@ -17,7 +17,7 @@ type Props = {
   label: string;
   /**
    * `hero`: a full-screen poster, the name staggered over two lines, a band of content at
-   * the foot, a printer's loupe and a slug running up the margin.
+   * the foot and a slug running up the margin.
    * `project`: a framed proof inside the grid, the name set smaller at its foot.
    */
   variant: 'hero' | 'project';
@@ -66,7 +66,6 @@ export function NamePlate({ preset, words, as: Tag = 'h3', id, slug, label, vari
       className={`name-plate plate-${variant}`}
       label={label}
       maskRef={name}
-      loupe={hero ? { park: [0.76, 0.44] } : undefined}
       overlay={hero ? over : <>{over}<Crop /></>}
     />
   );
