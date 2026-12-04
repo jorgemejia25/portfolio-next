@@ -284,7 +284,6 @@ function Contact() {
               <div><dt>Works in</dt><dd>English · Spanish</dd></div>
               <div><dt>Reach me</dt><dd>Email first</dd></div>
             </dl>
-            <p className="slip-sign meta"><span>Approved for</span><strong>{PROFILE.name}</strong></p>
           </div>
         </aside>
       </div>

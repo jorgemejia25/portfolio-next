@@ -399,13 +399,11 @@ img, svg, canvas { display: block; }
 .slip { width: 100%; background: var(--paper-2); border: 1px solid var(--paper-line); padding: var(--card-pad); position: relative; rotate: -1.2deg; box-shadow: 0 1px 0 var(--paper-line); }
 .fx .slip[data-in] { rotate: -1.2deg; }
 .slip-head { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper-ink-2); padding-bottom: var(--s-4); border-bottom: 1px solid var(--paper-line); }
-.slip dl { display: grid; gap: var(--s-3); padding: var(--s-4) 0; }
+.slip dl { display: grid; gap: var(--s-3); padding-top: var(--s-4); }
 .slip dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
 .slip dt { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper-ink-2); }
 .slip dd { font-size: 14px; font-weight: 500; text-align: right; }
 .slip dd .meta { font-size: inherit; }
-.slip-sign { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-4); padding-top: var(--s-5); border-top: 1px dashed var(--paper-line); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper-ink-2); }
-.slip-sign strong { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; text-transform: none; color: var(--paper-ink); font-style: italic; }
 .contact .actions { margin-top: var(--s-6); }
 .contact-links { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-7); font-size: 15px; }
 
