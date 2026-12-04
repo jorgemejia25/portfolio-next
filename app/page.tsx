@@ -1,8 +1,10 @@
+import type { CSSProperties } from 'react';
 import { Clock } from '@/components/Clock';
 import { CopyEmail } from '@/components/CopyEmail';
 import { Icon } from '@/components/Icon';
 import { Maya, Reg } from '@/components/Marks';
 import { NamePlate } from '@/components/NamePlate';
+import { Odo } from '@/components/Odo';
 import { Screen } from '@/components/Screen';
 import { RunSheet } from '@/components/RunSheet';
 import { ScrollFx } from '@/components/ScrollFx';
@@ -11,7 +13,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { Workday } from '@/components/Workday';
 import { Pill, Specs } from '@/components/Spec';
 import {
-  CASES, HERO, NOTE, NOTE_MARK, NOW, NOW_UPDATED, PROFILE, RECOGNITION, ROLES, SHEETS, SHIP, TOOLKIT, type Case,
+  CASES, HERO, FIGURES, NOTE, NOTE_MARK, NOW, NOW_UPDATED, PROFILE, RECOGNITION, ROLES, SHEETS, SHIP, TOOLKIT, type Case,
 } from '@/lib/content';
 import { LOOP_SECONDS, PRESETS, familyName, type PresetId } from '@/lib/presets';
 
@@ -165,21 +167,26 @@ function Work() {
 
 /** Sets one phrase of a sentence in an ink highlight that prints in as it scrolls into view. */
 function marked(text: string, phrase: string) {
+  // Words are set one by one so the lead can print in as it scrolls (see ScrollFx).
+  let n = 0;
+  const words = (t: string) => t.split(/(\s+)/).map((w, i) => (/^\s+$/.test(w) || !w ? w : <span key={i} className="w" style={{ '--w': n++ } as CSSProperties}>{w}</span>));
   const at = text.indexOf(phrase);
-  if (at < 0) return text;
-  return <>{text.slice(0, at)}<mark className="ink-mark">{phrase}</mark>{text.slice(at + phrase.length)}</>;
+  if (at < 0) return words(text);
+  return <>{words(text.slice(0, at))}<mark className="ink-mark">{words(phrase)}</mark>{words(text.slice(at + phrase.length))}</>;
 }
 
 function About() {
   return (
     <section id="about" className="sheet paper about" aria-labelledby="about-h">
-      <Screen variant="bloom" className="tone-ink about-screen" />
+      <Screen variant="bloom" className="tone-ink about-screen" drift={120} />
       <div className="wrap">
         <SheetHead n={2} id="about-h" title="About" note={SHEETS.about} tone="paper" />
         <div className="about-body">
           <div className="note" data-reveal="stagger">
             {NOTE.map((p, i) => (
-              <p key={p}>{i === 0 ? marked(p, NOTE_MARK) : p}</p>
+              i === 0
+                ? <p key={p} data-words style={{ '--n': p.split(/\s+/).length } as CSSProperties}>{marked(p, NOTE_MARK)}</p>
+                : <p key={p}>{p}</p>
             ))}
           </div>
           <aside className="ticket" data-reveal="up" aria-labelledby="now-h">
@@ -188,6 +195,14 @@ function About() {
             <Reg className="ticket-reg" />
           </aside>
         </div>
+        <dl className="figures" data-reveal="stagger">
+          {FIGURES.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd><Odo value={f.figure} fromZero /></dd>
+            </div>
+          ))}
+        </dl>
         <div data-reveal="up"><Workday /></div>
       </div>
     </section>

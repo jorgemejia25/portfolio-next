@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties } from 'react';
+import { Odo } from './Odo';
 
 type Zone = { city: string; tz: string; std: number };
 
@@ -28,6 +29,7 @@ function offsetNow(tz: string): number | null {
 
 const utc = (o: number) => `UTC${o < 0 ? '−' : '+'}${Math.abs(o)}`;
 const working = (h: number) => h >= START && h < END;
+const clock = (h: number) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor((h % 1) * 60)).padStart(2, '0')}`;
 
 /**
  * Working hours (9 to 6, local) in four cities, laid on Guatemala City's clock: one dot per
@@ -46,7 +48,7 @@ export function Workday() {
       setNow(h);
     };
     tick();
-    const id = setInterval(tick, 60_000);
+    const id = setInterval(tick, 15_000);
     return () => clearInterval(id);
   }, []);
 
@@ -79,11 +81,15 @@ export function Workday() {
                 <span className="meta">{utc(offsets[r])}</span>
               </p>
               <div className="workday-cells" aria-hidden="true">{cells}</div>
-              <p className="workday-shared meta">{r === 0 ? 'Home' : `${shared} h shared`}</p>
+              <p className="workday-shared meta">{r === 0 ? 'Home' : <><Odo value={String(shared)} fromZero /> h shared</>}</p>
             </div>
           );
         })}
-        {now !== null && <span className="workday-now" aria-hidden="true" />}
+        {now !== null && (
+          <span className="workday-now" aria-hidden="true">
+            <b className="meta">Now <Odo value={clock(now)} /></b>
+          </span>
+        )}
       </div>
     </figure>
   );

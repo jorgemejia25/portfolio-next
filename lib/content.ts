@@ -142,6 +142,14 @@ export const NOTE = [
   'Outside the day job I lead the tech side of Daury, a caregiving app that started among friends who had all cared for someone at home.',
 ];
 
+/** About's proof figures; the numbers roll up as they scroll into view. */
+export const FIGURES = [
+  { figure: '5', label: 'years shipping to production' },
+  { figure: '3', label: 'countries of clients served' },
+  { figure: '40%', label: 'faster deployments at ProfitSolv' },
+  { figure: '1st', label: 'ILAN Innovation Awards 2026' },
+];
+
 /** The phrase the About note marks in ink. */
 export const NOTE_MARK = 'owning the whole loop';
 

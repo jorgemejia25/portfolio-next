@@ -27,9 +27,10 @@ const smooth = (e0: number, e1: number, x: number) => {
  * gradient. Color, cell, angle and shape come from CSS (`color`, `--cell`, `--angle`,
  * `--ox`/`--oy`/`--reach`/`--squash` for a bloom, `--from` for a horizon, `--family: line`, `--peak` caps
  * the tone, `--edge` fades it out before the canvas edges).
+ * `drift` (px) lets the screen slide that far against the scroll, for depth.
  * Drawn once per size; without JavaScript the section simply has no screen.
  */
-export function Screen({ variant, className }: { variant: Variant; className?: string }) {
+export function Screen({ variant, className, drift }: { variant: Variant; className?: string; drift?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   // Colors come from CSS, so a theme change redraws the screen.
   const theme = useTheme();
@@ -122,5 +123,5 @@ export function Screen({ variant, className }: { variant: Variant; className?: s
     };
   }, [variant, theme]);
 
-  return <canvas ref={ref} className={`screen screen-${variant}${className ? ` ${className}` : ''}`} aria-hidden="true" />;
+  return <canvas ref={ref} className={`screen screen-${variant}${className ? ` ${className}` : ''}`} aria-hidden="true" data-drift={drift} />;
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Odo } from './Odo';
 
 type Role = {
   id: string; company: string; role: string; when: string; where: string;
@@ -37,10 +38,10 @@ export function RunSheet({ roles, from, to }: { roles: readonly Role[]; from: nu
   return (
     <div className="run">
       <aside className="run-side" aria-hidden="true">
-        <p className="run-kicker meta">Run <b>{pad(active + 1)}</b> / {pad(roles.length)}</p>
-        <p key={r.id} className="run-year">{Math.floor(r.span[0])}</p>
+        <p className="run-kicker meta">Run <b><Odo value={pad(active + 1)} /></b> / {pad(roles.length)}</p>
+        <p className="run-year"><Odo value={String(Math.floor(r.span[0]))} fromZero /></p>
         <p key={`${r.id}-c`} className="run-now meta">{r.current ? 'Now printing' : `Until ${r.when.split('–')[1]?.trim() ?? ''}`} · {r.company}</p>
-        <div className="run-ruler">
+        <div className="run-ruler" data-reveal="lanes">
           {years.map((y) => (
             <span key={y} className="run-tick meta" style={{ top: top(y) }}>{y}</span>
           ))}
@@ -53,29 +54,31 @@ export function RunSheet({ roles, from, to }: { roles: readonly Role[]; from: nu
               />
             ))}
           </div>
+          <span className="run-head" style={{ top: top(r.span[0]) }} />
         </div>
       </aside>
       <ol ref={list} className="run-roles">
         {roles.map((x, i) => (
           <li key={x.id} data-on={i === active || undefined}>
             <article aria-labelledby={`role-${x.id}`}>
-              <p className="run-year run-year-sm" aria-hidden="true">{Math.floor(x.span[0])}</p>
+              <p className="run-year run-year-sm" aria-hidden="true"><Odo value={String(Math.floor(x.span[0]))} fromZero /></p>
               <p className="run-meta meta">
                 <span>R-{pad(i + 1)}</span>
                 <span>{x.when}</span>
                 <span>{x.where}</span>
               </p>
-              <h3 id={`role-${x.id}`} className="run-co">{x.company}</h3>
+              <h3 id={`role-${x.id}`} className="run-co" data-reveal="wipe">{x.company}</h3>
               <p className="run-title">{x.role}</p>
               <span
                 className="run-bar"
                 aria-hidden="true"
+                data-reveal="bar"
                 style={{
                   '--a': (x.span[0] - from) / (to - from),
                   '--b': (Math.min(x.span[1], to) - from) / (to - from),
                 } as CSSProperties}
               />
-              <ul className="run-points">{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
+              <ul className="run-points" data-reveal="stagger">{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
             </article>
           </li>
         ))}

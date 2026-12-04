@@ -30,6 +30,7 @@ Open http://localhost:3000. Run `npm run build` and `npm start` for a production
 - `components/Screen.tsx`: static halftone screens behind sections, drawn once per size on a 2D canvas. They are styled from CSS: `color`, `--cell`, `--angle`, `--ox`/`--oy`/`--reach`/`--squash`, `--from`, `--peak`, `--edge`, `--family`.
 - `components/Marks.tsx`: crop marks, registration targets, and Maya dot-and-bar numerals beside each sheet number.
 - `components/loop.tsx`: the 25-second loop clock for the plates.
+- `components/Odo.tsx`: rolling counters. Each digit is a wheel that turns to its value; `fromZero` rolls up from 0 when it scrolls into view. Used for the run-sheet year, the About figures, shared hours and the live clock.
 - `components/Workday.tsx`: "Same workday" in About. Working hours in Guatemala City, Chicago, New York and San Francisco on one clock, one dot per hour, shared hours in cobalt and a live "now" line. Offsets come from the browser, so daylight saving is handled.
 - `components/RunSheet.tsx`: Experience as a press run sheet. A sticky side panel prints the year of the role in focus in halftone dots and lights its lane on a vertical timeline; on phones each role carries its own dotted year.
 - `components/ShipLoop.tsx`: "How I ship", walked by scrolling. The section pins on wide screens while the playhead crosses the five steps.
