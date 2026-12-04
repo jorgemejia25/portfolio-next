@@ -1,12 +1,15 @@
 import type { CSSProperties } from 'react';
 import { Clock } from '@/components/Clock';
 import { CopyEmail } from '@/components/CopyEmail';
+import { HeroPlate } from '@/components/HeroPlate';
 import { Icon } from '@/components/Icon';
+import { Maya, Reg } from '@/components/Marks';
 import { Plate } from '@/components/Plate';
+import { Screen } from '@/components/Screen';
 import { ShipLoop } from '@/components/ShipLoop';
 import { Pill, Specs, Swatches } from '@/components/Spec';
 import {
-  AXIS, CASES, COLOPHON, HERO, NOTE, NOW, NOW_UPDATED, PROFILE, RECOGNITION, ROLES, SHIP, TOOLKIT, type Case,
+  AXIS, CASES, COLOPHON, HERO, NOTE, NOW, NOW_UPDATED, PROFILE, RECOGNITION, ROLES, SHEETS, SHIP, TOOLKIT, type Case,
 } from '@/lib/content';
 import { PRESETS, familyName } from '@/lib/presets';
 
@@ -14,17 +17,23 @@ const MAILTO = `mailto:${PROFILE.email}`;
 const pad = (n: number) => String(n).padStart(2, '0');
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
+const SECTIONS = [
+  { id: 'work', label: 'Work' },
+  { id: 'about', label: 'About' },
+  { id: 'process', label: 'Process' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
+];
+
 function Nav() {
   return (
     <header className="nav">
       <div className="wrap nav-in">
         <a className="nav-name" href="#top">{PROFILE.name}</a>
         <nav aria-label="Sections" className="nav-links">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#process">Process</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
+          {SECTIONS.map((s, i) => (
+            <a key={s.id} href={`#${s.id}`}><span className="meta" aria-hidden="true">{pad(i + 1)}</span>{s.label}</a>
+          ))}
         </nav>
         <a className="btn btn-primary btn-sm" href={MAILTO}><Icon name="mail" />Email me</a>
       </div>
@@ -32,64 +41,84 @@ function Nav() {
   );
 }
 
+/** Sheet number (with its Maya numeral), heading and a one-line standfirst. */
+function SheetHead({ n, id, title, note, tone }: { n: number; id: string; title: string; note?: string; tone?: 'paper' }) {
+  return (
+    <header className={`sheet-head${tone ? ` sheet-head-${tone}` : ''}`}>
+      <p className="sheet-no meta"><Maya n={n} />Sheet {pad(n)}</p>
+      <h2 id={id}>{title}</h2>
+      {note && <p className="sheet-note">{note}</p>}
+    </header>
+  );
+}
+
 function Hero() {
   return (
-    <section className="hero wrap" aria-labelledby="hero-h">
-      <div className="hero-id">
-        <p className="status meta"><span className="status-dot" aria-hidden="true" />Open to remote roles · <Clock /> in Guatemala City</p>
-        <h1 id="hero-h" className="hero-name"><span>Jorge</span> <span>Mejía</span></h1>
-        <p className="hero-role">{PROFILE.role}</p>
-      </div>
-      <div className="hero-side">
-        <p className="hero-lede">{HERO.lede}</p>
-        <Specs items={HERO.specs} />
-        <div className="actions">
-          <a className="btn btn-primary" href={MAILTO}><Icon name="mail" />Email me</a>
-          <CopyEmail email={PROFILE.email} />
+    <section className="hero" aria-labelledby="hero-h">
+      <HeroPlate first={HERO.first} last={HERO.last} />
+      <div className="wrap hero-info">
+        <div className="hero-intro">
+          <p className="status meta"><span className="status-dot" aria-hidden="true" />Open to remote roles · <Clock /> in {PROFILE.city}</p>
+          <p className="hero-lede">{HERO.lede}</p>
+          <p className="hero-proof">{HERO.proof}</p>
+        </div>
+        <div className="hero-side">
+          <p className="hero-role">{PROFILE.role}</p>
+          <div className="actions">
+            <a className="btn btn-primary" href={MAILTO}><Icon name="mail" />Email me</a>
+            <CopyEmail email={PROFILE.email} />
+          </div>
+          <Specs items={HERO.specs} />
         </div>
       </div>
     </section>
   );
 }
 
-function CaseCard({ c, i }: { c: Case; i: number }) {
+function Spread({ c, i }: { c: Case; i: number }) {
   const p = PRESETS[c.preset];
   return (
-    <article id={`case-${c.id}`} className="card" aria-labelledby={`case-${c.id}-h`}>
-      <div className="card-head">
-        <div className="card-top">
-          <span className="meta">{pad(i + 1)}/{pad(CASES.length)}</span>
-          <Pill>{c.sector}</Pill>
+    <article id={`case-${c.id}`} className="spread" data-flip={i % 2 === 1 || undefined} aria-labelledby={`case-${c.id}-h`}>
+      <div className="spread-plate">
+        <Plate preset={c.preset} label={`${p.name}: a ${familyName(p.family).toLowerCase()} plate for ${c.name}`} crop>
+          <p className="slug meta">
+            <span>Plate {pad(i + 1)} · {p.name}</span>
+            <span>{familyName(p.family)} {p.angle}° · {p.cell} px</span>
+          </p>
+        </Plate>
+      </div>
+      <div className="spread-text">
+        <header className="spread-head">
+          <div className="spread-top">
+            <span className="meta">{pad(i + 1)} / {pad(CASES.length)}</span>
+            <Pill>{c.sector}</Pill>
+          </div>
+          <h3 id={`case-${c.id}-h`} className="spread-name">{c.name}</h3>
+          <p className="meta spread-tag">{c.tag}</p>
+        </header>
+        <p className="result"><strong>{c.result.figure}</strong><span>{c.result.label}</span></p>
+        <div className="spread-copy">
+          <p className="spread-summary">{c.summary}</p>
+          {c.highlights.length > 0 && (
+            <ul className="points">{c.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+          )}
+          {c.sites && (
+            <ul className="sites">
+              {c.sites.map((s) => (
+                <li key={s.name}>
+                  <a className="lnk" href={s.href} {...ext}>{s.name}<Icon name="arrow-up-right" /></a>
+                  <span>{s.text}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        <h3 id={`case-${c.id}-h`} className="card-title">{c.name}</h3>
-        <p className="meta card-tag">{c.tag}</p>
-      </div>
-      <Plate preset={c.preset} label={`${p.name}: a ${familyName(p.family).toLowerCase()} plate for ${c.name}`} className="card-plate">
-        <Specs items={c.specs} className="card-specs" />
-      </Plate>
-      <div className="card-body">
-        <p>{c.summary}</p>
-        {c.sites && (
-          <ul className="sites">
-            {c.sites.map((s) => (
-              <li key={s.name}>
-                <a className="lnk" href={s.href} {...ext}>{s.name}<Icon name="arrow-up-right" /></a>
-                <span>{s.text}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        {c.highlights.length > 0 && (
-          <details className="notes">
-            <summary>Case notes<Icon name="plus" /></summary>
-            <ul>{c.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
-          </details>
-        )}
-        {c.href && <a className="lnk" href={c.href} {...ext}>Live site<Icon name="arrow-up-right" /></a>}
-      </div>
-      <div className="card-palette">
-        <p className="sw-head meta"><span>{p.name}</span><span>{familyName(p.family)}</span></p>
-        <Swatches palette={p.palette} name={p.name} />
+        <Specs items={c.specs} />
+        <div className="inks">
+          <p className="inks-head meta"><span>Inks · {p.name}</span><span>{familyName(p.family)}</span></p>
+          <Swatches palette={p.palette} name={p.name} className="strip" />
+        </div>
+        {c.href && <a className="lnk spread-live" href={c.href} {...ext}>Live site<Icon name="arrow-up-right" /></a>}
       </div>
     </article>
   );
@@ -97,13 +126,13 @@ function CaseCard({ c, i }: { c: Case; i: number }) {
 
 function Work() {
   return (
-    <section id="work" className="wrap work" aria-labelledby="work-h">
-      <header className="sec-head">
-        <h2 id="work-h">Selected work</h2>
-        <p className="meta">Each plate is a live 10s loop. Scrub it, or pause it.</p>
-      </header>
-      <div className="cards">
-        {CASES.map((c, i) => <CaseCard key={c.id} c={c} i={i} />)}
+    <section id="work" className="sheet work" aria-labelledby="work-h">
+      <Screen variant="bloom" className="tone-veil work-veil" />
+      <div className="wrap">
+        <SheetHead n={1} id="work-h" title="Selected work" note={SHEETS.work} />
+        <div className="spreads">
+          {CASES.map((c, i) => <Spread key={c.id} c={c} i={i} />)}
+        </div>
       </div>
     </section>
   );
@@ -111,16 +140,18 @@ function Work() {
 
 function About() {
   return (
-    <section id="about" className="paper" aria-labelledby="about-h">
-      <div className="wrap about">
-        <div className="about-side">
-          <h2 id="about-h">About</h2>
-          <div className="now">
-            <p className="meta now-head"><span>Now</span><span>Updated {NOW_UPDATED}</span></p>
+    <section id="about" className="sheet paper about" aria-labelledby="about-h">
+      <Screen variant="bloom" className="tone-ink about-screen" />
+      <div className="wrap">
+        <SheetHead n={2} id="about-h" title="About" note={SHEETS.about} tone="paper" />
+        <div className="about-body">
+          <div className="note">{NOTE.map((p) => <p key={p}>{p}</p>)}</div>
+          <aside className="ticket" aria-labelledby="now-h">
+            <p className="ticket-head meta"><span id="now-h">Now</span><span>Updated {NOW_UPDATED}</span></p>
             <Specs items={NOW} />
-          </div>
+            <Reg className="ticket-reg" />
+          </aside>
         </div>
-        <div className="note">{NOTE.map((p) => <p key={p}>{p}</p>)}</div>
       </div>
     </section>
   );
@@ -128,12 +159,12 @@ function About() {
 
 function Process() {
   return (
-    <section id="process" className="wrap process" aria-labelledby="process-h">
-      <header className="process-head">
-        <h2 id="process-h">How I ship</h2>
-        <p>{SHIP.intro}</p>
-      </header>
-      <ShipLoop steps={SHIP.steps} />
+    <section id="process" className="sheet process" aria-labelledby="process-h">
+      <Screen variant="horizon" className="tone-veil process-veil" />
+      <div className="wrap">
+        <SheetHead n={3} id="process-h" title="How I ship" note={SHIP.intro} />
+        <ShipLoop steps={SHIP.steps} />
+      </div>
     </section>
   );
 }
@@ -142,52 +173,46 @@ const x = (t: number) => `${((t - AXIS.from) / (AXIS.to - AXIS.from)) * 100}%`;
 
 function Experience() {
   return (
-    <section id="experience" className="wrap exp" aria-labelledby="exp-h">
-      <header className="sec-head">
-        <h2 id="exp-h">Experience</h2>
-        <p className="meta">Oct 2021 – now</p>
-      </header>
-      <div className="exp-axis meta" aria-hidden="true">
-        <span />
-        <span className="exp-years">{AXIS.years.map((y) => <span key={y} style={{ left: x(y) }}>{y}</span>)}</span>
-      </div>
-      {ROLES.map((r) => (
-        <details key={r.id} className="role" open={r.current}>
-          <summary>
-            <span className="meta role-when">{r.when}</span>
-            <span className="role-name"><strong>{r.company}</strong><span>{r.role}</span></span>
-            <span className="role-where">{r.where}</span>
-            <span className="role-span" aria-hidden="true">
-              <i data-current={r.current || undefined} style={{ left: x(r.span[0]), width: `calc(${x(r.span[1])} - ${x(r.span[0])})` } as CSSProperties} />
-            </span>
-            <Icon name="plus" className="role-sign" />
-          </summary>
-          <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
-        </details>
-      ))}
-    </section>
-  );
-}
-
-function Kit() {
-  return (
-    <section className="wrap kit" aria-label="Toolkit and recognition">
-      <div className="kit-tools">
-        <h2>Toolkit</h2>
-        <Specs items={TOOLKIT} className="specs-wide" />
-      </div>
-      <div id="recognition" className="kit-rec">
-        <h2>Recognition</h2>
-        {RECOGNITION.map((r) => (
-          <article key={r.title} className="rec">
-            <p className="rec-big" aria-hidden="true">{r.big}</p>
-            <div>
-              <p className="meta rec-when">{r.when}</p>
-              <h3>{r.title}</h3>
-              <p>{r.text}</p>
-            </div>
-          </article>
+    <section id="experience" className="sheet exp" aria-labelledby="exp-h">
+      <div className="wrap">
+        <SheetHead n={4} id="exp-h" title="Experience" note={SHEETS.experience} />
+        <div className="exp-axis meta" aria-hidden="true">
+          <span>Oct 2021 – now</span>
+          <span className="exp-years">{AXIS.years.map((y) => <span key={y} style={{ left: x(y) }}>{y}</span>)}</span>
+        </div>
+        {ROLES.map((r) => (
+          <details key={r.id} className="role" open={r.current}>
+            <summary>
+              <span className="meta role-when">{r.when}</span>
+              <span className="role-name"><strong>{r.company}</strong><span>{r.role}</span></span>
+              <span className="role-where">{r.where}</span>
+              <span className="role-span" aria-hidden="true">
+                <i data-current={r.current || undefined} style={{ left: x(r.span[0]), width: `calc(${x(r.span[1])} - ${x(r.span[0])})` } as CSSProperties} />
+              </span>
+              <Icon name="plus" className="role-sign" />
+            </summary>
+            <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          </details>
         ))}
+        <div className="kit">
+          <div className="kit-tools">
+            <h2>Toolkit</h2>
+            <Specs items={TOOLKIT} className="specs-wide" />
+          </div>
+          <div id="recognition" className="kit-rec">
+            <h2>Recognition</h2>
+            {RECOGNITION.map((r) => (
+              <article key={r.title} className="rec">
+                <p className="rec-big" aria-hidden="true">{r.big}</p>
+                <div>
+                  <p className="meta rec-when">{r.when}</p>
+                  <h3>{r.title}</h3>
+                  <p>{r.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -195,8 +220,10 @@ function Kit() {
 
 function Contact() {
   return (
-    <section id="contact" className="paper contact" aria-labelledby="contact-h">
+    <section id="contact" className="sheet paper contact" aria-labelledby="contact-h">
+      <Screen variant="horizon" className="tone-ink contact-screen" />
       <div className="wrap contact-in">
+        <p className="sheet-no meta"><Maya n={5} />Sheet 05</p>
         <h2 id="contact-h"><span>Hiring remotely?</span> <span>I’m in your workday.</span></h2>
         <p className="contact-note">Open to remote roles with international teams. Guatemala City is on UTC−6 all year: the same clock as US Central in winter, one hour behind it in summer.</p>
         <a className="contact-email" href={MAILTO}>devjorgemejia@<wbr />gmail.com</a>
@@ -221,9 +248,9 @@ function Footer() {
     <footer className="foot" aria-labelledby="colo-h">
       <div className="wrap colo">
         <div className="colo-text">
-          <div className="card-top"><span className="meta">Colophon</span><Pill>Halftone</Pill></div>
-          <h2 id="colo-h" className="card-title">{night.name}</h2>
-          <p className="meta card-tag">{'<Portfolio year={2026} />'}</p>
+          <div className="spread-top"><span className="meta">Colophon</span><Pill>Halftone</Pill></div>
+          <h2 id="colo-h" className="spread-name">{night.name}</h2>
+          <p className="meta spread-tag">{'<Portfolio year={2026} />'}</p>
           <Specs items={COLOPHON} />
         </div>
         <Plate preset="night" label="Night Signal, the dot-screen plate this site is set in" className="colo-plate" />
@@ -248,7 +275,6 @@ export default function Page() {
         <About />
         <Process />
         <Experience />
-        <Kit />
         <Contact />
       </main>
       <Footer />

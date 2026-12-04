@@ -69,7 +69,8 @@ const SCREEN = `precision highp float;
 uniform vec2 uRes;
 uniform float uCell, uAngle;
 uniform int uFamily;
-uniform sampler2D uField;
+uniform sampler2D uField, uMask;
+uniform float uMaskOn, uDim;
 uniform vec3 uC0, uC1, uC2, uC3, uBg;
 uniform vec4 uFade;
 vec3 ramp(float v){
@@ -86,6 +87,7 @@ void main(){
   vec2 s = (uFamily == 1 ? vec2(g.x, id.y) : id) * uCell;
   vec2 uv = clamp(vec2(ca * s.x - sa * s.y, sa * s.x + ca * s.y) / uRes, 0.0, 1.0);
   float v = texture2D(uField, uv).r;
+  if (uMaskOn > 0.5) { float m = texture2D(uMask, uv).r; v = mix(v * uDim, 0.45 + 0.55 * v, m); }
   float f = 1.0;
   if (uFade.x > 0.0) f *= smoothstep(0.0, uFade.x, 1.0 - uv.y);
   if (uFade.y > 0.0) f *= smoothstep(0.0, uFade.y, uv.y);
@@ -124,7 +126,13 @@ function compile(gl: WebGLRenderingContext, vs: string, fs: string) {
   return { prog, u };
 }
 
-export type Renderer = { draw: (t: number) => void; resize: () => void; dispose: () => void };
+export type Renderer = {
+  draw: (t: number) => void;
+  resize: () => void;
+  /** A white-on-black image (e.g. text) the screen prints brighter; null clears it. */
+  setMask: (src: TexImageSource | null) => void;
+  dispose: () => void;
+};
 
 /** Returns null when WebGL is unavailable; callers show the palette fallback instead. */
 export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Renderer | null {
@@ -158,6 +166,7 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
 
   const fbo = gl.createFramebuffer();
   let fieldTex: WebGLTexture | null = null;
+  let maskTex: WebGLTexture | null = null;
   let fw = 2, fh = 2, cell = preset.cell;
   const [c0, c1, c2, c3] = preset.palette.map(rgb);
   const bg = rgb(preset.bg);
@@ -169,7 +178,8 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
     if (canvas.width === w && canvas.height === h && fieldTex) return;
     canvas.width = w;
     canvas.height = h;
-    cell = preset.cell * dpr;
+    // Finer screen on narrow plates so small type and phones keep enough cells.
+    cell = preset.cell * Math.min(1, Math.max(0.66, canvas.clientWidth / 560)) * dpr;
     fw = Math.max(2, Math.ceil((w / cell) * 1.5));
     fh = Math.max(2, Math.ceil((h / cell) * 1.5));
     if (fieldTex) gl!.deleteTexture(fieldTex);
@@ -218,7 +228,31 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
     gl.uniform3fv(su('uC3'), c3);
     gl.uniform3fv(su('uBg'), bg);
     gl.uniform4fv(su('uFade'), preset.fade);
+    gl.uniform1f(su('uMaskOn'), maskTex ? 1 : 0);
+    gl.uniform1f(su('uDim'), preset.dim ?? 0.3);
+    if (maskTex) {
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, maskTex);
+      gl.uniform1i(su('uMask'), 1);
+      gl.activeTexture(gl.TEXTURE0);
+    }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  function setMask(src: TexImageSource | null) {
+    if (!gl || gl.isContextLost()) return;
+    if (!src) {
+      if (maskTex) gl.deleteTexture(maskTex);
+      maskTex = null;
+      return;
+    }
+    if (!maskTex) maskTex = texture(1, 1);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, maskTex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.activeTexture(gl.TEXTURE0);
   }
 
   function dispose() {
@@ -226,5 +260,5 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
   }
 
   resize();
-  return { draw, resize, dispose };
+  return { draw, resize, setMask, dispose };
 }

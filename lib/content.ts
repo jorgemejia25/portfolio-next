@@ -18,13 +18,23 @@ export const PROFILE = {
 export type Spec = { label: string; value: string };
 
 export const HERO = {
-  lede: 'Five years shipping web apps, APIs and microservices. Today, a legal-tech platform at ProfitSolv used by millions across North America.',
+  first: 'Jorge',
+  last: 'Mejía',
+  lede: 'I own the whole loop: talk with the people who use the product, shape what to build, ship it and keep it running.',
+  proof: 'Five years of web apps, APIs and microservices in production. Today, a legal-tech platform at ProfitSolv used by millions across North America.',
   specs: [
     { label: 'Based in', value: 'Guatemala City · UTC−6' },
     { label: 'Focus', value: 'Web apps · APIs · Microservices' },
     { label: 'Ships as', value: 'React · Next.js · NestJS · Go' },
     { label: 'Now', value: 'ProfitSolv · Remote' },
   ] satisfies Spec[],
+};
+
+/** One-line standfirsts under each sheet's heading. */
+export const SHEETS = {
+  work: 'Four plates from five years in production. Each is a live 10-second loop: scrub it or pause it.',
+  about: 'Full stack, from the first conversation to the nightly deploy.',
+  experience: 'From freelance clients in three countries to a US legal-tech team.',
 };
 
 export const STATS = [
@@ -42,6 +52,8 @@ export type Case = {
   tag: string;
   href?: string;
   summary: string;
+  /** The one number worth reading first. */
+  result: { figure: string; label: string };
   specs: Spec[];
   highlights: string[];
   sites?: { name: string; href: string; text: string }[];
@@ -55,8 +67,8 @@ export const CASES: Case[] = [
       { label: 'Role', value: 'Full Stack Software Engineer' },
       { label: 'When', value: 'Dec 2025 – Present' },
       { label: 'Ships as', value: 'Microservices · Claude Code' },
-      { label: 'Result', value: '40% faster deployments' },
     ],
+    result: { figure: '40%', label: 'faster deployments' },
     highlights: [
       'Improved deployment speed and efficiency by 40% with microservice-based solutions on top of a legacy architecture.',
       'Cut delivery time on recurring feature work with an automated workflow built on Claude Code: generation, review and documentation.',
@@ -71,8 +83,8 @@ export const CASES: Case[] = [
       { label: 'Role', value: 'Tech Lead' },
       { label: 'When', value: '2026' },
       { label: 'Ships as', value: 'React Native · Go · AI' },
-      { label: 'Result', value: '1st place, ILAN 2026' },
     ],
+    result: { figure: '1st', label: 'place, ILAN Innovation Awards 2026' },
     highlights: [
       'Snap a prescription: AI reads the medications and builds the day’s activities.',
       'A care circle where the family hands off shifts with voice notes.',
@@ -87,8 +99,8 @@ export const CASES: Case[] = [
       { label: 'Role', value: 'Full Stack Developer' },
       { label: 'When', value: '2024 · at Orade' },
       { label: 'Ships as', value: 'Angular · NestJS · API' },
-      { label: 'Result', value: '1000s of monthly users' },
     ],
+    result: { figure: '1000s', label: 'of monthly active users' },
     highlights: [
       'Built the ordering API and the storefront that feeds it.',
       'Part of the real-time delivery platform built and scaled at Orade.',
@@ -102,8 +114,8 @@ export const CASES: Case[] = [
       { label: 'Role', value: 'Full Stack · Web' },
       { label: 'When', value: '2026' },
       { label: 'Ships as', value: 'Next.js · React · SEO' },
-      { label: 'Result', value: '3 sites launched' },
     ],
+    result: { figure: '3', label: 'sites launched in 2026' },
     highlights: [],
     sites: [
       { name: 'INSFIRE Guatemala', href: 'https://www.insfiregt.com', text: 'Corporate site: services, certifications and projects.' },
@@ -194,7 +206,8 @@ export const RECOGNITION = [
 
 export const COLOPHON: Spec[] = [
   { label: 'Type', value: 'Geist, one family for everything' },
-  { label: 'Plates', value: 'WebGL dot, line, square and diamond screens' },
+  { label: 'Numerals', value: 'Maya dot-and-bar beside each sheet number' },
+  { label: 'Plates', value: 'WebGL dot, line, square and diamond screens; the name is printed in one' },
   { label: 'Loop', value: '10s · seamless · paused off screen' },
   { label: 'Stack', value: 'Next.js · React · no animation libraries' },
 ];

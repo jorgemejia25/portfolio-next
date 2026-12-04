@@ -3,7 +3,7 @@
 // Every palette stays in the night-blue world so the collection reads as one set.
 
 export type Family = 'dot' | 'line' | 'square' | 'diamond';
-export type PresetId = 'night' | 'ledger' | 'pulse' | 'grid' | 'tide';
+export type PresetId = 'masthead' | 'night' | 'ledger' | 'pulse' | 'grid' | 'tide';
 
 export type Preset = {
   id: PresetId;
@@ -28,6 +28,8 @@ export type Preset = {
   fade: [number, number, number, number];
   /** Frame shown when motion is reduced. */
   still: number;
+  /** With a text mask: how much of the field shows outside the letters. */
+  dim?: number;
 };
 
 export const LOOP_SECONDS = 10;
@@ -40,6 +42,12 @@ export const familyName = (f: Family) => FAMILY_NAME[f];
 const SURFACE = '#0B0D12';
 
 export const PRESETS: Record<PresetId, Preset> = {
+  masthead: {
+    id: 'masthead', name: 'Name Plate', family: 'dot',
+    palette: ['#D9FBFF', '#47C6FF', '#1F3FFF', '#0F1218', '#060709'], bg: '#060709',
+    cell: 7, angle: 45, mode: 0, scale: 0.85, warp: 1.3, lo: 0.3, hi: 0.86, seed: [4.6, 2.3],
+    fade: [0.06, 0.24, 0, 0], still: 2.5, dim: 0.2,
+  },
   night: {
     id: 'night', name: 'Night Signal', family: 'dot',
     palette: ['#D9FBFF', '#47C6FF', '#1F3FFF', '#0F1218', '#08090C'], bg: SURFACE,

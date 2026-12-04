@@ -29,6 +29,7 @@ export function ShipLoop({ steps }: { steps: Step[] }) {
       <ol ref={list} className="ship-steps" style={{ '--n': steps.length } as React.CSSProperties}>
         {steps.map((s, i) => (
           <li key={s.name}>
+            <span className="ship-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <span className="meta ship-t">0:{String(i * per).padStart(2, '0')}</span>
             <strong>{s.name}</strong>
             <p>{s.text}</p>
