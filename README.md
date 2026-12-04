@@ -17,7 +17,7 @@ Open http://localhost:3000. Run `npm run build` and `npm start` for a production
 - `components/halftone/renderer.ts`: the two-pass WebGL renderer (slow field into a small texture, then the halftone screen).
 - `components/loop.tsx`: the 10-second loop clock and the scrubber shared by the plates and the "How I ship" loop.
 - `components/Plate.tsx`, `ShipLoop.tsx`, `Spec.tsx`, `Icon.tsx`, `Clock.tsx`, `CopyEmail.tsx`: the page's parts.
-- `app/page.tsx`: the page. `app/globals.css`: tokens and styles, with the design contract at the top.
+- `app/page.tsx`: the page. `app/globals.css`: tokens and styles, with the design contract at the top. Spacing uses one 4px scale (`--s-1`…`--s-9`), one section rhythm (`--section`) and one card padding (`--card-pad`).
 
 ## Motion
 
