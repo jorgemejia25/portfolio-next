@@ -28,7 +28,8 @@ Open http://localhost:3000. Run `npm run build` and `npm start` for a production
   - `project`: a framed proof inside the grid, with crop marks and the name set at its foot.
 - `components/Screen.tsx`: static halftone screens behind sections, drawn once per size on a 2D canvas. They are styled from CSS: `color`, `--cell`, `--angle`, `--ox`/`--oy`/`--reach`/`--squash`, `--from`, `--peak`, `--edge`, `--family`.
 - `components/Marks.tsx`: crop marks, registration targets, and Maya dot-and-bar numerals beside each sheet number.
-- `components/loop.tsx`: the 25-second loop clock shared by the plates and the "How I ship" loop.
+- `components/loop.tsx`: the 25-second loop clock for the plates.
+- `components/ShipLoop.tsx`: "How I ship", walked by scrolling. The section pins on wide screens while the playhead crosses the five steps.
 - `components/ScrollFx.tsx`: scroll effects, opted into from markup: `data-reveal` (`up`, `wipe`, `stagger`), `data-stack` (project cards that stick and stack), `data-count` (result figures count up).
 - `components/Plate.tsx`, `ShipLoop.tsx`, `Spec.tsx`, `Icon.tsx`, `Clock.tsx`, `CopyEmail.tsx`: the page's parts.
 - `app/page.tsx`: the page. `app/globals.css`: tokens and styles, with the design contract at the top.

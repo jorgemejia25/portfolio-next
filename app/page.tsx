@@ -179,11 +179,13 @@ function About() {
 
 function Process() {
   return (
-    <section id="process" className="sheet process" aria-labelledby="process-h">
-      <Screen variant="horizon" className="tone-veil process-veil" />
-      <div className="wrap">
-        <SheetHead n={3} id="process-h" title="How I ship" note={SHIP.intro} />
-        <div data-reveal="up"><ShipLoop steps={SHIP.steps} /></div>
+    <section id="process" className="sheet process" data-pin aria-labelledby="process-h">
+      <div className="process-pin">
+        <Screen variant="horizon" className="tone-veil process-veil" />
+        <div className="wrap">
+          <SheetHead n={3} id="process-h" title="How I ship" note={SHIP.intro} />
+          <ShipLoop steps={SHIP.steps} />
+        </div>
       </div>
     </section>
   );

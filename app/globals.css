@@ -249,11 +249,12 @@ img, svg, canvas { display: block; }
 .ticket-reg { position: absolute; top: -10px; right: -10px; color: var(--paper-ink-2); background: var(--paper-2); border-radius: var(--pill); }
 
 /* ---------- Process ---------- */
+.process-pin { position: relative; }
 .process-veil { inset: 0; width: 100%; height: 100%; --from: 0.35; --family: line; --angle: 0; --cell: 8; --peak: 0.8; --edge: 0.14; }
 .ship { display: grid; gap: var(--s-7); }
 .ship-steps { list-style: none; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
 .ship-steps::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--accent); transform-origin: left; transform: scaleX(var(--t, 0)); }
-.ship-head { position: absolute; top: -5px; left: calc(var(--t, 0) * 100%); width: 9px; height: 9px; margin-left: -4.5px; border-radius: var(--pill); background: var(--accent); }
+.ship-head { position: absolute; top: -5px; left: calc(var(--t, 0) * 100%); width: 9px; height: 9px; margin-left: -4.5px; border-radius: var(--pill); background: var(--accent); box-shadow: 0 0 0 6px rgb(31 63 255 / 0.18); }
 .ship-steps li { position: relative; display: grid; gap: var(--s-2); align-content: start; padding: var(--s-6) var(--s-5) 0 0; color: var(--ink-3); transition: color 200ms var(--ease); }
 .ship-steps li::before { content: ''; position: absolute; left: 0; top: -1px; width: 1px; height: 12px; background: var(--line-2); }
 .ship-no { font-size: clamp(44px, 4.6vw, 72px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; color: var(--line-2); margin-bottom: var(--s-3); transition: color 200ms var(--ease); }
@@ -262,7 +263,8 @@ img, svg, canvas { display: block; }
 .ship-steps li[data-active] { color: var(--ink-2); }
 .ship-steps li[data-active] .ship-no, .ship-steps li[data-active] strong { color: var(--ink); }
 .ship-steps li[data-active]::before { background: var(--accent); }
-.ship-t { font-size: 11px; }
+.ship-steps li[data-done] { color: var(--ink-2); }
+.ship-steps li[data-done] strong { color: var(--ink); }
 
 /* ---------- Experience ---------- */
 .exp-axis, .role summary { display: grid; grid-template-columns: 180px minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.1fr) 20px; gap: var(--s-6); align-items: center; }
@@ -336,6 +338,21 @@ img, svg, canvas { display: block; }
 .fx [data-stack]::after { content: ''; position: absolute; inset: 0; background: var(--night-0); opacity: calc(var(--cover, 0) * 0.8); pointer-events: none; }
 @media (min-width: 961px) { .fx [data-stack] { min-height: calc(100svh - var(--nav-h) - 3 * 14px); } }
 
+/* How I ship, walked by scrolling: the section pins on wide screens and the playhead crosses
+   the steps; reached steps print in, the current one is lit. */
+.fx .ship-steps li { opacity: 0.16; translate: 0 20px; transition: opacity 600ms var(--ease), translate 800ms var(--ease), color 300ms var(--ease); }
+.fx .ship-steps li[data-done] { opacity: 1; translate: 0 0; }
+.fx .ship-steps li[data-done]::before { background: var(--accent); }
+.fx .ship-steps li[data-done] .ship-no { color: var(--ink-3); }
+.fx .ship-steps li[data-active] .ship-no { color: var(--ink); }
+.fx .ship-no { display: inline-block; transform-origin: left bottom; transition: color 300ms var(--ease), scale 600ms var(--ease); }
+.fx .ship-steps li[data-active] .ship-no { scale: 1.12; }
+@media (min-width: 961px) {
+  .fx .process[data-pin] { height: 320vh; padding-block: 0; }
+  .fx .process-pin { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); display: grid; align-content: center; overflow: hidden; }
+  .fx .process-pin .sheet-head { margin-bottom: clamp(40px, 5vw, 72px); }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1200px) {
   .exp-axis, .role summary { grid-template-columns: 160px minmax(0, 1.3fr) minmax(0, 1fr) 20px; }
@@ -350,7 +367,7 @@ img, svg, canvas { display: block; }
   .ship-steps { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 1px solid var(--line-2); }
   .ship-steps::before { left: -1px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; transform-origin: top; transform: scaleY(var(--t, 0)); }
   .ship-head { top: calc(var(--t, 0) * 100%); left: -5px; margin: -4.5px 0 0; }
-  .ship-steps li { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-5); padding: 0 0 var(--s-6) var(--s-5); }
+  .ship-steps li { grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--s-5); padding: 0 0 var(--s-6) var(--s-5); }
   .ship-steps li > * { grid-column: 2; }
   .ship-steps li .ship-no { grid-column: 1; grid-row: 1 / span 3; font-size: 40px; margin: 0; }
   .ship-steps li::before { top: var(--s-2); left: -1px; width: 12px; height: 1px; }
