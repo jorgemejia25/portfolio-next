@@ -8,7 +8,6 @@ import { Odo } from '@/components/Odo';
 import { Screen } from '@/components/Screen';
 import { RunSheet } from '@/components/RunSheet';
 import { ScrollFx } from '@/components/ScrollFx';
-import { Seal } from '@/components/Seal';
 import { ShipLoop } from '@/components/ShipLoop';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Workday } from '@/components/Workday';
@@ -276,7 +275,6 @@ function Contact() {
           </ul>
         </div>
         <aside className="contact-side" aria-labelledby="slip-h">
-          <Seal text="OK TO PRINT · OPEN TO REMOTE ROLES · UTC−6 · GUATEMALA CITY · " className="contact-seal" />
           <div className="slip" data-reveal="up">
             <p className="slip-head meta"><span id="slip-h">Sign-off slip</span><span>Proof 05</span></p>
             <dl>

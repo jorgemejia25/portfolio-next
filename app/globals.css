@@ -380,7 +380,7 @@ img, svg, canvas { display: block; }
 .contact-screen { inset: 0; width: 100%; height: 100%; --from: 0.7; --cell: 10; --angle: 45; --grain: 220; }
 .contact-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-8); align-items: start; }
 .contact-main { grid-column: 1 / span 8; display: grid; justify-items: start; }
-.contact-side { grid-column: 9 / -1; display: grid; justify-items: center; gap: var(--s-6); margin-top: var(--s-8); }
+.contact-side { grid-column: 9 / -1; display: grid; align-self: center; }
 .contact h2 { margin-top: var(--s-5); font-size: clamp(44px, 6.4vw, 100px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; }
 .contact h2 span { display: block; }
 .contact-note { max-width: 52ch; font-size: 18px; line-height: 1.6; color: var(--paper-ink-2); margin-top: var(--s-6); }
@@ -394,16 +394,6 @@ img, svg, canvas { display: block; }
 .fx .contact h2[data-progress] span { transition: translate 120ms linear; }
 .fx .contact h2[data-progress] span:first-child { translate: calc((1 - min(1, var(--p, 1) * 1.6)) * -14%) 0; }
 .fx .contact h2[data-progress] span:last-child { translate: calc((1 - min(1, var(--p, 1) * 1.6)) * 14%) 0; }
-
-/* Seal: OK to print, turning with the scroll. */
-.seal { width: min(100%, 240px); height: auto; overflow: visible; color: var(--paper-ink); }
-.seal-turn { transform-origin: 100px 100px; rotate: calc(var(--p, 0) * 280deg); }
-.seal-ring { fill: none; stroke: currentColor; stroke-width: 1; }
-.seal-ring:first-child { stroke-dasharray: 2 4; }
-.seal-rim { font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; fill: currentColor; }
-.seal-ok { font-size: 76px; font-weight: 800; letter-spacing: -0.06em; }
-.seal-ok, .seal pattern circle { fill: var(--accent); }
-.seal-ok { fill: url(#seal-dots); }
 
 /* Sign-off slip: the press form a proof goes back on. */
 .slip { width: 100%; background: var(--paper-2); border: 1px solid var(--paper-line); padding: var(--card-pad); position: relative; rotate: -1.2deg; box-shadow: 0 1px 0 var(--paper-line); }
@@ -494,7 +484,7 @@ img, svg, canvas { display: block; }
 }
 @media (max-width: 960px) {
   .contact-main, .contact-side { grid-column: 1 / -1; }
-  .contact-side { margin-top: 0; grid-template-columns: 200px minmax(0, 1fr); align-items: center; justify-items: start; }
+  .contact-side { max-width: 480px; margin-top: var(--s-6); }
   .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .run-side { display: none; }
   .workday-head h3, .workday-head p { grid-column: 1 / -1; }
@@ -536,8 +526,6 @@ img, svg, canvas { display: block; }
   .about-screen { --ox: 1.04; --oy: 0; --reach: 0.5; --squash: 1; --peak: 0.75; }
   .contact-screen { --from: 0.74; }
   .contact-main, .contact-side { grid-column: 1 / -1; }
-  .contact-side { grid-template-columns: minmax(0, 1fr); }
-  .contact-seal { width: 150px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
