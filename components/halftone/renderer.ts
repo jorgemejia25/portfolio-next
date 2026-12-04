@@ -45,7 +45,7 @@ uniform vec2 uSeed;
 uniform int uMode;
 ${NOISE}
 // How far the field travels per loop: smaller is a slower, calmer drift.
-const float DRIFT = 0.13;
+uniform float DRIFT;
 void main(){
   vec2 uv = gl_FragCoord.xy / uFieldRes;
   float th = uTime * ${(Math.PI * 2 / LOOP_SECONDS).toFixed(8)};
@@ -61,7 +61,7 @@ void main(){
   if (uMode == 1) {
     vec2 o = (uv - vec2(0.32, 0.62)) * vec2(uAspect, 1.0);
     float d = length(o + 0.06 * q);
-    float ring = pow(0.5 + 0.5 * sin(d * 24.0 - th * 3.0), 3.0);
+    float ring = pow(0.5 + 0.5 * sin(d * 24.0 - th), 3.0);
     v = mix(v, v * (0.45 + 1.1 * ring), 0.65 * smoothstep(1.2, 0.1, d));
   }
   gl_FragColor = vec4(smoothstep(uLo, uHi, v), 0.0, 0.0, 1.0);
@@ -94,7 +94,7 @@ void main(){
   vec2 s = (uFamily == 1 ? vec2(g.x, id.y) : id) * uCell;
   vec2 uv = clamp(vec2(ca * s.x - sa * s.y, sa * s.x + ca * s.y) / uRes, 0.0, 1.0);
   float v = texture2D(uField, uv).r;
-  if (uMaskOn > 0.5) { float m = texture2D(uMask, uv).r; v = mix(v * uDim, 0.45 + 0.55 * v, m); }
+  if (uMaskOn > 0.5) { float m = texture2D(uMask, uv).r; v = mix(v * uDim, 0.6 + 0.4 * v, m); }
   float f = 1.0;
   if (uFade.x > 0.0) f *= smoothstep(0.0, uFade.x, 1.0 - uv.y);
   if (uFade.y > 0.0) f *= smoothstep(0.0, uFade.y, uv.y);
@@ -214,6 +214,7 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
     gl.uniform1f(fu('uTime'), t);
     gl.uniform1f(fu('uScale'), preset.scale);
     gl.uniform1f(fu('uWarp'), preset.warp);
+    gl.uniform1f(fu('DRIFT'), preset.drift ?? 0.13);
     gl.uniform1f(fu('uLo'), preset.lo);
     gl.uniform1f(fu('uHi'), preset.hi);
     gl.uniform2f(fu('uSeed'), preset.seed[0], preset.seed[1]);

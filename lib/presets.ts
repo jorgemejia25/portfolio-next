@@ -30,6 +30,8 @@ export type Preset = {
   still: number;
   /** With a text mask: how much of the field shows outside the letters. */
   dim?: number;
+  /** How far the field travels per loop (default 0.13); lower is slower. */
+  drift?: number;
 };
 
 export const LOOP_SECONDS = 25;
@@ -60,24 +62,24 @@ export const PRESETS: Record<PresetId, Preset> = {
     id: 'ledger', name: 'Ledger Lines', family: 'line',
     palette: ['#E6EBFF', '#8EA2FF', '#3447F2', '#11131F', '#08090E'], bg: SURFACE,
     cell: 6, angle: -14, mode: 2, scale: 0.8, warp: 1.3, lo: 0.3, hi: 0.84, seed: [11.2, 2.6],
-    fade: [0.14, 0, 0, 0], still: 4.0, dim: 0.24,
+    fade: [0.14, 0, 0, 0], still: 4.0, dim: 0.24, drift: 0.05,
   },
   pulse: {
     id: 'pulse', name: 'Pulse Dots', family: 'dot',
     palette: ['#E4FFFB', '#7ADFE8', '#1C8CD8', '#0E1619', '#070B0D'], bg: SURFACE,
     cell: 6, angle: 30, mode: 1, scale: 0.75, warp: 1.3, lo: 0.24, hi: 0.86, seed: [5.7, 1.9],
-    fade: [0.14, 0, 0, 0], still: 1.5, dim: 0.24,
+    fade: [0.14, 0, 0, 0], still: 1.5, dim: 0.24, drift: 0.05,
   },
   grid: {
     id: 'grid', name: 'Steel Grid', family: 'square',
     palette: ['#EEF4FA', '#A8C4DE', '#3B6CAA', '#12161D', '#090B0E'], bg: SURFACE,
     cell: 6, angle: 0, mode: 3, scale: 0.7, warp: 1.4, lo: 0.3, hi: 0.86, seed: [8.3, 4.4],
-    fade: [0.14, 0, 0, 0], still: 6.0, dim: 0.24,
+    fade: [0.14, 0, 0, 0], still: 6.0, dim: 0.24, drift: 0.05,
   },
   tide: {
     id: 'tide', name: 'Tide Diamond', family: 'diamond',
     palette: ['#E1F2FF', '#5FB4F5', '#1F5BEA', '#0D1420', '#070A10'], bg: SURFACE,
     cell: 7, angle: 0, mode: 0, scale: 0.66, warp: 1.6, lo: 0.3, hi: 0.86, seed: [2.2, 9.9],
-    fade: [0.14, 0, 0, 0], still: 7.5, dim: 0.24,
+    fade: [0.14, 0, 0, 0], still: 7.5, dim: 0.24, drift: 0.05,
   },
 };
