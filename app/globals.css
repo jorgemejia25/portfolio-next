@@ -229,7 +229,7 @@ img, svg, canvas { display: block; }
 .spread[data-flip] .spread-plate { grid-column: 6 / -1; }
 .spread[data-flip] .spread-text { grid-column: 1 / span 4; }
 .spread-plate .plate-art { aspect-ratio: 5 / 4; }
-.spread-plate .slug { margin-top: var(--s-4); }
+.spread-plate .slug { margin-top: calc(var(--crop-off) + var(--crop-len) + var(--s-2)); }
 .spread-plate .scrub { margin-top: var(--s-3); max-width: 420px; }
 
 .spread-head { display: grid; gap: var(--s-2); }
