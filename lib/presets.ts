@@ -1,0 +1,73 @@
+// Halftone plates. Each is a 10-second seamless loop: a slow field (domain-warped noise),
+// screened through one of four halftone families and colored by a five-step palette.
+// Every palette stays in the night-blue world so the collection reads as one set.
+
+export type Family = 'dot' | 'line' | 'square' | 'diamond';
+export type PresetId = 'night' | 'ledger' | 'pulse' | 'grid' | 'tide';
+
+export type Preset = {
+  id: PresetId;
+  name: string;
+  family: Family;
+  /** lightest → darkest, as the swatch stack reads top to bottom. */
+  palette: [string, string, string, string, string];
+  /** Surface the plate fades into, so it sits flush. */
+  bg: string;
+  /** Screen cell in CSS px and screen angle in degrees. */
+  cell: number;
+  angle: number;
+  /** Field: 0 silk, 1 pulse, 2 flow, 3 rise. */
+  mode: 0 | 1 | 2 | 3;
+  scale: number;
+  warp: number;
+  /** Contrast window on the field. */
+  lo: number;
+  hi: number;
+  seed: [number, number];
+  /** Fade toward bg at top, bottom, left, right, as fractions of the plate. */
+  fade: [number, number, number, number];
+  /** Frame shown when motion is reduced. */
+  still: number;
+};
+
+export const LOOP_SECONDS = 10;
+
+const FAMILY_NAME: Record<Family, string> = {
+  dot: 'Dot Screen', line: 'Line Screen', square: 'Square Screen', diamond: 'Diamond Screen',
+};
+export const familyName = (f: Family) => FAMILY_NAME[f];
+
+const SURFACE = '#0B0D12';
+
+export const PRESETS: Record<PresetId, Preset> = {
+  night: {
+    id: 'night', name: 'Night Signal', family: 'dot',
+    palette: ['#D9FBFF', '#47C6FF', '#1F3FFF', '#0F1218', '#08090C'], bg: SURFACE,
+    cell: 7, angle: 45, mode: 0, scale: 0.62, warp: 1.5, lo: 0.3, hi: 0.84, seed: [3.1, 7.4],
+    fade: [0.14, 0.2, 0, 0], still: 2.5,
+  },
+  ledger: {
+    id: 'ledger', name: 'Ledger Lines', family: 'line',
+    palette: ['#E6EBFF', '#8EA2FF', '#3447F2', '#11131F', '#08090E'], bg: SURFACE,
+    cell: 6, angle: -14, mode: 2, scale: 0.8, warp: 1.3, lo: 0.3, hi: 0.84, seed: [11.2, 2.6],
+    fade: [0.12, 0.16, 0, 0], still: 4.0,
+  },
+  pulse: {
+    id: 'pulse', name: 'Pulse Dots', family: 'dot',
+    palette: ['#E4FFFB', '#7ADFE8', '#1C8CD8', '#0E1619', '#070B0D'], bg: SURFACE,
+    cell: 6, angle: 30, mode: 1, scale: 0.75, warp: 1.3, lo: 0.24, hi: 0.86, seed: [5.7, 1.9],
+    fade: [0.12, 0.16, 0, 0], still: 1.5,
+  },
+  grid: {
+    id: 'grid', name: 'Steel Grid', family: 'square',
+    palette: ['#EEF4FA', '#A8C4DE', '#3B6CAA', '#12161D', '#090B0E'], bg: SURFACE,
+    cell: 6, angle: 0, mode: 3, scale: 0.7, warp: 1.4, lo: 0.3, hi: 0.86, seed: [8.3, 4.4],
+    fade: [0.12, 0.16, 0, 0], still: 6.0,
+  },
+  tide: {
+    id: 'tide', name: 'Tide Diamond', family: 'diamond',
+    palette: ['#E1F2FF', '#5FB4F5', '#1F5BEA', '#0D1420', '#070A10'], bg: SURFACE,
+    cell: 7, angle: 0, mode: 0, scale: 0.66, warp: 1.6, lo: 0.3, hi: 0.86, seed: [2.2, 9.9],
+    fade: [0.12, 0.16, 0, 0], still: 7.5,
+  },
+};

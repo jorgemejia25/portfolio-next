@@ -1,21 +1,22 @@
-import type { Metadata } from 'next';
-import { Fragment_Mono, Schibsted_Grotesk } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Geist } from 'next/font/google';
 import './globals.css';
 
-const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const mono = Fragment_Mono({ subsets: ['latin'], weight: '400', variable: '--font-mono', display: 'swap' });
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Jorge Mejía | Full Stack Software Engineer',
-  description: 'Portfolio of Jorge Mejía, a full stack software engineer based in Guatemala City.',
+  description: 'Full stack software engineer in Guatemala City. Web apps, APIs and microservices used by millions, shipped remotely on US Central time.',
+};
+
+export const viewport: Viewport = {
+  themeColor: '#08090C',
+  colorScheme: 'dark',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{document.documentElement.dataset.theme=localStorage.getItem('jm-theme')||'dark'}catch(e){}` }} />
-      </head>
+    <html lang="en" className={geist.variable}>
       <body>{children}</body>
     </html>
   );

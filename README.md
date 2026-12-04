@@ -1,6 +1,6 @@
 # Jorge Mejía — Portfolio
 
-Next.js App Router portfolio. Direction B, "Case files": the work leads, in the Añil & grana palette (indigo bands, cochineal-red actions) with Schibsted Grotesk and Fragment Mono.
+Next.js App Router portfolio, "Night Signal": each project is a specimen card with a live WebGL halftone plate, its spec rows and its palette. Set entirely in Geist.
 
 ```bash
 npm install
@@ -11,15 +11,14 @@ Open http://localhost:3000. Run `npm run build` and `npm start` for a production
 
 ## Where things live
 
-- `lib/profile.ts`: the personal sections: About note, Now, How I ship, the quote slot (shown only once set) and the colophon. Update `NOW` and `NOW_UPDATED` as things change.
-- `lib/cases.ts`: the four case files, Daury field notes and the toolkit ("used in" links).
-- `lib/portrait.ts`: the ASCII portrait, generated from the source photo with the background removed and the lighting evened out.
-- `lib/log.ts`: timeline entries for the Experience section.
-- `lib/data.ts`: links, projects and skills that the two files above draw from.
-- `lib/ascii.ts`: ASCII frame equations, including the case plates and their develop pass.
-- `components/site/`: the page (`Site.tsx`) and its client pieces: header with section marker and live chip, hero case preview, plates, flip clock, overlap band, timeline scrub.
-- `app/globals.css`: color tokens and the design contract. `app/site.css`: layout and components.
+- `lib/content.ts`: every fact on the page: hero specs, case cards, the shipping loop, roles, toolkit, recognition, the Now list (update `NOW_UPDATED` with it) and the colophon.
+- `lib/presets.ts`: the halftone plates: screen family (dot, line, square, diamond), field, palette and still frame for each.
+- `lib/oklch.ts`: hex to OKLCH for the swatch labels.
+- `components/halftone/renderer.ts`: the two-pass WebGL renderer (slow field into a small texture, then the halftone screen).
+- `components/loop.tsx`: the 10-second loop clock and the scrubber shared by the plates and the "How I ship" loop.
+- `components/Plate.tsx`, `ShipLoop.tsx`, `Spec.tsx`, `Icon.tsx`, `Clock.tsx`, `CopyEmail.tsx`: the page's parts.
+- `app/page.tsx`: the page. `app/globals.css`: tokens and styles, with the design contract at the top.
 
 ## Motion
 
-Plates develop from noise as they come into view, the timeline draws in date order, and clocks flip when the minute changes. Everything is readable before any animation runs, nothing animates off screen or in a hidden tab, and reduced motion turns it all off. Theme selection is saved locally; dark is the default.
+Plates loop seamlessly every 10 seconds and can be scrubbed or paused. They run only while on screen in a visible tab. With reduced motion they start paused on a still frame, and scrubbing still works. Without WebGL a plate shows its palette and says why.
