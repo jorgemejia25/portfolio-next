@@ -1,8 +1,8 @@
-import type { CSSProperties } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import { Clock } from '@/components/Clock';
 import { CopyEmail } from '@/components/CopyEmail';
 import { Icon } from '@/components/Icon';
-import { Maya, Reg } from '@/components/Marks';
+import { Maya, MayaNumber, Reg } from '@/components/Marks';
 import { NamePlate } from '@/components/NamePlate';
 import { Plate } from '@/components/Plate';
 import { Screen } from '@/components/Screen';
@@ -59,31 +59,41 @@ function SheetHead({ n, id, title, note, tone }: { n: number; id: string; title:
 }
 
 function Hero() {
+  const p = PRESETS.masthead;
   return (
     <section className="hero" aria-labelledby="hero-h">
       <NamePlate
+        variant="hero"
         preset="masthead"
         as="h1"
         id="hero-h"
-        className="hero-plate"
         words={[HERO.first, HERO.last]}
-        slug={[`Plate 00 · ${PRESETS.masthead.name}`, plateSpec('masthead')]}
-        label={`${HERO.first} ${HERO.last}, printed as a ${familyName(PRESETS.masthead.family).toLowerCase()}`}
+        label={`${HERO.first} ${HERO.last}, printed as a ${familyName(p.family).toLowerCase()}`}
+        slug={[
+          `Plate 00 · ${p.name}`,
+          <Fragment key="y"><MayaNumber n={2026} />Proof 2026</Fragment>,
+          plateSpec('masthead'),
+        ]}
+        edge={`${PROFILE.name} · ${PROFILE.role} · ${PROFILE.city} · UTC−6`}
+        band={
+          <div className="hero-band">
+            <div className="hero-band-l">
+              <p className="status meta"><span className="status-dot" aria-hidden="true" />Open to remote roles · <Clock /> in {PROFILE.city}</p>
+              <p className="hero-lede">{HERO.lede}</p>
+            </div>
+            <div className="hero-band-r">
+              <p className="hero-role">{PROFILE.role}</p>
+              <div className="actions">
+                <a className="btn btn-primary" href={MAILTO}><Icon name="mail" />Email me</a>
+                <CopyEmail email={PROFILE.email} />
+              </div>
+            </div>
+          </div>
+        }
       />
       <div className="wrap hero-info">
-        <div className="hero-intro">
-          <p className="status meta"><span className="status-dot" aria-hidden="true" />Open to remote roles · <Clock /> in {PROFILE.city}</p>
-          <p className="hero-lede">{HERO.lede}</p>
-          <p className="hero-proof">{HERO.proof}</p>
-        </div>
-        <div className="hero-side">
-          <p className="hero-role">{PROFILE.role}</p>
-          <div className="actions">
-            <a className="btn btn-primary" href={MAILTO}><Icon name="mail" />Email me</a>
-            <CopyEmail email={PROFILE.email} />
-          </div>
-          <Specs items={HERO.specs} />
-        </div>
+        <p className="hero-proof">{HERO.proof}</p>
+        <Specs items={HERO.specs} className="hero-specs" />
       </div>
     </section>
   );
@@ -93,13 +103,16 @@ function Project({ c, i }: { c: Case; i: number }) {
   const p = PRESETS[c.preset];
   return (
     <article id={`case-${c.id}`} className="project" aria-labelledby={`case-${c.id}-h`}>
-      <NamePlate
-        preset={c.preset}
-        id={`case-${c.id}-h`}
-        words={c.name.split(' ')}
-        slug={[`Plate ${pad(i + 1)} · ${p.name}`, plateSpec(c.preset)]}
-        label={`${c.name}, printed as a ${familyName(p.family).toLowerCase()} in ${p.name}`}
-      />
+      <div className="wrap">
+        <NamePlate
+          variant="project"
+          preset={c.preset}
+          id={`case-${c.id}-h`}
+          words={c.name.split(' ')}
+          slug={[`Plate ${pad(i + 1)} · ${p.name}`, plateSpec(c.preset)]}
+          label={`${c.name}, printed as a ${familyName(p.family).toLowerCase()} in ${p.name}`}
+        />
+      </div>
       <div className="wrap project-info">
         <div className="project-intro">
           <p className="project-meta">

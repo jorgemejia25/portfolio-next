@@ -23,11 +23,13 @@ Open http://localhost:3000. Run `npm run build` and `npm start` for a production
   - the colophon
 - `lib/presets.ts`: the halftone plates. Each one sets its screen family (dot, line, square, diamond), field, palette and still frame. `masthead` is the header's plate.
 - `lib/oklch.ts`: hex to OKLCH for the ink labels.
-- `components/halftone/renderer.ts`: the two-pass WebGL renderer. It renders the slow field into a small texture, then the halftone screen. An optional text mask prints letters brighter.
+- `components/halftone/renderer.ts`: the two-pass WebGL renderer. It renders the slow field into a small texture, then the halftone screen. An optional text mask prints letters brighter, and an optional loupe magnifies the screen under the pointer.
 - `components/halftone/mask.ts`: draws the real heading into that mask from its live layout, so CSS stays in charge of the type.
-- `components/NamePlate.tsx`: a full-bleed plate that prints a heading in its own screen, with slug, crop and registration marks. It is used for the header and for every project. The heading is real text over the plate; it turns transparent once the plate prints it.
+- `components/NamePlate.tsx`: a plate that prints a heading in its own screen. The heading is real text over the plate; it turns transparent once the plate prints it. Two variants:
+  - `hero`: a full-screen poster. The name is staggered over two lines, the lede and actions sit in a band at its foot, a slug runs up the margin, and the year is set in Maya numerals. A printer's loupe (2.6×) follows the pointer; on narrow screens it shows only where touched.
+  - `project`: a framed proof inside the grid, with crop marks and the name set at its foot.
 - `components/Screen.tsx`: static halftone screens behind sections, drawn once per size on a 2D canvas. They are styled from CSS: `color`, `--cell`, `--angle`, `--ox`/`--oy`/`--reach`/`--squash`, `--from`, `--peak`, `--edge`, `--family`.
-- `components/Marks.tsx`: crop marks, registration targets, and the Maya dot-and-bar numerals beside each sheet number.
+- `components/Marks.tsx`: crop marks, registration targets, and Maya dot-and-bar numerals (single digits beside each sheet number, stacked base-20 places for the year).
 - `components/loop.tsx`: the 10-second loop clock and the scrubber, shared by the plates and the "How I ship" loop.
 - `components/Plate.tsx`, `ShipLoop.tsx`, `Spec.tsx`, `Icon.tsx`, `Clock.tsx`, `CopyEmail.tsx`: the page's parts.
 - `app/page.tsx`: the page. `app/globals.css`: tokens and styles, with the design contract at the top.

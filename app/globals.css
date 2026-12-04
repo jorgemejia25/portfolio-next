@@ -195,33 +195,54 @@ img, svg, canvas { display: block; }
 .paper::after { content: ''; position: absolute; inset: 0; z-index: -1; background: url('/grain.png') 0 0 / 160px; mix-blend-mode: multiply; opacity: 0.06; pointer-events: none; }
 
 /* ---------- Hero: the name plate ---------- */
-.name-plate .plate-art { height: clamp(380px, 62svh, 660px); background: var(--night-0); }
-.name-over { position: absolute; top: var(--s-6); bottom: var(--s-7); left: 0; right: 0; display: grid; grid-template-rows: auto 1fr; container-type: inline-size; }
-.name-over .crop { color: var(--line-2); }
-.plate-name { align-self: center; font-size: 18.2cqi; font-weight: 600; letter-spacing: -0.05em; line-height: 0.9; white-space: nowrap; color: var(--ink); transition: color 300ms var(--ease); }
+.plate-name { font-weight: 600; letter-spacing: -0.05em; line-height: 0.9; white-space: nowrap; color: var(--ink); transition: color 300ms var(--ease); }
 .name-plate[data-live] .plate-name { color: transparent; }
 .plate-name::selection, .plate-name span::selection { color: var(--on-accent); }
+.name-over .crop { color: var(--line-2); }
 .reg-l, .reg-r { position: absolute; top: 50%; translate: 0 -50%; }
 .reg-l { left: calc(var(--pad) / -2 - 10px); }
 .reg-r { right: calc(var(--pad) / -2 - 10px); }
-.name-plate .plate-note { left: max(var(--pad), calc((100% - 1280px) / 2)); bottom: var(--s-5); }
-.name-plate .scrub { width: min(100% - 2 * var(--pad), 420px); margin: var(--s-4) 0 0 max(var(--pad), calc((100% - 1280px) / 2)); }
+.maya-stack { display: inline-grid; gap: 2px; justify-items: center; }
+.maya-stack .maya { width: 10px; }
 
-.hero-info { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; padding-top: var(--s-7); }
-.hero-intro { grid-column: 1 / span 7; display: grid; gap: var(--s-5); }
+/* Hero: a full-screen poster. The canvas sits behind; the overlay is in flow and sets the height. */
+.plate-hero .plate-frame { min-height: calc(100svh - var(--nav-h)); }
+.plate-hero .plate-art { position: absolute; inset: 0; background: var(--night-0); }
+.plate-hero .name-over { position: relative; min-height: calc(100svh - var(--nav-h)); display: grid; grid-template-rows: auto 1fr auto; row-gap: var(--s-6); padding-block: var(--s-6) var(--s-7); container-type: inline-size; }
+.plate-hero .slug { align-items: center; }
+.plate-hero .slug > span:nth-child(2) { display: inline-flex; align-items: center; gap: var(--s-3); }
+.plate-hero .plate-name { align-self: center; font-size: 22.5cqi; line-height: 0.84; white-space: normal; }
+.plate-hero .plate-name span { display: block; width: fit-content; }
+.plate-hero .plate-name span:last-child { margin-left: auto; }
+.plate-edge { position: absolute; left: calc(var(--pad) / -2 - 7px); bottom: var(--s-7); writing-mode: vertical-rl; rotate: 180deg; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: var(--ink-3); }
+.plate-frame[data-loupe] { cursor: crosshair; }
+.loupe-tag { position: absolute; left: 0; top: 0; padding: 2px var(--s-2); border: 1px solid var(--line-2); border-radius: var(--pill); background: rgb(6 7 9 / 0.85); font-size: 10px; color: var(--ink); pointer-events: none; }
+.plate:not([data-live]) .loupe-tag { display: none; }
+.plate-hero .plate-note { left: max(var(--pad), calc((100% - 1280px) / 2)); top: var(--s-9); bottom: auto; }
+.plate-hero .scrub { width: min(100% - 2 * var(--pad), 420px); margin: var(--s-4) 0 0 max(var(--pad), calc((100% - 1280px) / 2)); }
+
+.hero-band { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: end; }
+.hero-band-l { grid-column: 1 / span 7; display: grid; gap: var(--s-4); }
+.hero-band-r { grid-column: 9 / -1; display: grid; gap: var(--s-4); justify-items: start; }
 .status { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
 .status-dot { display: inline-block; vertical-align: 1px; margin-right: var(--s-2); width: 7px; height: 7px; border-radius: var(--pill); background: var(--accent); }
-.hero-lede { font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; max-width: 30ch; }
-.hero-proof { font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 52ch; }
-.hero-side { grid-column: 9 / -1; display: grid; gap: var(--s-5); }
+.hero-lede { font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; max-width: 32ch; }
 .hero-role { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.hero-info { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; padding-top: var(--s-7); }
+.hero-proof { grid-column: 1 / span 6; font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 52ch; }
+.hero-specs { grid-column: 8 / -1; }
+
+/* Project: a framed proof inside the grid, the name set smaller at its foot. */
+.plate-project .plate-art { height: clamp(260px, 28vw, 380px); background: var(--night-1); }
+.plate-project .name-over { position: absolute; inset: var(--s-5) var(--card-pad) var(--card-pad); display: grid; grid-template-rows: auto 1fr; container-type: inline-size; }
+.plate-project .plate-name { align-self: end; font-size: 11cqi; }
+.plate-project .scrub { margin-top: calc(var(--crop-off) + var(--crop-len) + var(--s-2)); max-width: 420px; }
 
 /* ---------- Work: projects printed like the header ---------- */
 .work-head { position: relative; padding-bottom: clamp(56px, 7vw, 112px); }
 .work-head .sheet-head { margin-bottom: 0; }
 .work-veil { top: calc(-1 * var(--section)); left: 0; width: 100%; height: calc(100% + var(--section)); --ox: 0.78; --oy: 0.52; --reach: 0.4; --squash: 2.2; --cell: 10; --angle: 45; --edge: 0.14; }
 .projects { display: grid; gap: clamp(112px, 12vw, 192px); }
-.project .plate-art { height: clamp(340px, 54svh, 580px); }
 .project-info { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; padding-top: var(--s-7); }
 .project-intro { grid-column: 1 / span 7; display: grid; gap: var(--s-5); }
 .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); font-size: 12px; color: var(--ink-2); }
@@ -335,8 +356,7 @@ img, svg, canvas { display: block; }
   .role ul { padding-left: calc(160px + var(--s-6)); }
 }
 @media (max-width: 960px) {
-  .hero-intro, .hero-side, .note, .ticket, .kit-tools, .kit-rec, .sheet-head h2, .sheet-note { grid-column: 1 / -1; }
-  .hero-info { row-gap: var(--s-7); }
+  .hero-band-l, .hero-band-r, .hero-proof, .hero-specs, .note, .ticket, .kit-tools, .kit-rec, .sheet-head h2, .sheet-note { grid-column: 1 / -1; }
   .sheet-note { padding-bottom: 0; }
   .project-intro, .project-side { grid-column: 1 / -1; }
   .project-info { row-gap: var(--s-7); }
@@ -351,16 +371,17 @@ img, svg, canvas { display: block; }
   .colo-text { grid-column: 1 / -1; }
   .colo-text .specs { margin-top: var(--s-6); }
   .nav-links { display: none; }
-  .reg-l, .reg-r { display: none; }
+  .reg-l, .reg-r, .plate-edge { display: none; }
 }
 @media (max-width: 720px) {
   :root { --crop-len: 10px; --crop-off: 4px; }
   /* One word per line; long single words shrink to fit (about 0.45em per character). */
-  .plate-name { font-size: min(31cqi, calc(204cqi / var(--chars))); white-space: normal; line-height: 1.12; }
-  .plate-name span { display: block; }
-  .name-plate .plate-art { height: clamp(340px, 56svh, 480px); }
-  .project .plate-art { height: clamp(300px, 46svh, 420px); }
-  .name-over { top: var(--s-5); bottom: var(--s-6); }
+  /* One word per line; long single words shrink to fit (about 0.45em per character). */
+  .plate-hero .plate-name { font-size: min(31cqi, calc(204cqi / var(--chars))); line-height: 1.08; }
+  .plate-hero .name-over { padding-block: var(--s-5) var(--s-6); }
+  .plate-project .plate-art { height: clamp(220px, 62vw, 300px); }
+  .plate-project .name-over { inset: var(--s-4) var(--s-5) var(--s-5); }
+  .plate-project .plate-name { font-size: min(17cqi, calc(190cqi / var(--len))); }
   .name-over .slug span:last-child { display: none; }
   .hero-lede { font-size: 22px; }
   .exp-axis { display: none; }

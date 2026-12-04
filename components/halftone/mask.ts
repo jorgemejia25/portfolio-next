@@ -34,7 +34,11 @@ export async function drawMask(source: HTMLElement, canvas: HTMLCanvasElement) {
     const r = el.getBoundingClientRect();
     const text = el.textContent ?? '';
     const m = ctx.measureText(text);
-    ctx.fillText(text, r.left - box.left, r.top - box.top + m.fontBoundingBoxAscent);
+    // Baseline inside the element's line box: half-leading, then the ascent. For inline parts
+    // the box is the content area, so this reduces to top + ascent.
+    const content = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
+    const y = r.top - box.top + (r.height - content) / 2 + m.fontBoundingBoxAscent;
+    ctx.fillText(text, r.left - box.left, y);
   }
   return out;
 }
