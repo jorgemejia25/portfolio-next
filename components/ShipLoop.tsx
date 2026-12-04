@@ -2,11 +2,11 @@
 
 import { useEffect, useRef } from 'react';
 import { LOOP_SECONDS } from '@/lib/presets';
-import { Scrubber, useLoopClock } from './loop';
+import { useLoopClock } from './loop';
 
 type Step = { name: string; text: string };
 
-/** The five-step workflow as one 10-second loop: a playhead walks the steps, two seconds each. */
+/** The five-step workflow as one loop: a playhead walks the steps, five seconds each. */
 export function ShipLoop({ steps }: { steps: Step[] }) {
   const { ref, clock } = useLoopClock<HTMLDivElement>(0.6);
   const list = useRef<HTMLOListElement>(null);
@@ -37,7 +37,6 @@ export function ShipLoop({ steps }: { steps: Step[] }) {
         ))}
         <span className="ship-head" aria-hidden="true" />
       </ol>
-      <Scrubber clock={clock} label="Workflow loop" />
     </div>
   );
 }

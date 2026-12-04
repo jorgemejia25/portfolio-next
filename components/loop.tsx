@@ -1,14 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { Icon } from './Icon';
+import { useEffect, useRef, useState } from 'react';
 import { LOOP_SECONDS } from '@/lib/presets';
 
 type Tick = (t: number) => void;
 
 /**
- * A 10-second loop that only runs while its element is on screen, the tab is visible
- * and the visitor has not paused it. Reduced motion starts it paused on a still frame.
+ * A seamless loop that only runs while its element is on screen and the tab is visible.
+ * Reduced motion holds it on a still frame.
  */
 export class LoopClock {
   t: number;
@@ -17,20 +16,15 @@ export class LoopClock {
   private raf = 0;
   private last = 0;
   private ticks = new Set<Tick>();
-  private states = new Set<() => void>();
 
   constructor(start: number) {
     this.t = start;
   }
 
   onTick(fn: Tick) { this.ticks.add(fn); return () => { this.ticks.delete(fn); }; }
-  subscribe = (fn: () => void) => { this.states.add(fn); return () => { this.states.delete(fn); }; };
-  getPlaying = () => this.playing;
 
   setVisible(v: boolean) { this.visible = v; this.sync(); }
-  setPlaying(p: boolean) { this.playing = p; this.sync(); this.states.forEach((fn) => fn()); }
-  toggle() { this.setPlaying(!this.playing); }
-  seek(t: number) { this.t = ((t % LOOP_SECONDS) + LOOP_SECONDS) % LOOP_SECONDS; this.emit(); }
+  setPlaying(p: boolean) { this.playing = p; this.sync(); }
   emit() { this.ticks.forEach((fn) => fn(this.t)); }
 
   sync = () => {
@@ -74,56 +68,4 @@ export function useLoopClock<T extends HTMLElement>(start: number) {
   }, [clock]);
 
   return { ref, clock };
-}
-
-const stamp = (t: number) => `0:${t.toFixed(1).padStart(4, '0')}`;
-
-/** Play/pause plus a scrub bar with timecodes, as on the specimen card. */
-export function Scrubber({ clock, label }: { clock: LoopClock; label: string }) {
-  const playing = useSyncExternalStore(clock.subscribe, clock.getPlaying, () => true);
-  const range = useRef<HTMLInputElement>(null);
-  const time = useRef<HTMLSpanElement>(null);
-  const resume = useRef(false);
-
-  useEffect(() => clock.onTick((t) => {
-    const r = range.current;
-    if (r) {
-      r.value = String(t);
-      r.style.setProperty('--p', `${(t / LOOP_SECONDS) * 100}%`);
-      r.setAttribute('aria-valuetext', `${stamp(t)} of 0:10`);
-    }
-    if (time.current) time.current.textContent = stamp(t);
-  }), [clock]);
-
-  return (
-    <div className="scrub">
-      <div className="scrub-row">
-        <button
-          type="button"
-          className="scrub-btn"
-          aria-label={playing ? `Pause ${label}` : `Play ${label}`}
-          onClick={() => clock.toggle()}
-        >
-          <Icon name={playing ? 'pause' : 'play'} />
-        </button>
-        <input
-          ref={range}
-          type="range"
-          min={0}
-          max={LOOP_SECONDS}
-          step={0.1}
-          defaultValue={clock.t}
-          aria-label={`${label} position`}
-          onPointerDown={() => { resume.current = clock.playing; clock.setPlaying(false); }}
-          onPointerUp={() => { if (resume.current) clock.setPlaying(true); resume.current = false; }}
-          onInput={(e) => clock.seek(Number(e.currentTarget.value))}
-          style={{ '--p': `${(clock.t / LOOP_SECONDS) * 100}%` } as React.CSSProperties}
-        />
-      </div>
-      <p className="scrub-times meta" aria-hidden="true">
-        <span ref={time}>{stamp(clock.t)}</span>
-        <span>0:10</span>
-      </p>
-    </div>
-  );
 }

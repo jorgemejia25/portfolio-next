@@ -1,4 +1,4 @@
-// Halftone plates. Each is a 10-second seamless loop: a slow field (domain-warped noise),
+// Halftone plates. Each is a 25-second seamless loop: a slow field (domain-warped noise),
 // screened through one of four halftone families and colored by a five-step palette.
 // Every palette stays in the night-blue world so the collection reads as one set.
 
@@ -9,7 +9,7 @@ export type Preset = {
   id: PresetId;
   name: string;
   family: Family;
-  /** lightest → darkest, as the swatch stack reads top to bottom. */
+  /** lightest → darkest, the plate's inks. */
   palette: [string, string, string, string, string];
   /** Surface the plate fades into, so it sits flush. */
   bg: string;
@@ -32,7 +32,7 @@ export type Preset = {
   dim?: number;
 };
 
-export const LOOP_SECONDS = 10;
+export const LOOP_SECONDS = 25;
 
 const FAMILY_NAME: Record<Family, string> = {
   dot: 'Dot Screen', line: 'Line Screen', square: 'Square Screen', diamond: 'Diamond Screen',

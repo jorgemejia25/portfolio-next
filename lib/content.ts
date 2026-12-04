@@ -32,7 +32,7 @@ export const HERO = {
 
 /** One-line standfirsts under each sheet's heading. */
 export const SHEETS = {
-  work: 'Four plates from five years in production. Each is a live 10-second loop: scrub it or pause it.',
+  work: 'Four plates from five years in production. Each prints live, in a slow 25-second loop.',
   about: 'Full stack, from the first conversation to the nightly deploy.',
   experience: 'From freelance clients in three countries to a US legal-tech team.',
 };
@@ -208,6 +208,6 @@ export const COLOPHON: Spec[] = [
   { label: 'Type', value: 'Geist, one family for everything' },
   { label: 'Numerals', value: 'Maya dot-and-bar beside each sheet number' },
   { label: 'Plates', value: 'WebGL dot, line, square and diamond screens; every name is printed in one' },
-  { label: 'Loop', value: '10s · seamless · paused off screen' },
+  { label: 'Loop', value: '25 s · seamless · paused off screen' },
   { label: 'Stack', value: 'Next.js · React · no animation libraries' },
 ];

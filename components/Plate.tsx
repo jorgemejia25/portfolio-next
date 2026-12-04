@@ -4,14 +4,14 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'rea
 import { PRESETS, type PresetId } from '@/lib/presets';
 import { drawMask } from './halftone/mask';
 import { createRenderer, type Renderer } from './halftone/renderer';
-import { Scrubber, useLoopClock } from './loop';
+import { useLoopClock } from './loop';
 
 type Props = {
   preset: PresetId;
   /** Accessible description of what the plate shows. */
   label: string;
   className?: string;
-  /** Extra content between the plate and its scrubber, such as a slug line. */
+  /** Extra content under the plate, such as a slug line. */
   children?: ReactNode;
   /** Real content laid over the plate (outside the image role), such as the page title. */
   overlay?: ReactNode;
@@ -24,7 +24,7 @@ type Props = {
 const LOUPE_R = 76;
 const LOUPE_MIN_W = 720;
 
-/** A live halftone plate with its scrubber. Falls back to a still palette wash without WebGL. */
+/** A live halftone plate. Falls back to a still palette wash without WebGL. */
 export function Plate({ preset: id, label, className, children, overlay, maskRef, loupe }: Props) {
   const preset = PRESETS[id];
   const { ref, clock } = useLoopClock<HTMLDivElement>(preset.still);
@@ -144,7 +144,6 @@ export function Plate({ preset: id, label, className, children, overlay, maskRef
         {loupe && <span ref={tag} className="loupe-tag meta" aria-hidden="true">2.6×</span>}
       </div>
       {children}
-      <Scrubber clock={clock} label={`${preset.name} loop`} />
     </div>
   );
 }

@@ -4,7 +4,7 @@
   background is a real screen (dots or lines), never a blur. Dark sheets sit on night stock;
   light sheets are positive proofs printed in cobalt on paper.
   - One hue, cobalt: primary action, active state, progress, and the ink of the light proofs.
-  - Radius scale: 0 for plates, sheets, swatches and tickets; pill (999px) for actions and tags.
+  - Radius scale: 0 for plates, sheets, and tickets; pill (999px) for actions and tags.
   - Spacing: one 4px scale (--s-1…--s-9), one section rhythm (--section).
   - Type: Geist only. Data (indices, dates, timecodes, hex and OKLCH, spec labels) uses Geist
     with tabular figures, small and tracked.
@@ -155,7 +155,7 @@ img, svg, canvas { display: block; }
 .paper .specs { border-color: var(--paper-line); }
 .paper .specs dt { color: var(--paper-ink-2); }
 
-/* ---------- Plate + scrubber ---------- */
+/* ---------- Plate ---------- */
 .plate { display: flex; flex-direction: column; }
 .plate-frame { position: relative; }
 .plate-art { position: relative; background: var(--night-1); overflow: hidden; }
@@ -163,25 +163,7 @@ img, svg, canvas { display: block; }
 .plate[data-failed] .plate-art { background: radial-gradient(80% 60% at 40% 45%, var(--line-2), transparent 70%), var(--night-2); }
 .plate-note { position: absolute; left: var(--s-4); bottom: var(--s-4); right: var(--s-4); font-size: 11px; color: var(--ink-2); }
 
-.scrub-row { display: flex; align-items: center; gap: var(--s-3); }
-.scrub-btn { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: var(--pill); border: 1px solid var(--line-2); background: none; color: var(--ink); cursor: pointer; transition: transform 120ms var(--ease), border-color 150ms var(--ease); }
-.scrub-btn:hover { border-color: var(--ink-2); }
-.scrub-btn:active { transform: scale(0.94); }
-.scrub-btn .icon { width: 12px; height: 12px; }
-.scrub input[type='range'] {
-  flex: 1; min-width: 0; height: 24px; margin: 0; cursor: pointer; appearance: none; -webkit-appearance: none;
-  background: linear-gradient(to right, var(--ink) var(--p, 0%), var(--line-2) var(--p, 0%)) center / 100% 1px no-repeat;
-}
-.scrub input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: var(--pill); background: var(--ink); border: 0; }
-.scrub input[type='range']::-moz-range-thumb { width: 12px; height: 12px; border-radius: var(--pill); background: var(--ink); border: 0; }
-.scrub-times { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); margin: var(--s-1) 0 0 44px; }
 
-/* ---------- Swatches ---------- */
-.swatches { list-style: none; display: grid; }
-.swatches li { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); height: 48px; padding: 0 var(--card-pad); color: var(--on-dark); }
-.swatches li[data-light] { color: var(--on-light); }
-.sw-hex { font-weight: 650; font-size: 13px; letter-spacing: -0.01em; }
-.sw-val { font-size: 10px; opacity: 0.74; }
 
 /* ---------- Sheets ---------- */
 .sheet { position: relative; isolation: isolate; padding-block: var(--section); }
@@ -219,7 +201,6 @@ img, svg, canvas { display: block; }
 .loupe-tag { position: absolute; left: 0; top: 0; padding: 2px var(--s-2); border: 1px solid var(--line-2); border-radius: var(--pill); background: rgb(6 7 9 / 0.85); font-size: 10px; color: var(--ink); pointer-events: none; }
 .plate:not([data-live]) .loupe-tag { display: none; }
 .plate-hero .plate-note { left: max(var(--pad), calc((100% - 1280px) / 2)); top: var(--s-9); bottom: auto; }
-.plate-hero .scrub { width: min(100% - 2 * var(--pad), 420px); margin: var(--s-4) 0 0 max(var(--pad), calc((100% - 1280px) / 2)); }
 
 .hero-band { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: end; }
 .hero-band-l { grid-column: 1 / span 7; display: grid; gap: var(--s-4); }
@@ -233,10 +214,9 @@ img, svg, canvas { display: block; }
 .hero-specs { grid-column: 8 / -1; }
 
 /* Project: a framed proof inside the grid, the name set smaller at its foot. */
-.plate-project .plate-art { height: clamp(260px, 28vw, 380px); background: var(--night-1); }
+.plate-project .plate-art { height: clamp(240px, 25vw, 340px); background: var(--night-1); }
 .plate-project .name-over { position: absolute; inset: var(--s-5) var(--card-pad) var(--card-pad); display: grid; grid-template-rows: auto 1fr; container-type: inline-size; }
 .plate-project .plate-name { align-self: end; font-size: 11cqi; }
-.plate-project .scrub { margin-top: calc(var(--crop-off) + var(--crop-len) + var(--s-2)); max-width: 420px; }
 
 /* ---------- Work: projects printed like the header ---------- */
 .work-head { position: relative; padding-bottom: clamp(56px, 7vw, 112px); }
@@ -285,7 +265,6 @@ img, svg, canvas { display: block; }
 .ship-steps li[data-active] .ship-no, .ship-steps li[data-active] strong { color: var(--ink); }
 .ship-steps li[data-active]::before { background: var(--accent); }
 .ship-t { font-size: 11px; }
-.ship .scrub { max-width: 440px; }
 
 /* ---------- Experience ---------- */
 .exp-axis, .role summary { display: grid; grid-template-columns: 180px minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.1fr) 20px; gap: var(--s-6); align-items: center; }
@@ -338,16 +317,33 @@ img, svg, canvas { display: block; }
 
 /* ---------- Footer: the site's own specimen ---------- */
 .foot { padding: var(--section) 0 var(--s-6); }
-.colo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); background: var(--night-1); }
+.colo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--night-1); }
 .colo-text { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--card-pad); }
 .colo-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-2); }
 .colo-name { margin-top: var(--s-7); font-size: clamp(32px, 3vw, 44px); font-weight: 650; letter-spacing: -0.045em; line-height: 1; }
 .colo-tag { font-size: 12px; color: var(--ink-3); margin-bottom: var(--s-7); }
 .colo-text .specs { margin-top: auto; }
 .colo-plate .plate-art { height: 440px; }
-.colo-plate .scrub { padding: var(--s-5) var(--card-pad); }
-.swatches-tall li { height: auto; align-items: flex-end; padding-bottom: var(--s-4); }
 .foot-base { display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; padding-top: var(--s-6); font-size: 13px; color: var(--ink-2); }
+
+/* ---------- Scroll effects: only with .fx (script ran, motion allowed) ---------- */
+.fx [data-reveal='up'],
+.fx [data-reveal='stagger'] > * { opacity: 0; translate: 0 28px; transition: opacity 700ms var(--ease), translate 900ms var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.fx [data-reveal='up'][data-in],
+.fx [data-reveal='stagger'][data-in] > * { opacity: 1; translate: 0 0; }
+.fx [data-reveal='wipe'] { clip-path: inset(0 0 100% 0); translate: 0 0.3em; transition: clip-path 1100ms var(--ease), translate 1100ms var(--ease); }
+.fx [data-reveal='wipe'][data-in] { clip-path: inset(-0.1em -0.1em -0.25em -0.1em); translate: 0 0; }
+
+/* Stacking cards: each project sticks under the nav, the next slides over it and the last
+   one settles back, smaller and darker. */
+.fx .projects { gap: var(--s-9); }
+.fx [data-stack] {
+  position: sticky; top: var(--stick, var(--nav-h)); padding-block: var(--s-6) var(--s-7);
+  background: var(--night-0); border-top: 1px solid var(--line-2);
+  transform-origin: 50% 0; scale: calc(1 - var(--cover, 0) * 0.05);
+}
+.fx [data-stack]::after { content: ''; position: absolute; inset: 0; background: var(--night-0); opacity: calc(var(--cover, 0) * 0.8); pointer-events: none; }
+@media (min-width: 961px) { .fx [data-stack] { min-height: calc(100svh - var(--nav-h) - 3 * 14px); } }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1200px) {
@@ -367,8 +363,7 @@ img, svg, canvas { display: block; }
   .ship-steps li > * { grid-column: 2; }
   .ship-steps li .ship-no { grid-column: 1; grid-row: 1 / span 3; font-size: 40px; margin: 0; }
   .ship-steps li::before { top: var(--s-2); left: -1px; width: 12px; height: 1px; }
-  .colo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .colo-text { grid-column: 1 / -1; }
+  .colo { grid-template-columns: minmax(0, 1fr); }
   .colo-text .specs { margin-top: var(--s-6); }
   .nav-links { display: none; }
   .reg-l, .reg-r, .plate-edge { display: none; }
@@ -391,8 +386,6 @@ img, svg, canvas { display: block; }
   .role ul { padding: 0 0 var(--s-6); }
   .about-screen { --reach: 0.9; }
   .contact-screen { --from: 0.74; }
-  .colo { grid-template-columns: minmax(0, 1fr); }
-  .swatches-tall li { height: 56px; align-items: center; padding-bottom: 0; }
   .colo-plate .plate-art { height: auto; aspect-ratio: 4 / 5; }
 }
 
