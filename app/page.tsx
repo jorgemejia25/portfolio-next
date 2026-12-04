@@ -1,16 +1,16 @@
-import type { CSSProperties } from 'react';
 import { Clock } from '@/components/Clock';
 import { CopyEmail } from '@/components/CopyEmail';
 import { Icon } from '@/components/Icon';
 import { Maya, Reg } from '@/components/Marks';
 import { NamePlate } from '@/components/NamePlate';
 import { Screen } from '@/components/Screen';
+import { RunSheet } from '@/components/RunSheet';
 import { ScrollFx } from '@/components/ScrollFx';
 import { ShipLoop } from '@/components/ShipLoop';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Pill, Specs } from '@/components/Spec';
 import {
-  AXIS, CASES, HERO, NOTE, NOW, NOW_UPDATED, PROFILE, RECOGNITION, ROLES, SHEETS, SHIP, TOOLKIT, type Case,
+  CASES, HERO, NOTE, NOW, NOW_UPDATED, PROFILE, RECOGNITION, ROLES, SHEETS, SHIP, TOOLKIT, type Case,
 } from '@/lib/content';
 import { LOOP_SECONDS, PRESETS, familyName, type PresetId } from '@/lib/presets';
 
@@ -195,31 +195,12 @@ function Process() {
   );
 }
 
-const x = (t: number) => `${((t - AXIS.from) / (AXIS.to - AXIS.from)) * 100}%`;
-
 function Experience() {
   return (
     <section id="experience" className="sheet exp" aria-labelledby="exp-h">
       <div className="wrap">
         <SheetHead n={4} id="exp-h" title="Experience" note={SHEETS.experience} />
-        <div className="exp-axis meta" aria-hidden="true">
-          <span>Oct 2021 – now</span>
-          <span className="exp-years">{AXIS.years.map((y) => <span key={y} style={{ left: x(y) }}>{y}</span>)}</span>
-        </div>
-        {ROLES.map((r, i) => (
-          <details key={r.id} className="role" open={r.current} data-reveal="up" style={{ '--i': i } as CSSProperties}>
-            <summary>
-              <span className="meta role-when">{r.when}</span>
-              <span className="role-name"><strong>{r.company}</strong><span>{r.role}</span></span>
-              <span className="role-where">{r.where}</span>
-              <span className="role-span" aria-hidden="true">
-                <i data-current={r.current || undefined} style={{ left: x(r.span[0]), width: `calc(${x(r.span[1])} - ${x(r.span[0])})` } as CSSProperties} />
-              </span>
-              <Icon name="plus" className="role-sign" />
-            </summary>
-            <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
-          </details>
-        ))}
+        <RunSheet roles={ROLES} from={2021} to={2026.95} />
         <div className="kit">
           <div className="kit-tools" data-reveal="up">
             <h2>Toolkit</h2>

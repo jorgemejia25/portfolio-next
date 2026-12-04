@@ -296,28 +296,44 @@ img, svg, canvas { display: block; }
 .ship-steps li[data-done] strong { color: var(--ink); }
 
 /* ---------- Experience ---------- */
-.exp-axis, .role summary { display: grid; grid-template-columns: 180px minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.1fr) 20px; gap: var(--s-6); align-items: center; }
-.exp-axis { height: var(--s-6); font-size: 11px; color: var(--ink-3); }
-.exp-axis > span:first-child { grid-column: 1 / 4; }
-.exp-years { position: relative; height: 100%; grid-column: 4; }
-.exp-years span { position: absolute; top: var(--s-2); transform: translateX(-50%); }
-.role { border-top: 1px solid var(--line); }
-.role:last-of-type { border-bottom: 1px solid var(--line); }
-.role summary { list-style: none; cursor: pointer; padding: var(--s-6) 0; }
-.role summary::-webkit-details-marker { display: none; }
-.role summary:hover .role-name strong { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.role-sign { transition: transform 200ms var(--ease); }
-.role[open] .role-sign { transform: rotate(45deg); }
-.role-when { font-size: 12px; color: var(--ink-2); }
-.role-name { display: grid; gap: var(--s-1); }
-.role-name strong { font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.03em; }
-.role-name span, .role-where { font-size: 15px; color: var(--ink-2); }
-.role-span { position: relative; height: 1px; background: var(--line-2); }
-.role-span i { position: absolute; top: -2px; height: 5px; background: var(--ink-2); }
-.role-span i[data-current] { background: var(--accent); }
-.role ul { display: grid; gap: var(--s-3); padding: 0 0 var(--s-7) calc(180px + var(--s-6)); max-width: 1000px; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
-.role li { padding-left: var(--s-5); position: relative; list-style: none; }
-.role li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: var(--pill); background: var(--ink-3); }
+
+/* Run sheet: the side panel holds while roles scroll past; it prints the year in focus in
+   halftone dots and lights that role's lane. */
+.run { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+.run-side { grid-column: 1 / span 4; position: sticky; top: calc(var(--nav-h) + var(--s-7)); display: grid; gap: var(--s-3); }
+.run-kicker { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.run-kicker b { color: var(--ink); font-weight: 600; }
+.run-year {
+  font-size: clamp(96px, 11vw, 176px); font-weight: 700; letter-spacing: -0.06em; line-height: 0.85; margin-left: -0.05em;
+  background: radial-gradient(circle at 50% 50%, var(--ink) 0 46%, transparent 52%) 0 0 / 6px 6px;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: run-in 700ms var(--ease);
+}
+.run-now { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); animation: run-in 700ms 80ms var(--ease) backwards; }
+@keyframes run-in { from { opacity: 0; translate: 0 0.35em; clip-path: inset(0 0 100% 0); } to { clip-path: inset(-0.2em); } }
+.run-ruler { position: relative; height: clamp(220px, 26vw, 320px); margin-top: var(--s-6); padding-left: 48px; }
+.run-tick { position: absolute; left: 0; translate: 0 -50%; font-size: 10.5px; color: var(--ink-3); }
+.run-tick::after { content: ''; position: absolute; left: 40px; top: 50%; width: 8px; height: 1px; background: var(--line-2); }
+.run-lanes { position: absolute; inset: 0 0 0 56px; border-left: 1px solid var(--line-2); }
+.run-lanes i { position: absolute; left: calc(var(--s-3) + var(--l) * 22px); width: 10px; background: radial-gradient(circle, var(--ink-3) 0 40%, transparent 48%) 0 0 / 5px 5px; opacity: 0.55; transition: opacity 400ms var(--ease), width 400ms var(--ease); }
+.run-lanes i[data-on] { width: 15px; opacity: 1; background-image: radial-gradient(circle, var(--accent) 0 45%, transparent 52%); }
+
+.run-year-sm { display: none; }
+.run-roles { grid-column: 6 / -1; list-style: none; display: grid; }
+.run-roles > li { padding: var(--s-7) 0; border-top: 1px solid var(--line); transition: opacity 500ms var(--ease); }
+.run-roles > li:first-child { border-top: 0; padding-top: 0; }
+.fx .run-roles > li:not([data-on]) { opacity: 0.32; }
+.run-meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.run-meta span:first-child { color: var(--accent); }
+.run-co { margin-top: var(--s-4); font-size: clamp(44px, 5.4vw, 84px); font-weight: 650; letter-spacing: -0.05em; line-height: 0.95; }
+.run-title { margin-top: var(--s-3); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink-2); }
+/* The role's share of the whole run, printed as a dotted bar on a hairline. */
+.run-bar { position: relative; display: block; height: 9px; margin: var(--s-5) 0; background: linear-gradient(var(--line-2), var(--line-2)) 0 50% / 100% 1px no-repeat; }
+.run-bar::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 100%); right: calc((1 - var(--b)) * 100%); background: radial-gradient(circle, var(--ink-2) 0 45%, transparent 52%) 0 0 / 4.5px 4.5px; transition: background 400ms var(--ease); }
+.run-roles > li[data-on] .run-bar::after { background-image: radial-gradient(circle, var(--accent) 0 45%, transparent 52%); }
+.run-points { list-style: none; display: grid; gap: var(--s-3); max-width: 62ch; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+.run-points li { position: relative; padding-left: var(--s-5); }
+.run-points li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: var(--pill); background: var(--ink-3); }
 
 .kit { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-8); margin-top: var(--section); }
 .kit-tools { grid-column: 1 / span 7; }
@@ -384,11 +400,12 @@ img, svg, canvas { display: block; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1200px) {
-  .exp-axis, .role summary { grid-template-columns: 160px minmax(0, 1.3fr) minmax(0, 1fr) 20px; }
-  .exp-axis, .role-span { display: none; }
-  .role ul { padding-left: calc(160px + var(--s-6)); }
 }
 @media (max-width: 960px) {
+  .run-side { display: none; }
+  .run-year-sm { display: block; font-size: clamp(72px, 22vw, 120px); margin-bottom: var(--s-4); animation: none; }
+  .run-roles { grid-column: 1 / -1; }
+  .fx .run-roles > li:not([data-on]) { opacity: 1; }
   .hero-band-l, .hero-band-r, .hero-proof, .hero-specs, .note, .ticket, .kit-tools, .kit-rec, .sheet-head h2, .sheet-note { grid-column: 1 / -1; }
   .sheet-note { padding-bottom: 0; }
   .project-intro, .project-side { grid-column: 1 / -1; }
@@ -414,15 +431,11 @@ img, svg, canvas { display: block; }
   .plate-project .plate-name { font-size: min(17cqi, calc(190cqi / var(--len))); }
   .name-over .slug span:last-child { display: none; }
   .hero-lede { font-size: 22px; }
-  .exp-axis { display: none; }
-  .role summary { grid-template-columns: minmax(0, 1fr) 20px; gap: var(--s-2) var(--s-4); padding: var(--s-5) 0; }
-  .role-when, .role-name, .role-where { grid-column: 1; }
-  .role-sign { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
-  .role ul { padding: 0 0 var(--s-6); }
   .about-screen { --reach: 0.9; }
   .contact-screen { --from: 0.74; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .run-year, .run-now { animation: none; }
   *, *::before, *::after { transition-duration: 1ms !important; }
 }

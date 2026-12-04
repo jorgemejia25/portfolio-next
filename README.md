@@ -30,6 +30,7 @@ Open http://localhost:3000. Run `npm run build` and `npm start` for a production
 - `components/Screen.tsx`: static halftone screens behind sections, drawn once per size on a 2D canvas. They are styled from CSS: `color`, `--cell`, `--angle`, `--ox`/`--oy`/`--reach`/`--squash`, `--from`, `--peak`, `--edge`, `--family`.
 - `components/Marks.tsx`: crop marks, registration targets, and Maya dot-and-bar numerals beside each sheet number.
 - `components/loop.tsx`: the 25-second loop clock for the plates.
+- `components/RunSheet.tsx`: Experience as a press run sheet. A sticky side panel prints the year of the role in focus in halftone dots and lights its lane on a vertical timeline; on phones each role carries its own dotted year.
 - `components/ShipLoop.tsx`: "How I ship", walked by scrolling. The section pins on wide screens while the playhead crosses the five steps.
 - `components/ScrollFx.tsx`: scroll effects, opted into from markup: `data-reveal` (`up`, `wipe`, `stagger`), `data-stack` (project cards that stick and stack), `data-count` (result figures count up).
 - `components/Plate.tsx`, `ShipLoop.tsx`, `Spec.tsx`, `Icon.tsx`, `Clock.tsx`, `CopyEmail.tsx`: the page's parts.

@@ -151,7 +151,6 @@ export const NOW: Spec[] = [
 ];
 
 /** Career on a 2021.5 → 2027 axis, in fractional years. */
-export const AXIS = { from: 2021.5, to: 2027, years: [2022, 2023, 2024, 2025, 2026] };
 const m = (year: number, month: number) => year + (month - 1) / 12;
 
 export const ROLES = [
