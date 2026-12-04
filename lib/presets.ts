@@ -83,3 +83,30 @@ export const PRESETS: Record<PresetId, Preset> = {
     fade: [0.14, 0, 0, 0], still: 7.5, dim: 0.24, drift: 0.05,
   },
 };
+
+/** Day stock and ink: light-mode plates print the preset's blues dark on paper. */
+const DAY_STOCK = '#F2F4F7';
+const DAY_SURFACE = '#E8ECF1';
+const DAY_INK = '#0E1B3D';
+
+const mix = (a: string, b: string, t: number) => {
+  const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+  const ch = (s: number) => Math.round(((pa >> s) & 255) * (1 - t) + ((pb >> s) & 255) * t);
+  return `#${((1 << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).slice(1)}`;
+};
+
+/**
+ * The preset as the active theme prints it. In light mode the ramp turns over: the fullest
+ * cells take a deep version of the preset's blue, the faintest fade toward the paper.
+ */
+export function forTheme(p: Preset, theme: 'dark' | 'light'): Preset {
+  if (theme === 'dark') return p;
+  const [, c1, c2] = p.palette;
+  const stock = p.bg === STOCK ? DAY_STOCK : DAY_SURFACE;
+  return {
+    ...p,
+    palette: [mix(c2, DAY_INK, 0.55), c2, mix(c1, c2, 0.35), mix(c1, stock, 0.6), stock],
+    bg: stock,
+    dim: p.dim === undefined ? undefined : p.dim * 0.8,
+  };
+}

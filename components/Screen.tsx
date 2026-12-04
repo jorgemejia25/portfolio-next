@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useTheme } from '@/lib/theme';
 
 type Variant = 'bloom' | 'horizon';
 
@@ -30,6 +31,8 @@ const smooth = (e0: number, e1: number, x: number) => {
  */
 export function Screen({ variant, className }: { variant: Variant; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  // Colors come from CSS, so a theme change redraws the screen.
+  const theme = useTheme();
 
   useEffect(() => {
     const c = ref.current;
@@ -117,7 +120,7 @@ export function Screen({ variant, className }: { variant: Variant; className?: s
       ro.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [variant]);
+  }, [variant, theme]);
 
   return <canvas ref={ref} className={`screen screen-${variant}${className ? ` ${className}` : ''}`} aria-hidden="true" />;
 }

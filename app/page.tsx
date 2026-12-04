@@ -7,6 +7,7 @@ import { NamePlate } from '@/components/NamePlate';
 import { Screen } from '@/components/Screen';
 import { ScrollFx } from '@/components/ScrollFx';
 import { ShipLoop } from '@/components/ShipLoop';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { Pill, Specs } from '@/components/Spec';
 import {
   AXIS, CASES, HERO, NOTE, NOW, NOW_UPDATED, PROFILE, RECOGNITION, ROLES, SHEETS, SHIP, TOOLKIT, type Case,
@@ -41,7 +42,10 @@ function Nav() {
             <a key={s.id} href={`#${s.id}`}><span className="meta" aria-hidden="true">{pad(i + 1)}</span>{s.label}</a>
           ))}
         </nav>
-        <a className="btn btn-primary btn-sm" href={MAILTO}><Icon name="mail" />Email me</a>
+        <div className="nav-end">
+          <ThemeToggle />
+          <a className="btn btn-primary btn-sm" href={MAILTO}><Icon name="mail" />Email me</a>
+        </div>
       </div>
     </header>
   );

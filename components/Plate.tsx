@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { PRESETS, type PresetId } from '@/lib/presets';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { PRESETS, forTheme, type PresetId } from '@/lib/presets';
+import { useTheme } from '@/lib/theme';
 import { drawMask } from './halftone/mask';
 import { createRenderer, type Renderer } from './halftone/renderer';
 import { useLoopClock } from './loop';
@@ -26,7 +27,11 @@ const LOUPE_MIN_W = 720;
 
 /** A live halftone plate. Falls back to a still palette wash without WebGL. */
 export function Plate({ preset: id, label, className, children, overlay, maskRef, loupe }: Props) {
+  const theme = useTheme();
   const preset = PRESETS[id];
+  const inks = useMemo(() => forTheme(preset, theme), [preset, theme]);
+  const inksRef = useRef(inks);
+  const active = useRef<Renderer | null>(null);
   const { ref, clock } = useLoopClock<HTMLDivElement>(preset.still);
   const canvas = useRef<HTMLCanvasElement>(null);
   const frame = useRef<HTMLDivElement>(null);
@@ -79,7 +84,8 @@ export function Plate({ preset: id, label, className, children, overlay, maskRef
       setLive(true);
     };
     const start = () => {
-      renderer = createRenderer(el, preset);
+      renderer = createRenderer(el, inksRef.current);
+      active.current = renderer;
       if (!renderer) { setFailed(true); return; }
       placeLens();
       renderer.draw(clock.t);
@@ -87,7 +93,7 @@ export function Plate({ preset: id, label, className, children, overlay, maskRef
       if (maskRef) void mask();
       else setLive(true);
     };
-    const lost = (e: Event) => { e.preventDefault(); off(); renderer = null; setLive(false); };
+    const lost = (e: Event) => { e.preventDefault(); off(); renderer = null; active.current = null; setLive(false); };
     const ro = new ResizeObserver(() => {
       renderer?.resize();
       placeLens();
@@ -125,8 +131,16 @@ export function Plate({ preset: id, label, className, children, overlay, maskRef
       box.removeEventListener('pointerleave', leave);
       off();
       renderer?.dispose();
+      active.current = null;
     };
   }, [clock, preset, maskRef, hasLoupe, parkX, parkY]);
+
+  // A theme change swaps the inks on the running plate.
+  useEffect(() => {
+    inksRef.current = inks;
+    const r = active.current;
+    if (r) { r.setInks(inks); r.draw(clock.t); }
+  }, [inks, clock]);
 
   return (
     <div

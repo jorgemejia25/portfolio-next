@@ -141,6 +141,8 @@ export type Renderer = {
   setMask: (src: TexImageSource | null) => void;
   /** Loupe centre and radius in CSS px from the canvas's top left; radius 0 hides it. */
   setLens: (x: number, y: number, r: number) => void;
+  /** Swaps the palette, paper and dim (for a theme change) without rebuilding the context. */
+  setInks: (preset: Preset) => void;
   dispose: () => void;
 };
 
@@ -180,8 +182,9 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
   const lens = { x: 0, y: 0, r: 0 };
   const LOUPE_MAG = 2.6;
   let fw = 2, fh = 2, cell = preset.cell;
-  const [c0, c1, c2, c3] = preset.palette.map(rgb);
-  const bg = rgb(preset.bg);
+  let [c0, c1, c2, c3] = preset.palette.map(rgb);
+  let bg = rgb(preset.bg);
+  let dim = preset.dim ?? 0.3;
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -242,7 +245,7 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
     gl.uniform3fv(su('uBg'), bg);
     gl.uniform4fv(su('uFade'), preset.fade);
     gl.uniform1f(su('uMaskOn'), maskTex ? 1 : 0);
-    gl.uniform1f(su('uDim'), preset.dim ?? 0.3);
+    gl.uniform1f(su('uDim'), dim);
     const k = w / Math.max(1, canvas.clientWidth);
     gl.uniform3f(su('uLens'), lens.x * k, h - lens.y * k, lens.r * k);
     gl.uniform1f(su('uMag'), LOUPE_MAG);
@@ -272,6 +275,12 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
     gl.activeTexture(gl.TEXTURE0);
   }
 
+  function setInks(p: Preset) {
+    [c0, c1, c2, c3] = p.palette.map(rgb);
+    bg = rgb(p.bg);
+    dim = p.dim ?? 0.3;
+  }
+
   function dispose() {
     gl!.getExtension('WEBGL_lose_context')?.loseContext();
   }
@@ -283,5 +292,5 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
     lens.r = r;
   }
 
-  return { draw, resize, setMask, setLens, dispose };
+  return { draw, resize, setMask, setLens, setInks, dispose };
 }
