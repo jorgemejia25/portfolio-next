@@ -1,9 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { PRESETS, forTheme, type PresetId } from '@/lib/presets';
 import { useTheme } from '@/lib/theme';
-import { drawMask } from './halftone/mask';
 import { createRenderer, type Renderer } from './halftone/renderer';
 import { useLoopClock } from './loop';
 
@@ -16,12 +15,10 @@ type Props = {
   children?: ReactNode;
   /** Real content laid over the plate (outside the image role), such as the page title. */
   overlay?: ReactNode;
-  /** Text the screen prints brighter, read from the live layout. */
-  maskRef?: RefObject<HTMLElement | null>;
 };
 
 /** A live halftone plate. Falls back to a still palette wash without WebGL. */
-export function Plate({ preset: id, label, className, children, overlay, maskRef }: Props) {
+export function Plate({ preset: id, label, className, children, overlay }: Props) {
   const theme = useTheme();
   const preset = PRESETS[id];
   const inks = useMemo(() => forTheme(preset, theme), [preset, theme]);
@@ -37,32 +34,19 @@ export function Plate({ preset: id, label, className, children, overlay, maskRef
     if (!el) return;
     let renderer: Renderer | null = null;
     let off = () => {};
-    let version = 0;
 
-    const mask = async () => {
-      const src = maskRef?.current;
-      if (!src || !renderer) return;
-      const v = ++version;
-      const img = await drawMask(src, el);
-      if (v !== version || !renderer) return;
-      renderer.setMask(img);
-      renderer.draw(clock.t);
-      setLive(true);
-    };
     const start = () => {
       renderer = createRenderer(el, inksRef.current);
       active.current = renderer;
       if (!renderer) { setFailed(true); return; }
       renderer.draw(clock.t);
       off = clock.onTick((t) => renderer?.draw(t));
-      if (maskRef) void mask();
-      else setLive(true);
+      setLive(true);
     };
     const lost = (e: Event) => { e.preventDefault(); off(); renderer = null; active.current = null; setLive(false); };
     const ro = new ResizeObserver(() => {
       renderer?.resize();
       renderer?.draw(clock.t);
-      if (maskRef) void mask();
     });
 
     el.addEventListener('webglcontextlost', lost);
@@ -70,7 +54,6 @@ export function Plate({ preset: id, label, className, children, overlay, maskRef
     start();
     ro.observe(el);
     return () => {
-      version++;
       ro.disconnect();
       el.removeEventListener('webglcontextlost', lost);
       el.removeEventListener('webglcontextrestored', start);
@@ -78,7 +61,7 @@ export function Plate({ preset: id, label, className, children, overlay, maskRef
       renderer?.dispose();
       active.current = null;
     };
-  }, [clock, preset, maskRef]);
+  }, [clock, preset]);
 
   // A theme change swaps the inks on the running plate.
   useEffect(() => {

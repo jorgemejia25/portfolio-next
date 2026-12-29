@@ -1,6 +1,6 @@
 # Jorge Mejía — Portfolio
 
-Next.js App Router portfolio, "Night Proof". The site is laid out as a press proof printed in halftone. The header is one flat cobalt poster with the name printed across it as a live dot screen. Each project opens with its name in plain type over a one-ink gradient in its own screen (lines, dots, squares, diamonds), then its result, story and specs. Light sections are positive proofs printed in cobalt on paper. Set entirely in Geist.
+Next.js App Router portfolio, "Night Proof". The site is laid out as a press proof printed in halftone. The header is a J of nine parallel cobalt lines that draws itself, beside the name in plain type. Each project opens with its name in plain type over a one-ink gradient in its own screen (lines, dots, squares, diamonds), then its result, story and specs. Light sections are positive proofs printed in cobalt on paper. Set entirely in Geist.
 
 ```bash
 npm install
@@ -21,12 +21,10 @@ Open http://localhost:3000. Run `npm run build` and `npm start` for a production
   - education
   - the Now list (update `NOW_UPDATED` with it)
 - `lib/theme.ts`: light and dark mode. The theme lives on `<html data-theme>`; a script in the layout sets it before paint from the saved choice, else the system setting. `components/ThemeToggle.tsx` is the switch in the nav.
-- `lib/presets.ts`: the halftone plates. Each one sets its screen family (dot, line, square, diamond), field, palette and still frame. `masthead` is the header's plate. `forTheme` turns a plate's inks over for light mode (deep blue on paper).
-- `components/halftone/renderer.ts`: the two-pass WebGL renderer. It renders the slow field into a small texture, then the halftone screen. An optional text mask prints letters brighter.
-- `components/halftone/mask.ts`: draws the real heading into that mask from its live layout, so CSS stays in charge of the type.
-- `components/NamePlate.tsx`: a plate that prints a heading in its own screen. The heading is real text over the plate; it turns transparent once the plate prints it. Two variants:
-  - `hero`: a full-screen poster, paper on cobalt in both themes. The intro and email sit at its head and the name runs across its foot.
-  - `project`: a plate inside the grid, with the name in plain type at its foot.
+- `lib/presets.ts`: the halftone plates. Each one sets its screen family (dot, line, square, diamond), field, palette and still frame. `forTheme` turns a plate's inks over for light mode (deep blue on paper).
+- `components/halftone/renderer.ts`: the two-pass WebGL renderer. It renders the slow field into a small texture, then the halftone screen.
+- `components/Monogram.tsx`: the header's J, an SVG. Its line count, pitch and pulses are constants at the top.
+- `components/NamePlate.tsx`: a project's halftone plate with its name in plain type.
 - `components/Screen.tsx`: static halftone screens behind sections, drawn once per size on a 2D canvas. They are styled from CSS: `color`, `--cell`, `--angle`, `--ox`/`--oy`/`--reach`/`--squash`, `--from`, `--peak`, `--edge`, `--family`.
 - `components/loop.tsx`: the 25-second loop clock for the plates.
 - `components/Workday.tsx`: "Same workday" in About. Working hours in Guatemala City, Chicago, New York and San Francisco on one clock, one dot per hour, shared hours in cobalt and a live "now" line. Offsets come from the browser, so daylight saving is handled.

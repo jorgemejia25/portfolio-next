@@ -103,18 +103,17 @@ export const CASES: Case[] = [
   },
   {
     id: 'client-sites', preset: 'tide', sector: 'Web', name: 'Client sites',
-    summary: 'Three launches for clients in 2026, from a corporate site for a fire-protection engineering firm to a fast, minimal web app.',
+    summary: 'Two launches in 2026: the corporate site of a fire-protection engineering firm and a civic participation platform.',
     specs: [
       { label: 'Role', value: 'Full Stack · Web' },
       { label: 'When', value: '2026' },
       { label: 'Built with', value: 'Next.js · React · SEO' },
     ],
-    result: { figure: '3', label: 'sites launched in 2026' },
+    result: { figure: '2', label: 'sites launched in 2026' },
     highlights: [],
     sites: [
       { name: 'INSFIRE Guatemala', href: 'https://www.insfiregt.com', text: 'Corporate site: services, certifications and projects.' },
-      { name: 'IxchelNet', href: 'https://ixchelnet.vercel.app', text: 'Clear service presentation, modern web experience.' },
-      { name: 'TABGT', href: 'https://tabgt.vercel.app', text: 'Web app built for fast navigation.' },
+      { name: 'IxchelNet', href: 'https://ixchelnet.vercel.app', text: 'Digital education and fact-checking for Guatemala and Latin America.' },
     ],
   },
 ];

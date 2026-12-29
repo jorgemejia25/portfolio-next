@@ -78,8 +78,7 @@ const SCREEN = `precision highp float;
 uniform vec2 uRes;
 uniform float uCell, uAngle;
 uniform int uFamily;
-uniform sampler2D uField, uMask;
-uniform float uMaskOn, uDim;
+uniform sampler2D uField;
 uniform vec3 uC0, uC1, uC2, uC3, uBg;
 uniform vec4 uFade;
 vec3 ramp(float v){
@@ -96,7 +95,6 @@ void main(){
   vec2 s = (uFamily == 1 ? vec2(g.x, id.y) : id) * uCell;
   vec2 uv = clamp(vec2(ca * s.x - sa * s.y, sa * s.x + ca * s.y) / uRes, 0.0, 1.0);
   float v = texture2D(uField, uv).r;
-  if (uMaskOn > 0.5) { float m = texture2D(uMask, uv).r; v = mix(v * uDim, 0.6 + 0.4 * v, m); }
   float f = 1.0;
   if (uFade.x > 0.0) f *= smoothstep(0.0, uFade.x, 1.0 - uv.y);
   if (uFade.y > 0.0) f *= smoothstep(0.0, uFade.y, uv.y);
@@ -138,9 +136,7 @@ function compile(gl: WebGLRenderingContext, vs: string, fs: string) {
 export type Renderer = {
   draw: (t: number) => void;
   resize: () => void;
-  /** A white-on-black image (e.g. text) the screen prints brighter; null clears it. */
-  setMask: (src: TexImageSource | null) => void;
-  /** Swaps the palette, paper and dim (for a theme change) without rebuilding the context. */
+  /** Swaps the palette and paper (for a theme change) without rebuilding the context. */
   setInks: (preset: Preset) => void;
   dispose: () => void;
 };
@@ -177,11 +173,9 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
 
   const fbo = gl.createFramebuffer();
   let fieldTex: WebGLTexture | null = null;
-  let maskTex: WebGLTexture | null = null;
   let fw = 2, fh = 2, cell = preset.cell;
   let [c0, c1, c2, c3] = preset.palette.map(rgb);
   let bg = rgb(preset.bg);
-  let dim = preset.dim ?? 0.3;
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -241,43 +235,18 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
     gl.uniform3fv(su('uC3'), c3);
     gl.uniform3fv(su('uBg'), bg);
     gl.uniform4fv(su('uFade'), preset.fade);
-    gl.uniform1f(su('uMaskOn'), maskTex ? 1 : 0);
-    gl.uniform1f(su('uDim'), dim);
-    if (maskTex) {
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, maskTex);
-      gl.uniform1i(su('uMask'), 1);
-      gl.activeTexture(gl.TEXTURE0);
-    }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
-
-  function setMask(src: TexImageSource | null) {
-    if (!gl || gl.isContextLost()) return;
-    if (!src) {
-      if (maskTex) gl.deleteTexture(maskTex);
-      maskTex = null;
-      return;
-    }
-    if (!maskTex) maskTex = texture(1, 1);
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, maskTex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.activeTexture(gl.TEXTURE0);
   }
 
   function setInks(p: Preset) {
     [c0, c1, c2, c3] = p.palette.map(rgb);
     bg = rgb(p.bg);
-    dim = p.dim ?? 0.3;
   }
 
   function dispose() {
     // Free the resources but keep the context: a remount on the same canvas (React Strict Mode)
     // gets this same context back, and a lost one could never draw again.
-    [fieldTex, maskTex].forEach((t) => gl!.deleteTexture(t));
+    gl!.deleteTexture(fieldTex);
     gl!.deleteFramebuffer(fbo);
     gl!.deleteBuffer(buf);
     gl!.deleteProgram(field!.prog);
@@ -286,5 +255,5 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
 
   resize();
 
-  return { draw, resize, setMask, setInks, dispose };
+  return { draw, resize, setInks, dispose };
 }

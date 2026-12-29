@@ -1,9 +1,9 @@
 /*
   Night Proof
-  The portfolio is a press proof printed in halftone. The name is a live dot screen; every
+  The portfolio is a press proof printed in halftone. Every
   background is a real screen (dots or lines), never a blur. Dark sheets sit on night stock;
   light sheets are positive proofs printed in cobalt on paper.
-  - One hue, cobalt: the header, the primary action and the ink of the light proofs.
+  - One hue, cobalt: the header's J, the primary action and the ink of the light proofs.
   - Two themes on <html data-theme>: night (default) and day, saved per visitor; both use
     the same tokens, so components never name a theme.
   - Corners are square; only dots are round.
@@ -26,7 +26,6 @@
   --ink-3: #7f899b;
   --accent: #1f3fff;
   --on-accent: #ffffff;
-  --on-cobalt: #f4f2ea;
   --paper: #edf1f5;
   --paper-2: #f8fafc;
   --paper-ink: #0e1b3d;
@@ -137,17 +136,7 @@ img, svg, canvas { display: block; }
 .tone-ink { color: var(--accent); }
 
 /* ---------- Nav ---------- */
-/* Over the hero the bar is part of the poster; it changes to page stock as the poster leaves.
-   Browsers without scroll timelines keep it on page stock. */
-@property --nav-bg { syntax: '<color>'; inherits: true; initial-value: #060709; }
-@property --nav-ink { syntax: '<color>'; inherits: true; initial-value: #e8eef6; }
-body { timeline-scope: --hero; }
-.nav { --nav-bg: var(--night-0); --nav-ink: var(--ink); position: sticky; top: 0; z-index: 20; background: var(--nav-bg); color: var(--nav-ink); }
-.nav :focus-visible { outline-color: var(--nav-ink); }
-@supports (animation-timeline: --hero) {
-  .nav { animation: nav-over linear both; animation-timeline: --hero; animation-range: exit calc(100% - 2 * var(--nav-h)) exit calc(100% - var(--nav-h)); }
-}
-@keyframes nav-over { from { --nav-bg: var(--accent); --nav-ink: var(--on-cobalt); } }
+.nav { position: sticky; top: 0; z-index: 20; background: var(--night-0); }
 .nav-in { display: flex; align-items: center; gap: var(--s-5); height: var(--nav-h); }
 .nav-name { margin-right: auto; font-weight: 650; font-size: 16px; letter-spacing: -0.02em; text-decoration: none; }
 .nav-links { display: flex; gap: var(--s-5); }
@@ -189,30 +178,39 @@ body { timeline-scope: --hero; }
 .paper::after { content: ''; position: absolute; inset: 0; z-index: -1; background: url('/grain.png') 0 0 / 160px; mix-blend-mode: multiply; opacity: 0.06; pointer-events: none; }
 [data-theme='light'] .paper::after { mix-blend-mode: screen; opacity: 0.04; }
 
-/* ---------- Hero: the name plate ---------- */
-.plate-name { font-weight: 600; letter-spacing: -0.05em; line-height: 0.9; white-space: nowrap; color: var(--ink); transition: color 300ms var(--ease); }
-.plate-hero[data-live] .plate-name { color: transparent; }
-.plate-name::selection, .plate-name span::selection { color: var(--on-accent); }
+/* ---------- Hero ---------- */
+/* The name along the top, a J of parallel lines hanging from the right, the facts at the foot. */
+.hero { position: relative; overflow: clip; }
+.hero-in { position: relative; display: grid; grid-template-rows: auto 1fr; min-height: max(600px, calc(100svh - var(--nav-h))); padding-block: clamp(20px, 3vw, 44px) clamp(32px, 4vw, 56px); }
+.hero h1 { position: relative; z-index: 1; margin-left: -0.04em; font-size: clamp(64px, 9.4vw, 136px); font-weight: 600; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
+.hero-text { position: relative; z-index: 1; align-self: end; display: grid; gap: var(--s-4); max-width: min(500px, 38vw); }
+.hero-intro { font-size: clamp(20px, 1.75vw, 25px); font-weight: 500; line-height: 1.32; letter-spacing: -0.025em; text-wrap: pretty; }
+.hero-intro a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.hero-intro a:hover { text-decoration-thickness: 3px; }
+.hero-facts { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.hero-contact { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-2); }
 
-/* Hero: a poster in one ink, paper on cobalt, the same in both themes. The canvas sits behind;
-   the overlay is in flow and sets the height. The name comes first in the markup and is
-   printed at the foot. */
-.hero { background: var(--accent); color: var(--on-cobalt); view-timeline: --hero block; view-timeline-inset: 0px; }
-.hero :focus-visible { outline-color: var(--on-cobalt); }
-.hero ::selection { background: var(--on-cobalt); color: var(--accent); }
-.plate-hero .plate-art, .plate-hero[data-failed] .plate-art { position: absolute; inset: 0; background: var(--accent); }
-.plate-hero .plate-note { display: none; }
-.plate-hero .name-over { position: relative; min-height: calc(100svh - var(--nav-h)); display: grid; grid-template-rows: 1fr auto; row-gap: var(--s-8); padding-block: clamp(32px, 5vw, 72px) var(--s-6); container-type: inline-size; }
-.plate-hero .plate-name { order: 1; font-size: 19.8cqi; line-height: 1; margin-left: -0.03em; color: var(--on-cobalt); }
+.mono { position: absolute; top: 0; right: 0; width: 56%; height: 100%; }
+.mono path { stroke-width: 24; }
+.mono-line { stroke: var(--accent); }
+.mono-pulse { stroke: var(--ink); stroke-dasharray: 0.035 1; stroke-dashoffset: 0.035; }
+@media (prefers-reduced-motion: no-preference) {
+  .mono-line { stroke-dasharray: 1 1; animation: mono-draw 1500ms cubic-bezier(0.65, 0, 0.2, 1) calc(var(--i) * 70ms) backwards; }
+  .mono-pulse { animation: mono-run var(--s) linear calc(2200ms + var(--lead) + 6s) infinite; }
+  .hero h1, .hero-text { animation: hero-in 900ms var(--ease) backwards; }
+  .hero-text { animation-delay: 250ms; }
+  /* The J falls behind the page as it scrolls away. */
+  @supports (animation-timeline: scroll()) {
+    .mono { animation: mono-lag linear both; animation-timeline: scroll(root block); animation-range: 0px 100vh; }
+  }
+}
+@keyframes mono-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mono-run { from { stroke-dashoffset: 0.035; } to { stroke-dashoffset: -1; } }
+@keyframes mono-lag { to { transform: translateY(22%); } }
+@keyframes hero-in { from { opacity: 0; translate: 0 24px; } }
 
-.hero-band { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; align-content: start; }
-.hero-intro { grid-column: 1 / span 8; font-size: clamp(26px, 2.4cqi + 14px, 44px); font-weight: 500; line-height: 1.18; letter-spacing: -0.035em; text-wrap: pretty; }
-.hero-intro a, .hero-email { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
-.hero-intro a:hover, .hero-email:hover { text-decoration-thickness: 3px; }
-.hero-side { grid-column: 10 / -1; display: grid; justify-items: start; gap: var(--s-3); font-size: 16px; line-height: 1.45; }
-.hero-email { margin-top: var(--s-3); font-weight: 600; }
-.hero .btn-ghost { height: 40px; padding: 0 var(--s-4); border-color: var(--on-cobalt); color: var(--on-cobalt); }
-.hero .btn-ghost:hover { background: var(--on-cobalt); color: var(--accent); }
+/* ---------- Plate names ---------- */
+.plate-name { font-weight: 600; letter-spacing: -0.05em; line-height: 0.9; white-space: nowrap; color: var(--ink); }
 
 /* Project: a framed proof inside the grid, the name set smaller at its foot. */
 .plate-project .plate-art { height: clamp(240px, 25vw, 340px); background: var(--night-1); }
@@ -427,8 +425,14 @@ body { timeline-scope: --hero; }
   .contact-main, .contact-side { grid-column: 1 / -1; }
   .contact-side { max-width: 480px; margin-top: var(--s-6); }
   .workday-head h3, .workday-head p { grid-column: 1 / -1; }
-  .hero-intro, .hero-side, .note, .ticket, .kit-tools, .kit-edu, .sheet-head h2, .sheet-note { grid-column: 1 / -1; }
+  .note, .ticket, .kit-tools, .kit-edu, .sheet-head h2, .sheet-note { grid-column: 1 / -1; }
   .sheet-note { padding-bottom: 0; }
+  /* Narrow screens stack the header: name, then the J, then the facts. */
+  .hero-in { grid-template-rows: auto; min-height: 0; row-gap: var(--s-6); }
+  .hero h1 { font-size: min(17.6vw, 136px); }
+  .hero-text { max-width: 60ch; }
+  .hero-intro { font-size: 22px; }
+  .mono { position: static; justify-self: end; width: min(78%, 480px); height: auto; margin-top: calc(-1 * var(--s-4)); }
   .project-intro, .project-side { grid-column: 1 / -1; }
   .project-info { row-gap: var(--s-7); }
   .ship-steps { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 1px solid var(--line-2); }
@@ -451,12 +455,6 @@ body { timeline-scope: --hero; }
   .workday-cells { grid-column: 1 / -1; height: 16px; }
   .workday-cells i[data-on], .fx [data-in] .workday-cells i[data-on] { width: 8px; height: 8px; }
   .workday-hours { margin: 0; }
-  /* One word per line. */
-  .plate-hero .plate-name { font-size: 39cqi; line-height: 1.02; }
-  .plate-hero .plate-name span { display: block; width: fit-content; }
-  .plate-hero .name-over { row-gap: var(--s-6); padding-block: var(--s-5); }
-  .hero-band { row-gap: var(--s-5); }
-  .hero-intro { font-size: 24px; }
   .plate-project .plate-art { height: clamp(220px, 62vw, 300px); }
   .plate-project .name-over { inset: var(--s-4) var(--s-5) var(--s-5); }
   .plate-project .plate-name { font-size: min(17cqi, calc(190cqi / var(--len))); }
@@ -467,12 +465,6 @@ body { timeline-scope: --hero; }
   .about-screen { --ox: 1.04; --oy: 0; --reach: 0.5; --squash: 1; --peak: 0.75; }
   .contact-screen { --from: 0.74; }
   .contact-main, .contact-side { grid-column: 1 / -1; }
-}
-
-/* Short laptop screens: the whole name stays above the fold. */
-@media (min-width: 961px) and (max-height: 760px) {
-  .plate-hero .name-over { row-gap: var(--s-6); padding-block: var(--s-6) var(--s-5); }
-  .hero-intro { font-size: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

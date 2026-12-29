@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { Clock } from '@/components/Clock';
 import { CopyEmail } from '@/components/CopyEmail';
 import { Icon } from '@/components/Icon';
+import { Monogram } from '@/components/Monogram';
 import { NamePlate } from '@/components/NamePlate';
 import { RunSheet } from '@/components/RunSheet';
 import { Screen } from '@/components/Screen';
@@ -52,26 +53,20 @@ function SheetHead({ id, title, note }: { id: string; title: string; note?: stri
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-h">
-      <NamePlate
-        variant="hero"
-        preset="masthead"
-        as="h1"
-        id="hero-h"
-        words={[HERO.first, HERO.last]}
-        label={`${HERO.first} ${HERO.last}, printed in halftone dots`}
-        band={
-          <div className="hero-band">
-            <p className="hero-intro">
-              {HERO.intro.map((p) => (p.href ? <a key={p.text} href={p.href}>{p.text}</a> : p.text))}
-            </p>
-            <div className="hero-side">
-              {HERO.facts.map((f) => <p key={f}>{f}</p>)}
-              <a className="hero-email" href={MAILTO}>{PROFILE.email}</a>
-              <CopyEmail email={PROFILE.email} />
-            </div>
+      <div className="wrap hero-in">
+        <h1 id="hero-h">{HERO.first} {HERO.last}</h1>
+        <Monogram />
+        <div className="hero-text">
+          <p className="hero-intro">
+            {HERO.intro.map((p) => (p.href ? <a key={p.text} href={p.href}>{p.text}</a> : p.text))}
+          </p>
+          <p className="hero-facts">{HERO.facts.join(' ')}</p>
+          <div className="hero-contact">
+            <a className="btn btn-primary" href={MAILTO}><Icon name="mail" />{PROFILE.email}</a>
+            <CopyEmail email={PROFILE.email} />
           </div>
-        }
-      />
+        </div>
+      </div>
     </section>
   );
 }
@@ -81,10 +76,9 @@ function Project({ c }: { c: Case }) {
     <article id={`case-${c.id}`} className="project" data-stack aria-labelledby={`case-${c.id}-h`}>
       <div className="wrap">
         <NamePlate
-          variant="project"
           preset={c.preset}
           id={`case-${c.id}-h`}
-          words={c.name.split(' ')}
+          name={c.name}
           label={`Halftone gradient behind the name ${c.name}`}
         />
       </div>
