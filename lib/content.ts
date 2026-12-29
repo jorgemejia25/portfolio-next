@@ -22,9 +22,9 @@ export const HERO = {
   last: 'Mejía',
   /** The opening sentence. Parts with an `href` link to that project further down. */
   intro: [
-    { text: 'I’m a full stack engineer in Guatemala City. I\u00a0work on the electronic signature platform at ' },
-    { text: 'ProfitSolv', href: '#case-profitsolv' },
-    { text: ' and lead the tech behind ' },
+    { text: 'I’m a full stack engineer in Guatemala City. I\u00a0work on ' },
+    { text: 'CosmoLex', href: '#case-cosmolex' },
+    { text: ', ProfitSolv’s practice management software for law firms, and lead the tech behind ' },
     { text: 'Daury', href: '#case-daury' },
     { text: ', an app for families caring for someone at home.' },
   ] as { text: string; href?: string }[],
@@ -56,8 +56,8 @@ export type Case = {
 
 export const CASES: Case[] = [
   {
-    id: 'profitsolv', preset: 'ledger', sector: 'Legal-tech', name: 'ProfitSolv',
-    summary: 'Ship and maintain a legal-tech platform for electronic signatures and document management, serving millions of users across North America.',
+    id: 'cosmolex', preset: 'ledger', sector: 'Legal-tech', name: 'CosmoLex',
+    summary: 'Cloud software that law firms use to run their practice: trust accounting, billing, documents and electronic signatures. Part of ProfitSolv.',
     specs: [
       { label: 'Role', value: 'Full Stack Software Engineer' },
       { label: 'When', value: 'Dec 2025 – Present' },
@@ -131,13 +131,13 @@ export const SHIP = {
 
 export const NOTE = [
   'I like talking with the people who will use the product, shaping what to build, then shipping it and keeping it running.',
-  'For five years that has meant web apps, APIs and microservices in production, from a fast-food chain’s online ordering to a legal-tech platform used by millions. Today I work remotely with a US team, in English, on Central time.',
+  'For five years that has meant web apps, APIs and microservices in production, from a fast-food chain’s online ordering to the software law firms run their practice on. Today I work remotely with a US team, in English, on Central time.',
   'Outside the day job I lead the tech side of Daury, a caregiving app that started among friends who had all cared for someone at home.',
 ];
 
 export const NOW_UPDATED = 'Nov 2026';
 export const NOW: Spec[] = [
-  { label: 'Shipping', value: 'The legal-tech platform at ProfitSolv' },
+  { label: 'Shipping', value: 'CosmoLex, at ProfitSolv' },
   { label: 'Building', value: 'Daury, early access across Latin America' },
   { label: 'Finishing', value: 'B.S. thesis at USAC, pending approval' },
   { label: 'Open to', value: 'Remote roles on US Central time' },
