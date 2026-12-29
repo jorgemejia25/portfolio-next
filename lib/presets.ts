@@ -32,25 +32,23 @@ export type Preset = {
   dim?: number;
   /** How far the field travels per loop (default 0.13); lower is slower. */
   drift?: number;
+  /** Prints the same inks in both themes. */
+  fixed?: boolean;
 };
 
 export const LOOP_SECONDS = 25;
 
-const FAMILY_NAME: Record<Family, string> = {
-  dot: 'Dot Screen', line: 'Line Screen', square: 'Square Screen', diamond: 'Diamond Screen',
-};
-export const familyName = (f: Family) => FAMILY_NAME[f];
-
 const SURFACE = '#0B0D12';
-/** Page stock: name plates print full-bleed onto it. */
-const STOCK = '#060709';
+/** The header prints in one ink, paper on cobalt (--accent and --on-cobalt in CSS). */
+const COBALT = '#1F3FFF';
+const PAPER = '#F4F2EA';
 
 export const PRESETS: Record<PresetId, Preset> = {
   masthead: {
     id: 'masthead', name: 'Name Plate', family: 'dot',
-    palette: ['#D9FBFF', '#47C6FF', '#1F3FFF', '#0F1218', '#060709'], bg: STOCK,
-    cell: 7, angle: 45, mode: 0, scale: 0.85, warp: 1.3, lo: 0.3, hi: 0.86, seed: [4.6, 2.3],
-    fade: [0.06, 0.24, 0, 0], still: 2.5, dim: 0.2,
+    palette: [PAPER, PAPER, PAPER, PAPER, COBALT], bg: COBALT,
+    cell: 6, angle: 45, mode: 0, scale: 0.5, warp: 0.9, lo: 0.3, hi: 0.7, seed: [4.6, 2.3],
+    fade: [0, 0, 0, 0], still: 2.5, dim: 0, fixed: true,
   },
   night: {
     id: 'night', name: 'Night Signal', family: 'dot',
@@ -84,8 +82,7 @@ export const PRESETS: Record<PresetId, Preset> = {
   },
 };
 
-/** Day stock and ink: light-mode plates print the preset's blues dark on paper. */
-const DAY_STOCK = '#F2F4F7';
+/** Day surface and ink: light-mode plates print the preset's blues dark on paper. */
 const DAY_SURFACE = '#E8ECF1';
 const DAY_INK = '#0E1B3D';
 
@@ -100,9 +97,9 @@ const mix = (a: string, b: string, t: number) => {
  * cells take a deep version of the preset's blue, the faintest fade toward the paper.
  */
 export function forTheme(p: Preset, theme: 'dark' | 'light'): Preset {
-  if (theme === 'dark') return p;
+  if (theme === 'dark' || p.fixed) return p;
   const [, c1, c2] = p.palette;
-  const stock = p.bg === STOCK ? DAY_STOCK : DAY_SURFACE;
+  const stock = DAY_SURFACE;
   return {
     ...p,
     palette: [mix(c2, DAY_INK, 0.55), c2, mix(c1, c2, 0.35), mix(c1, stock, 0.6), stock],

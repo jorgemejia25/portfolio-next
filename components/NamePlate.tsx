@@ -2,7 +2,6 @@
 
 import { Fragment, useRef, type CSSProperties, type ReactNode } from 'react';
 import type { PresetId } from '@/lib/presets';
-import { Crop, Reg } from './Marks';
 import { Plate } from './Plate';
 
 type Props = {
@@ -11,20 +10,16 @@ type Props = {
   words: string[];
   as?: 'h1' | 'h3';
   id: string;
-  /** Slug line: left, (optional) middle, right. */
-  slug?: ReactNode[];
   /** What the plate shows, for assistive tech. */
   label: string;
   /**
-   * `hero`: a full-screen poster, the name staggered over two lines, a band of content at
-   * the foot and a slug running up the margin.
-   * `project`: a framed proof inside the grid, the name set smaller at its foot.
+   * `hero`: a full-screen poster on flat cobalt, with a band of content at the head and the
+   * name across the foot.
+   * `project`: a plate inside the grid, the name set smaller at its foot.
    */
   variant: 'hero' | 'project';
-  /** Content printed at the foot of a hero plate. */
+  /** Content printed at the head of a hero plate. */
   band?: ReactNode;
-  /** Text set vertically in the margin of a hero plate. */
-  edge?: string;
 };
 
 /**
@@ -32,7 +27,7 @@ type Props = {
  * the plate; once the plate prints it, the text turns transparent (still selectable and
  * read). Without WebGL it shows as type.
  */
-export function NamePlate({ preset, words, as: Tag = 'h3', id, slug, label, variant, band, edge }: Props) {
+export function NamePlate({ preset, words, as: Tag = 'h3', id, label, variant, band }: Props) {
   const name = useRef<HTMLHeadingElement>(null);
   const hero = variant === 'hero';
   const vars = {
@@ -42,21 +37,12 @@ export function NamePlate({ preset, words, as: Tag = 'h3', id, slug, label, vari
 
   const over = (
     <div className={`name-over${hero ? ' wrap' : ''}`} style={vars}>
-      {slug && <p className="slug meta">{slug.map((s, i) => <span key={i}>{s}</span>)}</p>}
       <Tag id={id} ref={name} className="plate-name">
         {words.map((w, i) => (
           <Fragment key={w}>{i > 0 && ' '}<span data-ink>{w}</span></Fragment>
         ))}
       </Tag>
       {band}
-      {hero && (
-        <>
-          <Crop />
-          <Reg className="reg-l" />
-          <Reg className="reg-r" />
-          {edge && <p className="plate-edge meta" aria-hidden="true">{edge}</p>}
-        </>
-      )}
     </div>
   );
 
@@ -66,7 +52,7 @@ export function NamePlate({ preset, words, as: Tag = 'h3', id, slug, label, vari
       className={`name-plate plate-${variant}`}
       label={label}
       maskRef={name}
-      overlay={hero ? over : <>{over}<Crop /></>}
+      overlay={over}
     />
   );
 }

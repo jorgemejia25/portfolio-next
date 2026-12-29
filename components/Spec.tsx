@@ -13,8 +13,3 @@ export function Specs({ items, className }: { items: Spec[]; className?: string 
     </dl>
   );
 }
-
-
-export function Pill({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <span className={`pill meta${className ? ` ${className}` : ''}`}>{children}</span>;
-}

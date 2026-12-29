@@ -20,36 +20,31 @@ export type Spec = { label: string; value: string };
 export const HERO = {
   first: 'Jorge',
   last: 'Mejía',
-  lede: 'I own the whole loop: talk with the people who use the product, shape what to build, ship it and keep it running.',
-  proof: 'Five years of web apps, APIs and microservices in production. Today, a legal-tech platform at ProfitSolv used by millions across North America.',
-  specs: [
-    { label: 'Based in', value: 'Guatemala City · UTC−6' },
-    { label: 'Focus', value: 'Web apps · APIs · Microservices' },
-    { label: 'Ships as', value: 'React · Next.js · NestJS · Go' },
-    { label: 'Now', value: 'ProfitSolv · Remote' },
-  ] satisfies Spec[],
+  /** The opening sentence. Parts with an `href` link to that project further down. */
+  intro: [
+    { text: 'I’m a full stack engineer in Guatemala City. I\u00a0work on the electronic signature platform at ' },
+    { text: 'ProfitSolv', href: '#case-profitsolv' },
+    { text: ' and lead the tech behind ' },
+    { text: 'Daury', href: '#case-daury' },
+    { text: ', an app for families caring for someone at home.' },
+  ] as { text: string; href?: string }[],
+  facts: [
+    'React, Next.js, NestJS and Go. Five years in production.',
+    'Open to remote roles on US Central time.',
+  ],
 };
 
 /** One-line standfirsts under each sheet's heading. */
 export const SHEETS = {
-  work: 'Four plates from five years in production. Each prints live, in a slow 25-second loop.',
-  about: 'Full stack, from the first conversation to the nightly deploy.',
+  work: 'Two products I work on now, and client work from 2024 to 2026.',
   experience: 'From freelance clients in three countries to a US legal-tech team.',
 };
-
-export const STATS = [
-  { value: '40%', label: 'faster deployments at ProfitSolv' },
-  { value: '1st', label: 'place, ILAN Innovation Awards 2026' },
-  { value: '5 yrs', label: 'shipping software in production' },
-  { value: 'Millions', label: 'of users across North America' },
-];
 
 export type Case = {
   id: string;
   preset: PresetId;
   sector: string;
   name: string;
-  tag: string;
   href?: string;
   summary: string;
   /** The one number worth reading first. */
@@ -61,30 +56,29 @@ export type Case = {
 
 export const CASES: Case[] = [
   {
-    id: 'profitsolv', preset: 'ledger', sector: 'Legal-tech', name: 'ProfitSolv', tag: '<SignaturePlatform />',
+    id: 'profitsolv', preset: 'ledger', sector: 'Legal-tech', name: 'ProfitSolv',
     summary: 'Ship and maintain a legal-tech platform for electronic signatures and document management, serving millions of users across North America.',
     specs: [
       { label: 'Role', value: 'Full Stack Software Engineer' },
       { label: 'When', value: 'Dec 2025 – Present' },
-      { label: 'Ships as', value: 'Microservices · Claude Code' },
+      { label: 'Built with', value: 'Microservices · Claude Code' },
     ],
-    result: { figure: '40%', label: 'faster deployments' },
+    result: { figure: '40%', label: 'faster deployments, after adding microservices on top of a legacy architecture' },
     highlights: [
-      'Improved deployment speed and efficiency by 40% with microservice-based solutions on top of a legacy architecture.',
       'Cut delivery time on recurring feature work with an automated workflow built on Claude Code: generation, review and documentation.',
       'Delivered a client portal solo, start to finish: development, nightly deployments, configuration and coordination with DevOps.',
       'Named by Miami-based leadership for delivery speed and technical judgment on cross-team initiatives.',
     ],
   },
   {
-    id: 'daury', preset: 'pulse', sector: 'Healthtech', name: 'Daury', tag: '<CaregivingApp />', href: 'https://daury.cloud',
+    id: 'daury', preset: 'pulse', sector: 'Healthtech', name: 'Daury', href: 'https://daury.cloud',
     summary: 'A family caregiving app: medication reminders with voice alerts, AI prescription reading, shift handoffs between caregivers and reports for the doctor. Made in Guatemala.',
     specs: [
       { label: 'Role', value: 'Tech Lead' },
       { label: 'When', value: '2026' },
-      { label: 'Ships as', value: 'React Native · Go · AI' },
+      { label: 'Built with', value: 'React Native · Go · AI' },
     ],
-    result: { figure: '1st', label: 'place, ILAN Innovation Awards 2026' },
+    result: { figure: '1st', label: 'place in University Innovation at the ILAN Innovation Awards 2026, from the Israel Latin American Network Foundation' },
     highlights: [
       'Snap a prescription: AI reads the medications and builds the day’s activities.',
       'A care circle where the family hands off shifts with voice notes.',
@@ -93,12 +87,12 @@ export const CASES: Case[] = [
     ],
   },
   {
-    id: 'pollo-brujo', preset: 'grid', sector: 'Foodtech', name: 'Pollo Brujo', tag: '<OnlineOrdering />', href: 'https://pollobrujo.com.gt',
+    id: 'pollo-brujo', preset: 'grid', sector: 'Foodtech', name: 'Pollo Brujo', href: 'https://pollobrujo.com.gt',
     summary: 'Website and online-ordering API for a major fast-food chain in Guatemala, part of a real-time delivery platform serving thousands of monthly active users.',
     specs: [
       { label: 'Role', value: 'Full Stack Developer' },
       { label: 'When', value: '2024 · at Orade' },
-      { label: 'Ships as', value: 'Angular · NestJS · API' },
+      { label: 'Built with', value: 'Angular · NestJS · API' },
     ],
     result: { figure: '1000s', label: 'of monthly active users' },
     highlights: [
@@ -108,12 +102,12 @@ export const CASES: Case[] = [
     ],
   },
   {
-    id: 'client-sites', preset: 'tide', sector: 'Web', name: 'Client sites', tag: '<Launches count={3} />',
+    id: 'client-sites', preset: 'tide', sector: 'Web', name: 'Client sites',
     summary: 'Three launches for clients in 2026, from a corporate site for a fire-protection engineering firm to a fast, minimal web app.',
     specs: [
       { label: 'Role', value: 'Full Stack · Web' },
       { label: 'When', value: '2026' },
-      { label: 'Ships as', value: 'Next.js · React · SEO' },
+      { label: 'Built with', value: 'Next.js · React · SEO' },
     ],
     result: { figure: '3', label: 'sites launched in 2026' },
     highlights: [],
@@ -137,21 +131,10 @@ export const SHIP = {
 };
 
 export const NOTE = [
-  'I’m Jorge, a full stack engineer in Guatemala City. I like owning the whole loop: talking with the people who will use the product, shaping what to build, then shipping it and keeping it running.',
+  'I like talking with the people who will use the product, shaping what to build, then shipping it and keeping it running.',
   'For five years that has meant web apps, APIs and microservices in production, from a fast-food chain’s online ordering to a legal-tech platform used by millions. Today I work remotely with a US team, in English, on Central time.',
   'Outside the day job I lead the tech side of Daury, a caregiving app that started among friends who had all cared for someone at home.',
 ];
-
-/** About's proof figures; the numbers roll up as they scroll into view. */
-export const FIGURES = [
-  { figure: '5', label: 'years shipping to production' },
-  { figure: '3', label: 'countries of clients served' },
-  { figure: '40%', label: 'faster deployments at ProfitSolv' },
-  { figure: '1st', label: 'ILAN Innovation Awards 2026' },
-];
-
-/** The phrase the About note marks in ink. */
-export const NOTE_MARK = 'owning the whole loop';
 
 export const NOW_UPDATED = 'Nov 2026';
 export const NOW: Spec[] = [
@@ -161,22 +144,16 @@ export const NOW: Spec[] = [
   { label: 'Open to', value: 'Remote roles on US Central time' },
 ];
 
-/** Career on a 2021.5 → 2027 axis, in fractional years. */
-const m = (year: number, month: number) => year + (month - 1) / 12;
-
 export const ROLES = [
   {
     id: 'profitsolv', company: 'ProfitSolv', role: 'Full Stack Software Engineer', when: 'Dec 2025 – Now', where: 'Knoxville, TN · Remote',
-    span: [m(2025, 12), 2027], current: true,
     points: [
-      'Improved deployment speed and efficiency by 40% by integrating microservices on top of a legacy architecture.',
       'Introduced an AI-first development workflow on Claude Code covering generation, review and documentation.',
       'Shape requirements with stakeholders, then own implementation end to end in English-first teams.',
     ],
   },
   {
     id: 'orade', company: 'Orade', role: 'Full Stack Developer', when: 'Oct 2022 – Dec 2025', where: 'Guatemala',
-    span: [m(2022, 10), m(2025, 12)], current: false,
     points: [
       'Reduced call-center response times by 20% through chatbots and telephony API integrations.',
       'Built and scaled real-time delivery platforms serving thousands of monthly active users, including Pollo Brujo.',
@@ -185,7 +162,6 @@ export const ROLES = [
   },
   {
     id: 'freelance', company: 'Freelance', role: 'Full Stack Developer', when: 'Oct 2021 – Oct 2022', where: 'Guatemala · El Salvador · US',
-    span: [m(2021, 10), m(2022, 10)], current: false,
     points: [
       'Cut page load times by nearly half on e-commerce platforms and admin tools through targeted optimization.',
       'Led the full lifecycle of custom web applications for corporate clients in three countries.',
@@ -203,14 +179,7 @@ export const TOOLKIT: Spec[] = [
   { label: 'Languages', value: 'Spanish (native) · English (professional)' },
 ];
 
-export const RECOGNITION = [
-  {
-    when: 'Oct 26, 2026', big: '1st', title: 'ILAN Innovation Awards 2026',
-    text: 'University Innovation category, awarded to Daury by the Israel Latin American Network Foundation for innovation, social impact and growth potential.',
-  },
-  {
-    when: '2023 – 2026', big: 'B.S.', title: 'Universidad de San Carlos de Guatemala',
-    text: 'Computer Science and Systems Engineering. Coursework completed; thesis submitted and pending approval.',
-  },
-];
-
+export const EDUCATION = {
+  when: '2023 – 2026', title: 'Universidad de San Carlos de Guatemala',
+  text: 'B.S. in Computer Science and Systems Engineering. Coursework completed; thesis submitted and pending approval.',
+};

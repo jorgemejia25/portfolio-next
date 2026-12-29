@@ -96,7 +96,7 @@ export function Plate({ preset: id, label, className, children, overlay, maskRef
     >
       <div className="plate-frame">
         <div className="plate-art" role="img" aria-label={label}>
-          <canvas ref={canvas} />
+          <canvas ref={canvas} hidden={failed} />
           {failed && <p className="plate-note meta">Live plate needs WebGL. Showing its palette.</p>}
         </div>
         {overlay}

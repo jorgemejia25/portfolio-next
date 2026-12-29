@@ -268,7 +268,13 @@ export function createRenderer(canvas: HTMLCanvasElement, preset: Preset): Rende
   }
 
   function dispose() {
-    gl!.getExtension('WEBGL_lose_context')?.loseContext();
+    // Free the resources but keep the context: a remount on the same canvas (React Strict Mode)
+    // gets this same context back, and a lost one could never draw again.
+    [fieldTex, maskTex].forEach((t) => gl!.deleteTexture(t));
+    gl!.deleteFramebuffer(fbo);
+    gl!.deleteBuffer(buf);
+    gl!.deleteProgram(field!.prog);
+    gl!.deleteProgram(screen!.prog);
   }
 
   resize();
