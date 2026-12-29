@@ -1,6 +1,6 @@
 # Jorge Mejía — Portfolio
 
-Next.js App Router portfolio, "Night Proof". The site is laid out as a press proof printed in halftone. The header is a J of nine parallel cobalt lines that draws itself, beside the name in plain type. Each project opens with its name in plain type over a one-ink gradient in its own screen (lines, dots, squares, diamonds), then its result, story and specs. Light sections are positive proofs printed in cobalt on paper. Set entirely in Geist.
+Next.js App Router portfolio, "Night Proof". The site is laid out as a press proof printed in halftone. The header is the name in plain type, centred over a slow wave of cobalt light behind fluted glass. Each project opens with its name in plain type over a one-ink gradient in its own screen (lines, dots, squares, diamonds), then its result, story and specs. Light sections are positive proofs printed in cobalt on paper. Set entirely in Geist.
 
 ```bash
 npm install
@@ -23,7 +23,7 @@ Open http://localhost:3000. Run `npm run build` and `npm start` for a production
 - `lib/theme.ts`: light and dark mode. The theme lives on `<html data-theme>`; a script in the layout sets it before paint from the saved choice, else the system setting. `components/ThemeToggle.tsx` is the switch in the nav.
 - `lib/presets.ts`: the halftone plates. Each one sets its screen family (dot, line, square, diamond), field, palette and still frame. `forTheme` turns a plate's inks over for light mode (deep blue on paper).
 - `components/halftone/renderer.ts`: the two-pass WebGL renderer. It renders the slow field into a small texture, then the halftone screen.
-- `components/Monogram.tsx`: the header's J, an SVG. Its line count, pitch and pulses are constants at the top.
+- `components/FlutedLight.tsx`: the header's background, a 2D canvas. Rib width and bend are constants at the top; its colours are `--deep` and `--crest` on `.hero`.
 - `components/NamePlate.tsx`: a project's halftone plate with its name in plain type.
 - `components/Screen.tsx`: static halftone screens behind sections, drawn once per size on a 2D canvas. They are styled from CSS: `color`, `--cell`, `--angle`, `--ox`/`--oy`/`--reach`/`--squash`, `--from`, `--peak`, `--edge`, `--family`.
 - `components/loop.tsx`: the 25-second loop clock for the plates.

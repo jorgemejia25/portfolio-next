@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
+import { FlutedLight } from '@/components/FlutedLight';
 import { Clock } from '@/components/Clock';
 import { CopyEmail } from '@/components/CopyEmail';
 import { Icon } from '@/components/Icon';
-import { Monogram } from '@/components/Monogram';
 import { NamePlate } from '@/components/NamePlate';
 import { RunSheet } from '@/components/RunSheet';
 import { Screen } from '@/components/Screen';
@@ -53,17 +53,19 @@ function SheetHead({ id, title, note }: { id: string; title: string; note?: stri
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-h">
+      <FlutedLight />
       <div className="wrap hero-in">
         <h1 id="hero-h">{HERO.first} {HERO.last}</h1>
-        <Monogram />
         <div className="hero-text">
           <p className="hero-intro">
             {HERO.intro.map((p) => (p.href ? <a key={p.text} href={p.href}>{p.text}</a> : p.text))}
           </p>
-          <p className="hero-facts">{HERO.facts.join(' ')}</p>
-          <div className="hero-contact">
-            <a className="btn btn-primary" href={MAILTO}><Icon name="mail" />{PROFILE.email}</a>
-            <CopyEmail email={PROFILE.email} />
+          <div className="hero-side">
+            <p className="hero-facts">{HERO.facts.join(' ')}</p>
+            <div className="hero-contact">
+              <a className="btn btn-primary" href={MAILTO}><Icon name="mail" />{PROFILE.email}</a>
+              <CopyEmail email={PROFILE.email} />
+            </div>
           </div>
         </div>
       </div>
