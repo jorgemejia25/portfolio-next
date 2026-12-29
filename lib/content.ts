@@ -144,9 +144,13 @@ export const NOW: Spec[] = [
   { label: 'Open to', value: 'Remote roles on US Central time' },
 ];
 
+/** Career on the timeline, in fractional years. */
+const m = (year: number, month: number) => year + (month - 1) / 12;
+
 export const ROLES = [
   {
     id: 'profitsolv', company: 'ProfitSolv', role: 'Full Stack Software Engineer', when: 'Dec 2025 – Now', where: 'Knoxville, TN · Remote',
+    span: [m(2025, 12), 2027],
     points: [
       'Introduced an AI-first development workflow on Claude Code covering generation, review and documentation.',
       'Shape requirements with stakeholders, then own implementation end to end in English-first teams.',
@@ -154,6 +158,7 @@ export const ROLES = [
   },
   {
     id: 'orade', company: 'Orade', role: 'Full Stack Developer', when: 'Oct 2022 – Dec 2025', where: 'Guatemala',
+    span: [m(2022, 10), m(2025, 12)],
     points: [
       'Reduced call-center response times by 20% through chatbots and telephony API integrations.',
       'Built and scaled real-time delivery platforms serving thousands of monthly active users, including Pollo Brujo.',
@@ -162,6 +167,7 @@ export const ROLES = [
   },
   {
     id: 'freelance', company: 'Freelance', role: 'Full Stack Developer', when: 'Oct 2021 – Oct 2022', where: 'Guatemala · El Salvador · US',
+    span: [m(2021, 10), m(2022, 10)],
     points: [
       'Cut page load times by nearly half on e-commerce platforms and admin tools through targeted optimization.',
       'Led the full lifecycle of custom web applications for corporate clients in three countries.',

@@ -1,8 +1,12 @@
+import type { CSSProperties } from 'react';
 import { Clock } from '@/components/Clock';
 import { CopyEmail } from '@/components/CopyEmail';
 import { Icon } from '@/components/Icon';
 import { NamePlate } from '@/components/NamePlate';
+import { RunSheet } from '@/components/RunSheet';
 import { Screen } from '@/components/Screen';
+import { ScrollFx } from '@/components/ScrollFx';
+import { ShipLoop } from '@/components/ShipLoop';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Workday } from '@/components/Workday';
 import { Specs } from '@/components/Spec';
@@ -39,8 +43,8 @@ function Nav() {
 function SheetHead({ id, title, note }: { id: string; title: string; note?: string }) {
   return (
     <header className="sheet-head">
-      <h2 id={id}>{title}</h2>
-      {note && <p className="sheet-note">{note}</p>}
+      <h2 id={id} data-reveal="wipe">{title}</h2>
+      {note && <p className="sheet-note" data-reveal="up">{note}</p>}
     </header>
   );
 }
@@ -74,7 +78,7 @@ function Hero() {
 
 function Project({ c }: { c: Case }) {
   return (
-    <article id={`case-${c.id}`} className="project" aria-labelledby={`case-${c.id}-h`}>
+    <article id={`case-${c.id}`} className="project" data-stack aria-labelledby={`case-${c.id}-h`}>
       <div className="wrap">
         <NamePlate
           variant="project"
@@ -84,12 +88,12 @@ function Project({ c }: { c: Case }) {
           label={`${c.name}, printed in halftone`}
         />
       </div>
-      <div className="wrap project-info">
+      <div className="wrap project-info" data-reveal="stagger">
         <div className="project-intro">
           <p className="project-sector">{c.sector}</p>
           <p className="project-lede">{c.summary}</p>
           {c.highlights.length > 0 && (
-            <ul className="points">{c.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+            <ul className="points" data-reveal="stagger">{c.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
           )}
           {c.sites && (
             <ul className="sites">
@@ -103,7 +107,7 @@ function Project({ c }: { c: Case }) {
           )}
         </div>
         <div className="project-side">
-          <p className="result"><strong>{c.result.figure}</strong><span>{c.result.label}</span></p>
+          <p className="result"><strong data-count={c.result.figure}>{c.result.figure}</strong><span>{c.result.label}</span></p>
           <Specs items={c.specs} />
           {c.href && (
             <a className="btn btn-ghost project-live" href={c.href} {...ext}>Live site<Icon name="arrow-up-right" /></a>
@@ -130,22 +134,32 @@ function Work() {
   );
 }
 
+/** A paragraph whose words print in one by one as it scrolls through (see ScrollFx). */
+function Words({ text }: { text: string }) {
+  const words = text.split(' ');
+  return (
+    <p data-words style={{ '--n': words.length } as CSSProperties}>
+      {words.map((w, i) => <span key={i}><span className="w" style={{ '--w': i } as CSSProperties}>{w}</span>{' '}</span>)}
+    </p>
+  );
+}
+
 function About() {
   return (
     <section id="about" className="sheet paper about" aria-labelledby="about-h">
-      <Screen variant="bloom" className="tone-ink about-screen" />
+      <Screen variant="bloom" className="tone-ink about-screen" drift={120} />
       <div className="wrap">
         <SheetHead id="about-h" title="About" />
         <div className="about-body">
-          <div className="note">
-            {NOTE.map((p) => <p key={p}>{p}</p>)}
+          <div className="note" data-reveal="stagger">
+            {NOTE.map((p, i) => (i === 0 ? <Words key={p} text={p} /> : <p key={p}>{p}</p>))}
           </div>
-          <aside className="ticket" aria-labelledby="now-h">
+          <aside className="ticket" data-reveal="up" aria-labelledby="now-h">
             <p className="ticket-head"><strong id="now-h">Now</strong><span>Updated {NOW_UPDATED}</span></p>
             <Specs items={NOW} />
           </aside>
         </div>
-        <Workday />
+        <div data-reveal="up"><Workday /></div>
       </div>
     </section>
   );
@@ -153,18 +167,12 @@ function About() {
 
 function Process() {
   return (
-    <section id="process" className="sheet" aria-labelledby="process-h">
-      <div className="wrap">
-        <SheetHead id="process-h" title="How I ship" note={SHIP.intro} />
-        <ol className="ship-steps">
-          {SHIP.steps.map((s, i) => (
-            <li key={s.name}>
-              <span className="ship-no" aria-hidden="true">{i + 1}</span>
-              <h3>{s.name}</h3>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
+    <section id="process" className="sheet process" data-pin aria-labelledby="process-h">
+      <div className="process-pin">
+        <div className="wrap">
+          <SheetHead id="process-h" title="How I ship" note={SHIP.intro} />
+          <ShipLoop steps={SHIP.steps} />
+        </div>
       </div>
     </section>
   );
@@ -175,24 +183,13 @@ function Experience() {
     <section id="experience" className="sheet" aria-labelledby="exp-h">
       <div className="wrap">
         <SheetHead id="exp-h" title="Experience" note={SHEETS.experience} />
-        <ol className="roles">
-          {ROLES.map((r) => (
-            <li key={r.id}>
-              <p className="role-when"><span>{r.when}</span><span>{r.where}</span></p>
-              <div>
-                <h3>{r.company}</h3>
-                <p className="role-title">{r.role}</p>
-                <ul className="points">{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <RunSheet roles={ROLES} from={2021} to={2026.95} />
         <div className="kit">
-          <div className="kit-tools">
+          <div className="kit-tools" data-reveal="up">
             <h2>Toolkit</h2>
             <Specs items={TOOLKIT} className="specs-wide" />
           </div>
-          <div className="kit-edu">
+          <div className="kit-edu" data-reveal="up">
             <h2>Education</h2>
             <h3>{EDUCATION.title}</h3>
             <p>{EDUCATION.text}</p>
@@ -210,14 +207,14 @@ function Contact() {
       <Screen variant="horizon" className="tone-ink contact-screen" />
       <div className="wrap contact-in">
         <div className="contact-main">
-          <h2 id="contact-h"><span>Hiring remotely?</span> <span>I’m in your workday.</span></h2>
-          <p className="contact-note">Open to remote roles with international teams. Guatemala City is on UTC−6 all year: the same clock as US Central in winter, one hour behind it in summer.</p>
-          <a className="contact-email" href={MAILTO}>devjorgemejia@<wbr />gmail.com</a>
+          <h2 id="contact-h" data-progress><span>Hiring remotely?</span> <span>I’m in your workday.</span></h2>
+          <p className="contact-note" data-reveal="up">Open to remote roles with international teams. Guatemala City is on UTC−6 all year: the same clock as US Central in winter, one hour behind it in summer.</p>
+          <a className="contact-email" href={MAILTO} data-reveal="up">devjorgemejia@<wbr />gmail.com</a>
           <div className="actions">
             <a className="btn btn-primary" href={MAILTO}><Icon name="mail" />Email me</a>
             <CopyEmail email={PROFILE.email} />
           </div>
-          <ul className="contact-links">
+          <ul className="contact-links" data-reveal="stagger">
             {PROFILE.links.map((l) => (
               <li key={l.label}><a className="lnk" href={l.href} {...ext}>{l.label}<Icon name="arrow-up-right" /></a></li>
             ))}
@@ -225,7 +222,7 @@ function Contact() {
           </ul>
         </div>
         <aside className="contact-side" aria-label="Working hours and languages">
-          <dl className="slip">
+          <dl className="slip" data-reveal="up">
             <div><dt>Local time</dt><dd><Clock /> (UTC−6)</dd></div>
             <div><dt>Overlap</dt><dd>Full day with US Central</dd></div>
             <div><dt>Languages</dt><dd>English and Spanish</dd></div>
@@ -261,6 +258,7 @@ export default function Page() {
         <Contact />
       </main>
       <Footer />
+      <ScrollFx />
     </>
   );
 }

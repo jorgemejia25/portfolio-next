@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties } from 'react';
+import { Odo } from './Odo';
 
 type Zone = { city: string; tz: string; std: number };
 
@@ -71,7 +72,7 @@ export function Workday() {
             const on = working(local);
             const both = on && working(h);
             if (both) shared++;
-            return <i key={h} data-on={on || undefined} data-both={(r > 0 && both) || (r === 0 && on) || undefined} />;
+            return <i key={h} style={{ '--d': h * 18 } as CSSProperties} data-on={on || undefined} data-both={(r > 0 && both) || (r === 0 && on) || undefined} />;
           });
           return (
             <div key={z.city} className="workday-row">
@@ -80,13 +81,13 @@ export function Workday() {
                 <span className="meta">{utc(offsets[r])}</span>
               </p>
               <div className="workday-cells" aria-hidden="true">{cells}</div>
-              <p className="workday-shared meta">{r === 0 ? 'Home' : <>{shared} h shared</>}</p>
+              <p className="workday-shared meta">{r === 0 ? 'Home' : <><Odo value={String(shared)} fromZero /> h shared</>}</p>
             </div>
           );
         })}
         {now !== null && (
           <span className="workday-now" aria-hidden="true">
-            <b className="meta">Now {clock(now)}</b>
+            <b className="meta">Now <Odo value={clock(now)} /></b>
           </span>
         )}
       </div>
