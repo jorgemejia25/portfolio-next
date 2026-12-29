@@ -85,7 +85,7 @@ function Project({ c }: { c: Case }) {
           preset={c.preset}
           id={`case-${c.id}-h`}
           words={c.name.split(' ')}
-          label={`${c.name}, printed in halftone`}
+          label={`Halftone gradient behind the name ${c.name}`}
         />
       </div>
       <div className="wrap project-info" data-reveal="stagger">

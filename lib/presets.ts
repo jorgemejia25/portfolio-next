@@ -16,8 +16,8 @@ export type Preset = {
   /** Screen cell in CSS px and screen angle in degrees. */
   cell: number;
   angle: number;
-  /** Field: 0 silk, 1 pulse, 2 flow, 3 rise. */
-  mode: 0 | 1 | 2 | 3;
+  /** Field: 0 silk, 1 pulse, 2 flow, 3 rise, 4 ramp (a straight gradient with a slow swell). */
+  mode: 0 | 1 | 2 | 3 | 4;
   scale: number;
   warp: number;
   /** Contrast window on the field. */
@@ -34,6 +34,8 @@ export type Preset = {
   drift?: number;
   /** Prints the same inks in both themes. */
   fixed?: boolean;
+  /** One ink in both themes; only the surface changes. */
+  mono?: boolean;
 };
 
 export const LOOP_SECONDS = 25;
@@ -42,6 +44,7 @@ const SURFACE = '#0B0D12';
 /** The header prints in one ink, paper on cobalt (--accent and --on-cobalt in CSS). */
 const COBALT = '#1F3FFF';
 const PAPER = '#F4F2EA';
+const ONE_INK: Preset['palette'] = [COBALT, COBALT, COBALT, COBALT, SURFACE];
 
 export const PRESETS: Record<PresetId, Preset> = {
   masthead: {
@@ -56,29 +59,27 @@ export const PRESETS: Record<PresetId, Preset> = {
     cell: 7, angle: 45, mode: 0, scale: 0.62, warp: 1.5, lo: 0.3, hi: 0.84, seed: [3.1, 7.4],
     fade: [0.14, 0.2, 0, 0], still: 2.5,
   },
+  // Project plates: a clean tone ramp in one ink, entering from the right. For mode 4 `seed`
+  // is the direction the tone grows in. The names are plain type over them.
   ledger: {
-    id: 'ledger', name: 'Ledger Lines', family: 'line',
-    palette: ['#E6EBFF', '#8EA2FF', '#3447F2', '#11131F', '#08090E'], bg: SURFACE,
-    cell: 6, angle: -14, mode: 2, scale: 0.8, warp: 1.3, lo: 0.3, hi: 0.84, seed: [11.2, 2.6],
-    fade: [0.14, 0, 0, 0], still: 4.0, dim: 0.24, drift: 0.05,
+    id: 'ledger', name: 'Ledger Lines', family: 'line', palette: ONE_INK, bg: SURFACE,
+    cell: 8, angle: -14, mode: 4, scale: 1, warp: 0, lo: 0.7, hi: 1.25, seed: [1, 0.55],
+    fade: [0, 0, 0, 0], still: 4, mono: true,
   },
   pulse: {
-    id: 'pulse', name: 'Pulse Dots', family: 'dot',
-    palette: ['#E4FFFB', '#7ADFE8', '#1C8CD8', '#0E1619', '#070B0D'], bg: SURFACE,
-    cell: 6, angle: 30, mode: 1, scale: 0.75, warp: 1.3, lo: 0.24, hi: 0.86, seed: [5.7, 1.9],
-    fade: [0.14, 0, 0, 0], still: 1.5, dim: 0.24, drift: 0.05,
+    id: 'pulse', name: 'Pulse Dots', family: 'dot', palette: ONE_INK, bg: SURFACE,
+    cell: 9, angle: 45, mode: 4, scale: 1, warp: 0, lo: 0.62, hi: 1.15, seed: [1, 0.8],
+    fade: [0, 0, 0, 0], still: 1.5, mono: true,
   },
   grid: {
-    id: 'grid', name: 'Steel Grid', family: 'square',
-    palette: ['#EEF4FA', '#A8C4DE', '#3B6CAA', '#12161D', '#090B0E'], bg: SURFACE,
-    cell: 6, angle: 0, mode: 3, scale: 0.7, warp: 1.4, lo: 0.3, hi: 0.86, seed: [8.3, 4.4],
-    fade: [0.14, 0, 0, 0], still: 6.0, dim: 0.24, drift: 0.05,
+    id: 'grid', name: 'Steel Grid', family: 'square', palette: ONE_INK, bg: SURFACE,
+    cell: 9, angle: 0, mode: 4, scale: 1, warp: 0, lo: 0.7, hi: 1.2, seed: [1, 0.55],
+    fade: [0, 0, 0, 0], still: 6, mono: true,
   },
   tide: {
-    id: 'tide', name: 'Tide Diamond', family: 'diamond',
-    palette: ['#E1F2FF', '#5FB4F5', '#1F5BEA', '#0D1420', '#070A10'], bg: SURFACE,
-    cell: 7, angle: 0, mode: 0, scale: 0.66, warp: 1.6, lo: 0.3, hi: 0.86, seed: [2.2, 9.9],
-    fade: [0.14, 0, 0, 0], still: 7.5, dim: 0.24, drift: 0.05,
+    id: 'tide', name: 'Tide Diamond', family: 'diamond', palette: ONE_INK, bg: SURFACE,
+    cell: 10, angle: 0, mode: 4, scale: 1, warp: 0, lo: 0.62, hi: 1.2, seed: [0.8, 1],
+    fade: [0, 0, 0, 0], still: 7.5, mono: true,
   },
 };
 
@@ -98,6 +99,7 @@ const mix = (a: string, b: string, t: number) => {
  */
 export function forTheme(p: Preset, theme: 'dark' | 'light'): Preset {
   if (theme === 'dark' || p.fixed) return p;
+  if (p.mono) return { ...p, bg: DAY_SURFACE };
   const [, c1, c2] = p.palette;
   const stock = DAY_SURFACE;
   return {

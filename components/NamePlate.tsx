@@ -15,7 +15,7 @@ type Props = {
   /**
    * `hero`: a full-screen poster on flat cobalt, with a band of content at the head and the
    * name across the foot.
-   * `project`: a plate inside the grid, the name set smaller at its foot.
+   * `project`: a plate inside the grid, the name in plain type at its foot.
    */
   variant: 'hero' | 'project';
   /** Content printed at the head of a hero plate. */
@@ -23,7 +23,7 @@ type Props = {
 };
 
 /**
- * A plate that prints a heading in its own halftone screen. The heading stays real text over
+ * A plate with a heading over it. The hero prints the heading in its own halftone screen. The heading stays real text over
  * the plate; once the plate prints it, the text turns transparent (still selectable and
  * read). Without WebGL it shows as type.
  */
@@ -51,7 +51,7 @@ export function NamePlate({ preset, words, as: Tag = 'h3', id, label, variant, b
       preset={preset}
       className={`name-plate plate-${variant}`}
       label={label}
-      maskRef={name}
+      maskRef={hero ? name : undefined}
       overlay={over}
     />
   );

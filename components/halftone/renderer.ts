@@ -51,6 +51,13 @@ void main(){
   float th = uTime * ${(Math.PI * 2 / LOOP_SECONDS).toFixed(8)};
   vec2 c = vec2(cos(th), sin(th));
   vec2 c2 = vec2(cos(2.0 * th), sin(2.0 * th));
+  if (uMode == 4) {
+    vec2 dir = normalize(uSeed);
+    float across = dot(uv - 0.5, vec2(-dir.y, dir.x));
+    float swell = 0.07 * sin(across * 5.0 + th) + 0.04 * sin(across * 9.0 - 2.0 * th);
+    gl_FragColor = vec4(smoothstep(uLo, uHi, dot(uv - 0.5, dir) + 0.5 + swell), 0.0, 0.0, 1.0);
+    return;
+  }
   vec2 p = (uv - 0.5) * vec2(uAspect, 1.0) * uScale;
   if (uMode == 2) p *= vec2(0.4, 1.3);
   if (uMode == 3) p *= vec2(1.35, 0.5);

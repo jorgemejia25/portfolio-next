@@ -191,7 +191,7 @@ body { timeline-scope: --hero; }
 
 /* ---------- Hero: the name plate ---------- */
 .plate-name { font-weight: 600; letter-spacing: -0.05em; line-height: 0.9; white-space: nowrap; color: var(--ink); transition: color 300ms var(--ease); }
-.name-plate[data-live] .plate-name { color: transparent; }
+.plate-hero[data-live] .plate-name { color: transparent; }
 .plate-name::selection, .plate-name span::selection { color: var(--on-accent); }
 
 /* Hero: a poster in one ink, paper on cobalt, the same in both themes. The canvas sits behind;
